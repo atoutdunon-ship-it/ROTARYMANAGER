@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informations légales — CLUB MANAGER Pro by BEHAVIORIQ</title>
+  <meta name="description" content="Mentions légales, CGU, CGV, Politique de confidentialité RGPD, Charte CNIL et Politique de cookies de CLUB MANAGER Pro.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --blue: #0067C8; --dark: #17458F; --accent: #0891b2; }
+    body { font-family: 'Open Sans', sans-serif; background: #f8faff; color: #2d2d2d; }
+
+    /* NAV */
+    .lg-nav {
+      background: #17458F; padding: 14px 30px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .lg-brand { font-size: 14px; font-weight: 900; letter-spacing: 1.5px; color: #fff; text-transform: uppercase; }
+    .lg-brand em { font-family: 'Dancing Script', cursive; font-style: normal; font-weight: 700; font-size: 17px; color: #38bdf8; text-transform: none; letter-spacing: 0; }
+    .lg-back { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500; text-decoration: none; transition: color 0.2s; }
+    .lg-back:hover { color: #38bdf8; }
+
+    /* HERO */
+    .lg-hero {
+      background: linear-gradient(135deg, #0a1628, #17458F);
+      padding: 50px 30px 40px; text-align: center; color: #fff;
+    }
+    .lg-hero h1 { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .lg-hero p { font-size: 14px; color: rgba(255,255,255,0.6); margin: 0; }
+
+    /* LAYOUT */
+    .lg-layout { display: flex; gap: 0; min-height: calc(100vh - 180px); }
+    .lg-sidebar {
+      width: 260px; flex-shrink: 0; background: #fff;
+      border-right: 1px solid #e8eef8; padding: 24px 0;
+      position: sticky; top: 57px; height: calc(100vh - 57px); overflow-y: auto;
+    }
+    .lg-sidebar-title { font-size: 10px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 1px; padding: 0 20px 8px; margin-top: 12px; }
+    .lg-sidebar a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 20px; font-size: 13px; font-weight: 500; color: #555;
+      text-decoration: none; transition: all 0.15s; border-left: 3px solid transparent;
+    }
+    .lg-sidebar a:hover { background: #f0f4fb; color: #0067C8; }
+    .lg-sidebar a.active { background: #ebf3ff; color: #0067C8; font-weight: 700; border-left-color: #0067C8; }
+    .lg-sidebar a i { width: 16px; font-size: 13px; color: #0067C8; }
+
+    /* CONTENT */
+    .lg-content { flex: 1; padding: 40px; max-width: 860px; }
+
+    /* DOCUMENT */
+    .lg-doc { display: none; }
+    .lg-doc.active { display: block; }
+    .lg-doc-title {
+      font-size: 26px; font-weight: 900; color: #17458F;
+      margin-bottom: 6px; padding-bottom: 14px;
+      border-bottom: 3px solid #0891b2; display: inline-block;
+    }
+    .lg-update { font-size: 12px; color: #aaa; margin-bottom: 28px; }
+    .lg-doc h2 { font-size: 17px; font-weight: 800; color: #0067C8; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e8eef8; }
+    .lg-doc h3 { font-size: 15px; font-weight: 700; color: #1a1a2e; margin: 18px 0 8px; }
+    .lg-doc p { font-size: 14px; line-height: 1.8; color: #444; margin-bottom: 12px; }
+    .lg-doc ul { padding-left: 20px; margin-bottom: 12px; }
+    .lg-doc li { font-size: 14px; line-height: 1.8; color: #444; margin-bottom: 4px; }
+    .lg-doc table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+    .lg-doc table th { background: #17458F; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+    .lg-doc table td { padding: 10px 14px; border-bottom: 1px solid #e8eef8; vertical-align: top; }
+    .lg-doc table tr:nth-child(even) td { background: #f8faff; }
+
+    .info-box {
+      background: #ebf3ff; border-left: 4px solid #0067C8;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; font-size: 14px;
+    }
+    .info-box i { color: #0067C8; margin-right: 8px; }
+    .warn-box {
+      background: #fef9c3; border-left: 4px solid #ca8a04;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; font-size: 14px;
+    }
+    .warn-box i { color: #ca8a04; margin-right: 8px; }
+    .success-box {
+      background: #f0fdf4; border-left: 4px solid #22c55e;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; font-size: 14px;
+    }
+    .success-box i { color: #22c55e; margin-right: 8px; }
+
+    .contact-card {
+      background: #fff; border: 1px solid #e8eef8; border-radius: 12px;
+      padding: 20px 24px; margin: 16px 0;
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .contact-card i { font-size: 22px; color: #0067C8; flex-shrink: 0; margin-top: 2px; }
+    .contact-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .contact-card span { font-size: 13px; color: #666; }
+    .contact-card a { color: #0067C8; }
+
+    /* BEHAVIORIQ badge */
+    .biq-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #0a1628, #17458F);
+      color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 13px;
+      font-weight: 700; letter-spacing: 1px; margin: 12px 0;
+    }
+    .biq-badge span { color: #38bdf8; }
+
+    @media (max-width: 768px) {
+      .lg-sidebar { display: none; }
+      .lg-content { padding: 24px 20px; }
+      .lg-layout { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="lg-nav">
+  <div class="lg-brand">CLUB MANAGER <em>Pro</em></div>
+  <a href="landing.html" class="lg-back"><i class="fa-solid fa-arrow-left me-1"></i>Retour</a>
+</nav>
+
+<!-- HERO -->
+<div class="lg-hero">
+  <h1><i class="fa-solid fa-scale-balanced me-2" style="color:#38bdf8;"></i>Informations légales</h1>
+  <p>Documents réglementaires de CLUB MANAGER Pro — Propulsé par le Groupe BEHAVIORIQ</p>
+</div>
+
+<div class="lg-layout">
+
+  <!-- SIDEBAR -->
+  <nav class="lg-sidebar">
+    <div class="lg-sidebar-title">Documents légaux</div>
+    <a href="#" onclick="showDoc('mentions')" id="tab-mentions" class="active">
+      <i class="fa-solid fa-building"></i> Mentions légales
+    </a>
+    <a href="#" onclick="showDoc('cgu')" id="tab-cgu">
+      <i class="fa-solid fa-file-contract"></i> CGU
+    </a>
+    <a href="#" onclick="showDoc('cgv')" id="tab-cgv">
+      <i class="fa-solid fa-receipt"></i> CGV
+    </a>
+    <div class="lg-sidebar-title">Données personnelles</div>
+    <a href="#" onclick="showDoc('rgpd')" id="tab-rgpd">
+      <i class="fa-solid fa-shield-halved"></i> Politique de confidentialité
+    </a>
+    <a href="#" onclick="showDoc('cnil')" id="tab-cnil">
+      <i class="fa-solid fa-landmark"></i> Charte CNIL & DPO
+    </a>
+    <a href="#" onclick="showDoc('cookies')" id="tab-cookies">
+      <i class="fa-solid fa-cookie-bite"></i> Politique de cookies
+    </a>
+    <div class="lg-sidebar-title">Autre</div>
+    <a href="#" onclick="showDoc('accessibilite')" id="tab-accessibilite">
+      <i class="fa-solid fa-universal-access"></i> Accessibilité
+    </a>
+    <a href="#" onclick="showDoc('credits')" id="tab-credits">
+      <i class="fa-solid fa-code"></i> Crédits & Licences
+    </a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="lg-content">
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- MENTIONS LÉGALES -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc active" id="doc-mentions">
+      <div class="lg-doc-title">Mentions légales</div>
+      <div class="lg-update">Dernière mise à jour : 15 avril 2026</div>
+
+      <div class="info-box">
+        <i class="fa-solid fa-circle-info"></i>
+        Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la Confiance en l'Économie Numérique (LCEN), les présentes mentions légales sont portées à la connaissance des utilisateurs de l'application CLUB MANAGER Pro.
+      </div>
+
+      <h2>1. Éditeur de l'application</h2>
+      <p>L'application <strong>CLUB MANAGER Pro</strong> est éditée par :</p>
+      <div class="contact-card">
+        <i class="fa-solid fa-building"></i>
+        <div>
+          <strong>Groupe BEHAVIORIQ</strong>
+          <span>
+            Société par Actions Simplifiée (SAS)<br>
+            Capital social : confidentiel<br>
+            Siège social : [Adresse du siège — à compléter]<br>
+            RCS : [Numéro RCS — à compléter]<br>
+            SIRET : [Numéro SIRET — à compléter]<br>
+            TVA intracommunautaire : [Numéro TVA — à compléter]<br>
+            Email : <a href="mailto:contact@behavioriq.fr">contact@behavioriq.fr</a><br>
+            Tél : <a href="tel:+596696357557">+596 696 357 557</a><br>
+            Site web : <a href="https://behavioriq.fr" target="_blank">behavioriq.fr</a>
+          </span>
+        </div>
+      </div>
+
+      <h2>2. Directeur de la publication</h2>
+      <p>Le directeur de la publication est le représentant légal du Groupe BEHAVIORIQ.</p>
+
+      <h2>3. Hébergement</h2>
+      <p>
+        CLUB MANAGER Pro est une <strong>Progressive Web App (PWA)</strong> dont l'exécution et le stockage des données s'effectuent <strong>localement sur l'appareil de l'utilisateur</strong>. Aucune donnée personnelle relative aux membres des associations n'est transmise ni hébergée sur des serveurs tiers dans le cadre de l'utilisation standard de l'application.
+      </p>
+      <p>La distribution de l'application (fichiers sources) peut être assurée via des hébergeurs tiers (Netlify, Vercel, Google Play Store, etc.) selon la modalité de déploiement choisie.</p>
+
+      <h2>4. Propriété intellectuelle</h2>
+      <p>L'ensemble du contenu de l'application CLUB MANAGER Pro (code source, design, textes, icônes, architecture) est la propriété exclusive du <strong>Groupe BEHAVIORIQ</strong> ou de ses partenaires, et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle.</p>
+      <p>Toute reproduction, représentation, modification, publication, ou transmission de tout ou partie du contenu de l'application, par quelque moyen que ce soit, est interdite sans autorisation préalable écrite du Groupe BEHAVIORIQ.</p>
+
+      <h2>5. Marques</h2>
+      <p><strong>CLUB MANAGER Pro</strong> et <strong>BEHAVIORIQ</strong> sont des marques déposées ou en cours de dépôt. Toute utilisation non autorisée de ces marques est strictement interdite.</p>
+
+      <h2>6. Responsabilité</h2>
+      <p>Le Groupe BEHAVIORIQ met tout en œuvre pour assurer l'exactitude et la mise à jour des informations diffusées dans l'application. Toutefois, il ne peut garantir l'exactitude, la complétude ou la pertinence des informations mises à disposition.</p>
+      <p>En tant qu'application de gestion locale, l'utilisateur est seul responsable de la gestion, de la sauvegarde et de la sécurité de ses données.</p>
+
+      <h2>7. Loi applicable et juridiction</h2>
+      <p>Les présentes mentions légales sont soumises au droit français. En cas de litige, et à défaut de résolution amiable, les tribunaux français seront seuls compétents.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- CGU -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc" id="doc-cgu">
+      <div class="lg-doc-title">Conditions Générales d'Utilisation</div>
+      <div class="lg-update">Version 1.0 — Entrée en vigueur : 15 avril 2026</div>
+
+      <div class="info-box">
+        <i class="fa-solid fa-circle-info"></i>
+        L'utilisation de l'application CLUB MANAGER Pro implique l'acceptation pleine et entière des présentes Conditions Générales d'Utilisation (CGU). Si vous n'acceptez pas ces conditions, vous devez cesser d'utiliser l'application.
+      </div>
+
+      <h2>Article 1 — Objet</h2>
+      <p>Les présentes CGU ont pour objet de définir les conditions d'accès et d'utilisation de l'application <strong>CLUB MANAGER Pro</strong>, éditée par le <strong>Groupe BEHAVIORIQ</strong>. CLUB MANAGER Pro est une application de gestion destinée aux associations, clubs et organisations à but non lucratif.</p>
+
+      <h2>Article 2 — Accès à l'application</h2>
+      <p>L'accès à l'application est subordonné à :</p>
+      <ul>
+        <li>La création d'un compte administrateur lors de la première installation</li>
+        <li>L'utilisation d'un appareil compatible (navigateur moderne supportant les API Web récentes)</li>
+        <li>La possession d'une clé de licence valide pour les plans Standard et Full (le plan Lite est gratuit)</li>
+      </ul>
+      <p>L'utilisateur est responsable de la confidentialité de ses identifiants de connexion. Toute utilisation frauduleuse de l'application par un tiers avec les identifiants de l'utilisateur engage la responsabilité de ce dernier.</p>
+
+      <h2>Article 3 — Plans et fonctionnalités</h2>
+      <table>
+        <tr><th>Plan</th><th>Tarif</th><th>Fonctionnalités principales</th></tr>
+        <tr><td><strong>Lite</strong></td><td>Gratuit</td><td>Gestion des membres, tableau de bord, administration de base</td></tr>
+        <tr><td><strong>Standard</strong></td><td>59 €/mois</td><td>Plan Lite + cotisations, courriers, assemblées, projets, newsletter, Gantt, documents</td></tr>
+        <tr><td><strong>Full</strong></td><td>89 €/mois</td><td>Plan Standard + comptabilité, gestion commerciale, automatisation N8N</td></tr>
+      </table>
+      <p>Les fonctionnalités non incluses dans le plan souscrit sont visibles dans l'interface mais inaccessibles. Leur activation nécessite la souscription au plan approprié.</p>
+
+      <h2>Article 4 — Licence d'utilisation</h2>
+      <p>Le Groupe BEHAVIORIQ concède à l'utilisateur une licence personnelle, non exclusive, non transférable et révocable d'utilisation de l'application CLUB MANAGER Pro, limitée à l'usage interne de son organisation.</p>
+      <p>La licence est strictement limitée à <strong>une installation par organisation</strong>. Toute duplication, redistribution ou usage commercial de l'application sans autorisation est prohibée.</p>
+      <p>Sont notamment prohibés :</p>
+      <ul>
+        <li>La rétro-ingénierie, décompilation ou désassemblage du code source</li>
+        <li>La modification, la traduction ou la création d'œuvres dérivées</li>
+        <li>La vente, la location ou la sous-licence de l'application à des tiers</li>
+        <li>L'utilisation de l'application à des fins illicites ou contraires à l'ordre public</li>
+      </ul>
+
+      <h2>Article 5 — Données de l'utilisateur</h2>
+      <p>CLUB MANAGER Pro est conçue selon le principe de <strong>souveraineté des données</strong> : toutes les données saisies (membres, finances, documents…) sont stockées <strong>localement sur l'appareil de l'utilisateur</strong>, dans la base de données IndexedDB du navigateur et/ou dans un dossier de données désigné par l'utilisateur.</p>
+      <p>Le Groupe BEHAVIORIQ n'a pas accès aux données des associations gérées via l'application et n'en est pas responsable.</p>
+      <p>L'utilisateur est seul responsable de :</p>
+      <ul>
+        <li>La sauvegarde régulière de ses données</li>
+        <li>La sécurité de l'accès à l'application et à l'appareil hébergeant les données</li>
+        <li>La légalité des données collectées sur ses membres au regard du RGPD</li>
+      </ul>
+
+      <h2>Article 6 — Disponibilité et maintenance</h2>
+      <p>Étant une application locale, la disponibilité de CLUB MANAGER Pro n'est pas dépendante de serveurs du Groupe BEHAVIORIQ. Le Groupe BEHAVIORIQ s'engage à maintenir et mettre à jour l'application, sans garantie de disponibilité continue.</p>
+      <p>Des mises à jour peuvent être déployées de manière automatique via le mécanisme de Service Worker. L'utilisateur peut différer l'installation d'une mise à jour.</p>
+
+      <h2>Article 7 — Garanties et limitation de responsabilité</h2>
+      <p>L'application est fournie "en l'état" et "telle que disponible". Le Groupe BEHAVIORIQ ne garantit pas que l'application sera exempte d'erreurs, de bugs ou d'interruptions.</p>
+      <p>La responsabilité du Groupe BEHAVIORIQ ne saurait être engagée en cas de :</p>
+      <ul>
+        <li>Perte de données due à un défaut de sauvegarde de l'utilisateur</li>
+        <li>Dommages indirects, consécutifs ou immatériels</li>
+        <li>Incompatibilité avec certains navigateurs ou systèmes d'exploitation</li>
+        <li>Usage non conforme aux présentes CGU</li>
+      </ul>
+
+      <h2>Article 8 — Modification des CGU</h2>
+      <p>Le Groupe BEHAVIORIQ se réserve le droit de modifier les présentes CGU à tout moment. Les modifications entrent en vigueur dès leur publication dans l'application. L'utilisation continue de l'application après notification vaut acceptation des nouvelles conditions.</p>
+
+      <h2>Article 9 — Résiliation</h2>
+      <p>L'utilisateur peut cesser d'utiliser l'application à tout moment. Le Groupe BEHAVIORIQ peut résilier ou suspendre l'accès à une licence en cas de violation des présentes CGU.</p>
+
+      <h2>Article 10 — Droit applicable</h2>
+      <p>Les présentes CGU sont régies par le droit français. Tout litige relatif à leur interprétation ou exécution relève de la compétence exclusive des tribunaux français.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- CGV -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc" id="doc-cgv">
+      <div class="lg-doc-title">Conditions Générales de Vente</div>
+      <div class="lg-update">Version 1.0 — Entrée en vigueur : 15 avril 2026</div>
+
+      <div class="warn-box">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Les présentes CGV s'appliquent exclusivement aux plans payants <strong>Standard</strong> (59 €/mois) et <strong>Full</strong> (89 €/mois). Le plan Lite est gratuit et non soumis aux présentes.
+      </div>
+
+      <h2>Article 1 — Parties</h2>
+      <p>Les présentes Conditions Générales de Vente (CGV) régissent les relations contractuelles entre :</p>
+      <ul>
+        <li><strong>Le Vendeur :</strong> Groupe BEHAVIORIQ, éditeur de CLUB MANAGER Pro</li>
+        <li><strong>L'Acheteur :</strong> toute personne morale (association, club, organisation) souscrivant à un plan payant de l'application</li>
+      </ul>
+
+      <h2>Article 2 — Produits et services</h2>
+      <p>Le Groupe BEHAVIORIQ commercialise des licences d'utilisation de l'application CLUB MANAGER Pro selon deux plans :</p>
+      <table>
+        <tr><th>Plan</th><th>Tarif HT</th><th>TVA (20%)</th><th>Tarif TTC</th></tr>
+        <tr><td>Standard</td><td>49,17 €/mois</td><td>9,83 €</td><td>59,00 €/mois</td></tr>
+        <tr><td>Full</td><td>74,17 €/mois</td><td>14,83 €</td><td>89,00 €/mois</td></tr>
+      </table>
+      <p>Les tarifs sont indiqués en euros et sont susceptibles d'évoluer. Toute modification tarifaire sera communiquée avec un préavis d'au moins 30 jours.</p>
+
+      <h2>Article 3 — Commande et activation</h2>
+      <p>La souscription à un plan payant s'effectue via le formulaire de contact disponible sur la page tarifaire. Après validation du paiement :</p>
+      <ol>
+        <li>Une facture est émise par le Groupe BEHAVIORIQ</li>
+        <li>Une clé de licence est transmise par email dans un délai de 24 heures ouvrées</li>
+        <li>L'Acheteur active la clé dans l'application (section Administration → Licence)</li>
+      </ol>
+
+      <h2>Article 4 — Paiement</h2>
+      <p>Le paiement est exigible à la souscription pour le premier mois, puis mensuellement à date anniversaire. Les modes de paiement acceptés seront précisés dans le devis ou bon de commande transmis.</p>
+      <p>Tout retard de paiement entraîne de plein droit l'application de pénalités de retard au taux directeur de la BCE majoré de 10 points, ainsi qu'une indemnité forfaitaire de recouvrement de 40 €.</p>
+
+      <h2>Article 5 — Droit de rétractation</h2>
+      <p>Conformément à l'article L221-28 du Code de la consommation, le droit de rétractation ne peut être exercé pour les contrats de fourniture de contenu numérique non fourni sur support matériel dès lors que l'exécution a commencé avec l'accord du consommateur.</p>
+      <p>Toutefois, pour les professionnels et associations, le Groupe BEHAVIORIQ accorde un délai de rétractation de <strong>14 jours calendaires</strong> à compter de la date d'activation de la licence, sous réserve que l'application n'ait pas été utilisée à des fins productives.</p>
+
+      <h2>Article 6 — Durée et résiliation</h2>
+      <p>Les licences sont souscrites sans engagement minimum de durée. L'Acheteur peut résilier son abonnement à tout moment, avec effet à la fin du mois en cours. Aucun remboursement partiel n'est accordé pour la période restante du mois en cours.</p>
+
+      <h2>Article 7 — Garanties</h2>
+      <p>Le Groupe BEHAVIORIQ garantit que l'application est conforme à sa description et aux fonctionnalités annoncées dans chaque plan. En cas de défaut avéré, le Groupe BEHAVIORIQ s'engage à corriger le défaut dans un délai raisonnable ou à proposer un remboursement partiel.</p>
+
+      <h2>Article 8 — Service client</h2>
+      <div class="contact-card">
+        <i class="fa-solid fa-headset"></i>
+        <div>
+          <strong>Support CLUB MANAGER Pro</strong>
+          <span>
+            Email : <a href="mailto:contact@behavioriq.fr">contact@behavioriq.fr</a><br>
+            Tél : <a href="tel:+596696357557">+596 696 357 557</a><br>
+            Délai de réponse garanti : 48h ouvrées (Standard) / 24h ouvrées (Full)<br>
+            Horaires : Lundi–Vendredi, 9h–18h (heure de Paris)
+          </span>
+        </div>
+      </div>
+
+      <h2>Article 9 — Litiges et médiation</h2>
+      <p>En cas de litige, l'Acheteur peut avoir recours à la médiation de la consommation selon les modalités prévues au Titre Ier du Livre VI du Code de la consommation. Le médiateur compétent sera précisé sur demande.</p>
+      <p>À défaut de règlement amiable, tout litige relève de la compétence des tribunaux français, sauf disposition impérative contraire.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- RGPD / POLITIQUE DE CONFIDENTIALITÉ -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc" id="doc-rgpd">
+      <div class="lg-doc-title">Politique de confidentialité</div>
+      <div class="lg-update">Conformément au RGPD (UE) 2016/679 — Mise à jour : 15 avril 2026</div>
+
+      <div class="success-box">
+        <i class="fa-solid fa-shield-halved"></i>
+        <strong>Architecture Privacy by Design :</strong> CLUB MANAGER Pro est conçue selon le principe de minimisation des données. Toutes les données de votre association sont stockées <strong>exclusivement sur votre appareil</strong>. Le Groupe BEHAVIORIQ n'a pas accès à vos données opérationnelles.
+      </div>
+
+      <h2>1. Responsable du traitement</h2>
+      <p>Dans le cadre de l'utilisation de l'application, deux entités distinctes peuvent être responsables de traitements :</p>
+      <ul>
+        <li><strong>Le Groupe BEHAVIORIQ</strong> : responsable des données collectées lors de la souscription (nom, email, organisation) et des données techniques minimales liées à la licence</li>
+        <li><strong>L'association utilisatrice</strong> : responsable des données personnelles de ses membres saisies dans l'application (noms, coordonnées, données financières…)</li>
+      </ul>
+
+      <h2>2. Données collectées par BEHAVIORIQ</h2>
+      <h3>2.1 Données de souscription</h3>
+      <p>Lors de la souscription à un plan payant, le Groupe BEHAVIORIQ collecte :</p>
+      <table>
+        <tr><th>Donnée</th><th>Finalité</th><th>Base légale</th><th>Durée</th></tr>
+        <tr><td>Nom de l'organisation</td><td>Émission de la licence</td><td>Contrat</td><td>Durée de la relation + 5 ans</td></tr>
+        <tr><td>Email de contact</td><td>Transmission de la licence, support</td><td>Contrat</td><td>Durée de la relation + 3 ans</td></tr>
+        <tr><td>Téléphone (optionnel)</td><td>Support commercial</td><td>Consentement</td><td>Durée de la relation</td></tr>
+      </table>
+
+      <h3>2.2 Données techniques de licence</h3>
+      <p>La clé de licence contient de manière chiffrée : l'identifiant de la licence, le nom de l'organisation, le plan souscrit, la date d'émission et d'expiration. Ces données ne sont pas transmises à nos serveurs lors de l'utilisation courante.</p>
+
+      <h3>2.3 Données NON collectées</h3>
+      <div class="success-box">
+        <i class="fa-solid fa-check-circle"></i>
+        BEHAVIORIQ ne collecte <strong>pas</strong> : les données personnelles des membres de votre association, vos données financières, vos documents, vos courriers, vos projets, ni aucune donnée opérationnelle saisie dans l'application.
+      </div>
+
+      <h2>3. Données gérées par l'association (co-responsabilité)</h2>
+      <p>L'association, en utilisant CLUB MANAGER Pro pour gérer ses membres, est elle-même responsable de traitement au sens du RGPD. À ce titre, elle doit notamment :</p>
+      <ul>
+        <li>Informer ses membres de la collecte et du traitement de leurs données personnelles</li>
+        <li>Disposer d'une base légale pour chaque traitement (consentement, intérêt légitime, obligation légale…)</li>
+        <li>Respecter les droits des personnes (accès, rectification, suppression, portabilité)</li>
+        <li>Assurer la sécurité des données (sauvegardes régulières, accès sécurisé à l'application)</li>
+        <li>Ne pas conserver les données plus longtemps que nécessaire</li>
+      </ul>
+      <p>Le Groupe BEHAVIORIQ met à disposition des ressources et modèles pour aider les associations à respecter leurs obligations RGPD.</p>
+
+      <h2>4. Droits des personnes concernées</h2>
+      <p>Conformément au RGPD, toute personne concernée dispose des droits suivants :</p>
+      <ul>
+        <li><strong>Droit d'accès</strong> (art. 15 RGPD) : obtenir une copie de ses données</li>
+        <li><strong>Droit de rectification</strong> (art. 16) : corriger des données inexactes</li>
+        <li><strong>Droit à l'effacement</strong> (art. 17) : demander la suppression de ses données</li>
+        <li><strong>Droit à la limitation</strong> (art. 18) : limiter le traitement dans certains cas</li>
+        <li><strong>Droit à la portabilité</strong> (art. 20) : récupérer ses données dans un format structuré</li>
+        <li><strong>Droit d'opposition</strong> (art. 21) : s'opposer à certains traitements</li>
+      </ul>
+      <p>Pour exercer ces droits auprès du Groupe BEHAVIORIQ : <a href="mailto:rgpd@behavioriq.fr">rgpd@behavioriq.fr</a></p>
+      <p>Pour exercer ces droits auprès de votre association, contactez directement l'administrateur de votre club.</p>
+
+      <h2>5. Transferts de données</h2>
+      <p>Le Groupe BEHAVIORIQ ne transfère aucune donnée opérationnelle en dehors de l'Union Européenne. Les données de souscription sont conservées sur des serveurs localisés dans l'UE.</p>
+
+      <h2>6. Sécurité</h2>
+      <p>Le Groupe BEHAVIORIQ met en œuvre des mesures techniques et organisationnelles appropriées pour protéger les données contre tout accès non autorisé, perte ou destruction, notamment :</p>
+      <ul>
+        <li>Chiffrement des clés de licence</li>
+        <li>Authentification sécurisée pour le panneau d'administration</li>
+        <li>Architecture locale réduisant l'exposition des données sur le réseau</li>
+        <li>Journalisation des accès administrateurs</li>
+      </ul>
+
+      <h2>7. Violation de données</h2>
+      <p>En cas de violation de données à caractère personnel susceptible d'engendrer un risque pour vos droits et libertés, le Groupe BEHAVIORIQ s'engage à vous notifier dans les meilleurs délais et à informer la CNIL dans les 72 heures conformément à l'article 33 du RGPD.</p>
+
+      <h2>8. Contact DPO</h2>
+      <div class="contact-card">
+        <i class="fa-solid fa-user-shield"></i>
+        <div>
+          <strong>Délégué à la Protection des Données (DPO)</strong>
+          <span>
+            Groupe BEHAVIORIQ<br>
+            Email : <a href="mailto:contact@behavioriq.fr">contact@behavioriq.fr</a><br>
+            Tél : <a href="tel:+596696357557">+596 696 357 557</a><br>
+            Délai de réponse : 30 jours maximum
+          </span>
+        </div>
+      </div>
+
+      <h2>9. Réclamation auprès de la CNIL</h2>
+      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL) :</p>
+      <div class="contact-card">
+        <i class="fa-solid fa-landmark"></i>
+        <div>
+          <strong>CNIL — Commission Nationale de l'Informatique et des Libertés</strong>
+          <span>
+            3 Place de Fontenoy — TSA 80715 — 75334 PARIS CEDEX 07<br>
+            Tél : 01 53 73 22 22<br>
+            Site : <a href="https://www.cnil.fr" target="_blank">www.cnil.fr</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- CNIL -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc" id="doc-cnil">
+      <div class="lg-doc-title">Charte CNIL & Registre des traitements</div>
+      <div class="lg-update">Conforme aux recommandations CNIL — Mise à jour : 15 avril 2026</div>
+
+      <div class="info-box">
+        <i class="fa-solid fa-circle-info"></i>
+        Cette charte est destinée aux associations utilisatrices de CLUB MANAGER Pro pour les aider à respecter leurs propres obligations CNIL/RGPD vis-à-vis de leurs membres.
+      </div>
+
+      <h2>1. Obligations des associations utilisatrices</h2>
+      <p>En tant qu'association gérant des données personnelles de ses membres (noms, prénoms, adresses, emails, données financières…), vous êtes <strong>responsable de traitement</strong> au sens de l'article 4.7 du RGPD. À ce titre, la loi vous impose plusieurs obligations :</p>
+
+      <h3>1.1 Tenue d'un registre des traitements</h3>
+      <p>Toute organisation traitant des données personnelles doit tenir un registre des activités de traitement (art. 30 RGPD). CLUB MANAGER Pro vous aide à identifier les traitements suivants :</p>
+      <table>
+        <tr><th>Traitement</th><th>Données</th><th>Base légale</th><th>Durée conservation</th></tr>
+        <tr><td>Gestion des membres</td><td>Identité, coordonnées, statut, photo</td><td>Intérêt légitime / Contrat associatif</td><td>Durée d'adhésion + 3 ans</td></tr>
+        <tr><td>Gestion des cotisations</td><td>Montants, dates, modes de paiement</td><td>Obligation légale (art. L612-1 C. com.)</td><td>10 ans (obligation comptable)</td></tr>
+        <tr><td>Comptabilité</td><td>Données financières</td><td>Obligation légale</td><td>10 ans</td></tr>
+        <tr><td>Newsletter / Emailing</td><td>Email, préférences</td><td>Consentement explicite</td><td>3 ans après dernier contact</td></tr>
+        <tr><td>Assemblées / PV</td><td>Identité, présence, votes</td><td>Obligation statutaire</td><td>Durée de l'association</td></tr>
+        <tr><td>Documents / Archives</td><td>Variable selon document</td><td>Intérêt légitime</td><td>Durée déterminée par type</td></tr>
+      </table>
+
+      <h3>1.2 Information des personnes concernées</h3>
+      <p>Lors de la collecte des données de vos membres, vous devez les informer (art. 13 et 14 RGPD) :</p>
+      <ul>
+        <li>De l'identité du responsable de traitement (votre association)</li>
+        <li>Des finalités et bases légales des traitements</li>
+        <li>De la durée de conservation</li>
+        <li>De leurs droits et des modalités d'exercice</li>
+        <li>De l'existence éventuelle de transferts hors UE</li>
+      </ul>
+
+      <h3>1.3 Sécurité des données</h3>
+      <p>Vous êtes responsable de la sécurité des données stockées dans CLUB MANAGER Pro. Mesures recommandées :</p>
+      <ul>
+        <li>Utiliser un mot de passe fort pour le compte administrateur de l'application</li>
+        <li>Effectuer des sauvegardes régulières via la fonctionnalité "Dossier de données"</li>
+        <li>Limiter l'accès à l'application aux seuls membres habilités via les profils utilisateurs</li>
+        <li>Chiffrer l'appareil hébergeant les données (option du système d'exploitation)</li>
+        <li>Déconnecter l'application après chaque utilisation sur un appareil partagé</li>
+      </ul>
+
+      <h2>2. Déclaration des traitements à la CNIL</h2>
+      <p>Depuis l'entrée en vigueur du RGPD en mai 2018, les formalités préalables auprès de la CNIL ont été supprimées pour la plupart des traitements. Elles sont remplacées par :</p>
+      <ul>
+        <li>La tenue du registre des traitements (obligatoire pour les organisations &gt; 250 personnes ou traitant des données sensibles)</li>
+        <li>L'analyse d'impact (AIPD/DPIA) pour les traitements à risque élevé</li>
+        <li>La désignation d'un DPO pour certaines catégories d'organismes</li>
+      </ul>
+      <p>La plupart des associations de taille modeste n'ont pas l'obligation de désigner un DPO, mais sont fortement encouragées à nommer un référent RGPD en interne.</p>
+
+      <h2>3. Données sensibles</h2>
+      <p>L'article 9 du RGPD interdit en principe le traitement de données dites "sensibles" (opinions politiques, croyances religieuses, données de santé, appartenance syndicale…). Si votre association traite de telles données, vous devez disposer d'une base légale spécifique et mettre en place des mesures de protection renforcées.</p>
+
+      <h2>4. Droits de vos membres</h2>
+      <p>Vos membres disposent des droits suivants qu'ils peuvent exercer auprès de vous :</p>
+      <ul>
+        <li><strong>Accès :</strong> obtenir copie de leurs données → exportez leur fiche membre depuis CLUB MANAGER Pro</li>
+        <li><strong>Rectification :</strong> corriger des données → modifiez directement dans l'application</li>
+        <li><strong>Effacement :</strong> supprimer leurs données → utilisez la fonction de suppression de membre</li>
+        <li><strong>Opposition au marketing :</strong> désabonnement → gérez les préférences dans le module Newsletter</li>
+      </ul>
+      <p>Vous devez répondre à ces demandes dans un délai d'un mois (prorogeable à 3 mois pour les demandes complexes).</p>
+
+      <h2>5. Modèle de mention d'information (à adapter)</h2>
+      <div style="background:#f8faff;border:1px solid #e8eef8;border-radius:8px;padding:16px;font-size:13px;font-style:italic;color:#555;margin:12px 0;">
+        "Les données personnelles que vous nous communiquez sont collectées et traitées par [Nom de l'association], responsable de traitement, aux fins de gestion de votre adhésion et de communication associative. Elles sont conservées pendant la durée de votre adhésion et 3 ans après votre départ. Vous disposez des droits d'accès, de rectification et d'effacement de vos données, exercisables par email à [contact de l'association]. Pour toute réclamation, vous pouvez contacter la CNIL (www.cnil.fr)."
+      </div>
+
+      <h2>6. Contact CNIL</h2>
+      <div class="contact-card">
+        <i class="fa-solid fa-landmark"></i>
+        <div>
+          <strong>CNIL — Permanences et accompagnement</strong>
+          <span>
+            Pour toute question sur vos obligations RGPD en tant qu'association :<br>
+            <a href="https://www.cnil.fr/fr/associations-quelles-sont-vos-obligations-en-matiere-de-protection-des-donnees" target="_blank">Guide CNIL pour les associations →</a><br>
+            <a href="https://www.cnil.fr/fr/le-registre-des-activites-de-traitement" target="_blank">Modèle de registre des traitements →</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- COOKIES -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc" id="doc-cookies">
+      <div class="lg-doc-title">Politique de cookies et traceurs</div>
+      <div class="lg-update">Conformément aux recommandations CNIL du 1er octobre 2020 — Mise à jour : 15 avril 2026</div>
+
+      <h2>1. Définition</h2>
+      <p>Un cookie (ou traceur) est un petit fichier texte stocké sur votre appareil par un site ou une application web. Certains cookies sont indispensables au fonctionnement de l'application, d'autres collectent des données à des fins statistiques ou publicitaires.</p>
+
+      <h2>2. Cookies utilisés par CLUB MANAGER Pro</h2>
+      <div class="success-box">
+        <i class="fa-solid fa-check-circle"></i>
+        CLUB MANAGER Pro n'utilise <strong>aucun cookie de tracking, de publicité ou d'analyse comportementale</strong>. Nous n'installons aucun traceur tiers sur votre appareil.
+      </div>
+
+      <h3>2.1 Stockages strictement nécessaires</h3>
+      <p>L'application utilise les mécanismes de stockage local suivants, strictement nécessaires à son fonctionnement :</p>
+      <table>
+        <tr><th>Mécanisme</th><th>Nom / Clé</th><th>Finalité</th><th>Durée</th></tr>
+        <tr><td>localStorage</td><td>rc_session</td><td>Session utilisateur (authentification)</td><td>Session / Déconnexion</td></tr>
+        <tr><td>localStorage</td><td>rc_settings</td><td>Paramètres du club</td><td>Indéfinie (données utilisateur)</td></tr>
+        <tr><td>localStorage</td><td>cm_license</td><td>Clé de licence activée</td><td>Durée de la licence</td></tr>
+        <tr><td>localStorage</td><td>cm_install_id</td><td>Identifiant unique de l'installation</td><td>Indéfinie</td></tr>
+        <tr><td>IndexedDB</td><td>ClubManagerProDB</td><td>Base de données principale (membres, finances…)</td><td>Indéfinie (données utilisateur)</td></tr>
+        <tr><td>Cache API (SW)</td><td>clubmanager-v*</td><td>Cache des ressources applicatives (offline)</td><td>Mise à jour de l'application</td></tr>
+        <tr><td>sessionStorage</td><td>sa_auth</td><td>Session super-admin (superadmin.html uniquement)</td><td>Fermeture de l'onglet</td></tr>
+      </table>
+
+      <p>Ces stockages relèvent de la catégorie des traceurs <strong>exemptés de consentement</strong> au sens des lignes directrices de la CNIL du 17 septembre 2020, car ils sont strictement nécessaires au service demandé.</p>
+
+      <h3>2.2 Cookies de la landing page</h3>
+      <p>La page de présentation (landing.html) utilise des ressources chargées depuis des CDN tiers (Bootstrap, Font Awesome, Google Fonts). Ces services peuvent déposer leurs propres cookies selon leurs politiques respectives :</p>
+      <table>
+        <tr><th>Service</th><th>Type</th><th>Finalité</th><th>Politique</th></tr>
+        <tr><td>Google Fonts</td><td>Fonctionnel</td><td>Chargement des polices</td><td><a href="https://policies.google.com/privacy" target="_blank">Google Privacy</a></td></tr>
+        <tr><td>Bootstrap CDN (jsDelivr)</td><td>Fonctionnel</td><td>Bibliothèque CSS/JS</td><td><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank">jsDelivr Privacy</a></td></tr>
+        <tr><td>Font Awesome CDN</td><td>Fonctionnel</td><td>Bibliothèque d'icônes</td><td><a href="https://fontawesome.com/privacy" target="_blank">FA Privacy</a></td></tr>
+      </table>
+
+      <h2>3. Gestion de vos préférences</h2>
+      <p>Pour les stockages strictement nécessaires, aucun consentement préalable n'est requis. Pour refuser l'utilisation des cookies tiers (CDN), vous pouvez :</p>
+      <ul>
+        <li>Utiliser une extension de navigateur bloquant les traceurs (uBlock Origin, Privacy Badger…)</li>
+        <li>Configurer les paramètres de confidentialité de votre navigateur</li>
+        <li>Déployer CLUB MANAGER Pro en mode autonome sans CDN externe (contact pour assistance)</li>
+      </ul>
+      <p>Pour supprimer les données stockées localement par l'application, utilisez les outils de développement de votre navigateur (Paramètres → Confidentialité → Données de sites) ou la fonctionnalité de réinitialisation dans l'application.</p>
+
+      <h2>4. Contact</h2>
+      <p>Pour toute question sur notre politique de cookies : <a href="mailto:contact@behavioriq.fr">contact@behavioriq.fr</a> / <a href="tel:+596696357557">+596 696 357 557</a></p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- ACCESSIBILITÉ -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc" id="doc-accessibilite">
+      <div class="lg-doc-title">Déclaration d'accessibilité</div>
+      <div class="lg-update">Référentiel RGAA 4.1 — Mise à jour : 15 avril 2026</div>
+
+      <div class="warn-box">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        CLUB MANAGER Pro est une application à destination des associations. Elle n'est pas soumise à l'obligation légale d'accessibilité numérique (réservée aux organismes publics et grandes entreprises selon la loi du 28 mai 2019). Toutefois, le Groupe BEHAVIORIQ s'engage à améliorer progressivement l'accessibilité de l'application.
+      </div>
+
+      <h2>État de conformité</h2>
+      <p>CLUB MANAGER Pro est en <strong>conformité partielle</strong> avec le Référentiel Général d'Amélioration de l'Accessibilité (RGAA) version 4.1. Les non-conformités et dérogations sont listées ci-après.</p>
+
+      <h2>Résultats des tests</h2>
+      <p>Un audit d'accessibilité interne a été réalisé en avril 2026. Les éléments évalués :</p>
+      <ul>
+        <li><strong>Navigation clavier :</strong> Partiellement accessible — tabulation disponible, focus visible sur la majorité des éléments</li>
+        <li><strong>Lecteur d'écran :</strong> En cours d'amélioration — labels ARIA en cours d'ajout</li>
+        <li><strong>Contraste des couleurs :</strong> Conforme pour les textes principaux (ratio ≥ 4.5:1)</li>
+        <li><strong>Texte alternatif :</strong> Partiellement conforme — icônes décoratives marquées aria-hidden</li>
+        <li><strong>Responsive :</strong> Conforme — application adaptée mobile, tablette, desktop</li>
+      </ul>
+
+      <h2>Non-conformités identifiées</h2>
+      <ul>
+        <li>Certains graphiques (Chart.js) ne disposent pas d'alternative textuelle</li>
+        <li>Quelques composants modaux manquent de focus trap complet</li>
+        <li>L'éditeur de newsletter n'est pas totalement navigable au clavier</li>
+      </ul>
+
+      <h2>Signalement et contact</h2>
+      <p>Si vous rencontrez un obstacle à l'accessibilité, contactez-nous :</p>
+      <div class="contact-card">
+        <i class="fa-solid fa-universal-access"></i>
+        <div>
+          <strong>Référent accessibilité — Groupe BEHAVIORIQ</strong>
+          <span>
+            Email : <a href="mailto:contact@behavioriq.fr">contact@behavioriq.fr</a><br>
+            Tél : <a href="tel:+596696357557">+596 696 357 557</a><br>
+            Nous nous engageons à répondre dans un délai de 5 jours ouvrés.
+          </span>
+        </div>
+      </div>
+
+      <h2>Voie de recours</h2>
+      <p>Cette procédure est à utiliser dans le cas suivant : vous avez signalé au responsable une non-accessibilité et vous n'avez pas obtenu de réponse satisfaisante. Vous pouvez contacter le <a href="https://www.defenseurdesdroits.fr/" target="_blank">Défenseur des droits</a>.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- CRÉDITS -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="lg-doc" id="doc-credits">
+      <div class="lg-doc-title">Crédits & Licences Open Source</div>
+      <div class="lg-update">Mise à jour : 15 avril 2026</div>
+
+      <div class="biq-badge">
+        <i class="fa-solid fa-code"></i>
+        Propulsé par le Groupe <span>BEHAVIORIQ</span>
+      </div>
+
+      <p style="margin-top:16px;">CLUB MANAGER Pro est développé et maintenu par le <strong>Groupe BEHAVIORIQ</strong>. L'application intègre des composants open source tiers dont les licences sont listées ci-après.</p>
+
+      <h2>Composants tiers</h2>
+      <table>
+        <tr><th>Composant</th><th>Version</th><th>Licence</th><th>Usage</th></tr>
+        <tr><td><a href="https://getbootstrap.com" target="_blank">Bootstrap</a></td><td>5.3.2</td><td>MIT</td><td>Framework CSS/JS</td></tr>
+        <tr><td><a href="https://fontawesome.com" target="_blank">Font Awesome</a></td><td>6.5.0</td><td>MIT (icônes libres)</td><td>Icônes vectorielles</td></tr>
+        <tr><td><a href="https://fonts.google.com" target="_blank">Google Fonts</a></td><td>—</td><td>OFL / Apache 2.0</td><td>Polices Open Sans & Dancing Script</td></tr>
+        <tr><td><a href="https://www.chartjs.org" target="_blank">Chart.js</a></td><td>4.4.0</td><td>MIT</td><td>Graphiques et visualisations</td></tr>
+        <tr><td><a href="https://sheetjs.com" target="_blank">SheetJS (xlsx)</a></td><td>0.18.5</td><td>Apache 2.0</td><td>Import/export Excel</td></tr>
+      </table>
+
+      <h2>Architecture technique</h2>
+      <ul>
+        <li><strong>Stockage :</strong> IndexedDB (API Web native), localStorage, File System Access API</li>
+        <li><strong>PWA :</strong> Service Worker, Web App Manifest, Cache API</li>
+        <li><strong>Rendu :</strong> HTML5, CSS3, JavaScript ES6+ (aucun framework JS)</li>
+        <li><strong>Typographie :</strong> Open Sans (corps), Dancing Script (marque)</li>
+      </ul>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>Le code applicatif, le design, l'architecture, les modules métier et la documentation de CLUB MANAGER Pro sont la propriété exclusive du <strong>Groupe BEHAVIORIQ</strong> et sont protégés par le droit d'auteur (Code de la propriété intellectuelle).</p>
+
+      <h2>Contact éditeur</h2>
+      <div class="contact-card">
+        <i class="fa-solid fa-building-columns"></i>
+        <div>
+          <strong>Groupe BEHAVIORIQ — Éditeur de CLUB MANAGER Pro</strong>
+          <span>
+            Email : <a href="mailto:contact@behavioriq.fr">contact@behavioriq.fr</a><br>
+            Tél : <a href="tel:+596696357557">+596 696 357 557</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /lg-content -->
+</div><!-- /lg-layout -->
+
+<!-- FOOTER MINI -->
+<footer style="background:#0a1628;color:rgba(255,255,255,0.5);padding:24px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+  <span style="font-size:12px;">© 2026 Groupe BEHAVIORIQ — CLUB MANAGER Pro — Tous droits réservés</span>
+  <a href="landing.html" style="font-size:12px;color:rgba(255,255,255,0.4);">← Retour à l'accueil</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showDoc(id) {
+  document.querySelectorAll('.lg-doc').forEach(function(d){ d.classList.remove('active'); });
+  document.querySelectorAll('.lg-sidebar a').forEach(function(a){ a.classList.remove('active'); });
+  var doc = document.getElementById('doc-' + id);
+  var tab = document.getElementById('tab-' + id);
+  if (doc) doc.classList.add('active');
+  if (tab) tab.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return false;
+}
+
+// Lire l'ancre URL pour ouvrir le bon document
+window.addEventListener('DOMContentLoaded', function() {
+  var hash = window.location.hash.replace('#', '');
+  if (hash) showDoc(hash);
+});
+</script>
+</body>
+</html>

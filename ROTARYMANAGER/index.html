@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLUB MANAGER Pro — La plateforme de gestion des associations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+
+  <style>
+    /* ===== PLATFORM LOGIN PAGE ===== */
+    .platform-page {
+      min-height: 100vh;
+      display: flex;
+      font-family: 'Open Sans', sans-serif;
+      position: relative;
+    }
+
+    /* ===== BACK TO HOME BUTTON ===== */
+    .btn-back-home {
+      position: fixed;
+      top: 18px;
+      left: 24px;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9999px;
+      padding: 6px 16px 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Open Sans', sans-serif;
+      color: #17458F;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-back-home:hover {
+      border-color: #0067C8;
+      color: #0067C8;
+      box-shadow: 0 4px 12px rgba(0,103,200,0.18);
+      transform: translateX(-2px);
+    }
+    .btn-back-home i { font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .btn-back-home { top: 12px; left: 12px; padding: 5px 12px 5px 10px; font-size: 12px; }
+    }
+
+    /* ===== LANGUAGE SELECTOR ===== */
+    .lang-selector {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 500;
+    }
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9999px;
+      padding: 6px 14px 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Open Sans', sans-serif;
+      color: #17458F;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { border-color: #0067C8; box-shadow: 0 4px 12px rgba(0,103,200,0.18); }
+    .lang-btn .flag { font-size: 16px; line-height: 1; }
+    .lang-btn .lang-label { letter-spacing: 0.3px; }
+    .lang-btn .chevron { font-size: 10px; color: #a0aab4; transition: transform 0.2s; }
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      overflow: hidden;
+      min-width: 170px;
+      animation: dropIn 0.18s ease;
+    }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .lang-selector.open .lang-dropdown { display: block; }
+    .lang-selector.open .chevron { transform: rotate(180deg); }
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2d3748;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .lang-option:hover { background: #f5f8fc; }
+    .lang-option.active { color: #0067C8; background: rgba(0,103,200,0.05); }
+    .lang-option .flag { font-size: 18px; }
+    .lang-option .lang-name { flex: 1; }
+    .lang-option .check { color: #0067C8; font-size: 12px; }
+
+    /* LEFT PANEL */
+    .platform-left {
+      flex: 1;
+      background: linear-gradient(160deg, #17458F 0%, #0067C8 60%, #1a7ed4 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .platform-left::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: rgba(247,168,0,0.07);
+      border-radius: 50%;
+      top: -160px; right: -160px;
+      pointer-events: none;
+    }
+    .platform-left::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+      bottom: -100px; left: -100px;
+      pointer-events: none;
+    }
+
+    .platform-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative; z-index: 1;
+    }
+    .platform-brand img {
+      height: 64px;
+      width: auto;
+      background: white;
+      border-radius: 8px;
+      padding: 6px 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .platform-brand-name { color: white; }
+    .platform-brand-name h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 2px;
+      letter-spacing: -0.3px;
+    }
+    .platform-brand-name span {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.75;
+      letter-spacing: 0.3px;
+    }
+
+    .platform-hero { position: relative; z-index: 1; }
+    .platform-hero h2 {
+      color: white;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .platform-hero h2 em { font-style: normal; color: #F7A800; }
+    .platform-hero p {
+      color: rgba(255,255,255,0.78);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    .platform-features { display: flex; flex-direction: column; gap: 6px; }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      position: relative;
+    }
+    .feature-item:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.15);
+    }
+    .feature-item::after {
+      content: '\f054';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      right: 14px;
+      color: rgba(255,255,255,0.35);
+      font-size: 11px;
+      transition: all 0.2s ease;
+    }
+    .feature-item:hover::after { color: #F7A800; right: 10px; }
+    .feature-icon {
+      width: 44px; height: 44px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: #F7A800;
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .feature-item:hover .feature-icon { background: rgba(247,168,0,0.2); }
+    .feature-text { color: rgba(255,255,255,0.88); font-size: 13px; font-weight: 500; flex: 1; }
+    .feature-text strong { color: white; display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+
+    .platform-footer-left { position: relative; z-index: 1; }
+    .platform-footer-left p { color: rgba(255,255,255,0.45); font-size: 12px; margin: 0; }
+    .platform-footer-left strong { color: rgba(255,255,255,0.6); }
+
+    /* RIGHT PANEL */
+    .platform-right {
+      width: 480px;
+      flex-shrink: 0;
+      background: #F7F7F7;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 56px;
+      overflow-y: auto;
+    }
+
+    .login-header { margin-bottom: 32px; }
+    .login-header h3 { font-size: 26px; font-weight: 800; color: #17458F; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .login-header p { color: #717171; font-size: 14px; margin: 0; }
+
+    .login-tabs {
+      display: flex; background: white; border-radius: 12px;
+      padding: 4px; margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .login-tab {
+      flex: 1; text-align: center; padding: 9px 12px;
+      border-radius: 9px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
+      color: #717171; border: none; background: transparent;
+      font-family: 'Open Sans', sans-serif;
+    }
+    .login-tab.active { background: #17458F; color: white; box-shadow: 0 2px 8px rgba(23,69,143,0.3); }
+
+    .login-form-section { display: none; }
+    .login-form-section.active { display: block; }
+
+    .form-group-platform { margin-bottom: 18px; }
+    .form-group-platform label { display: block; font-size: 13px; font-weight: 600; color: #2d3748; margin-bottom: 7px; }
+    .form-group-platform .form-control {
+      background: white; border: 1.5px solid #e2e8f0;
+      border-radius: 10px; padding: 11px 14px;
+      font-size: 14px; font-family: 'Open Sans', sans-serif;
+      transition: all 0.2s ease; width: 100%;
+    }
+    .form-group-platform .form-control:focus {
+      border-color: #0067C8; box-shadow: 0 0 0 3px rgba(0,103,200,0.12); outline: none;
+    }
+    .form-group-platform .input-icon-wrap { position: relative; }
+    .form-group-platform .input-icon-wrap .form-control { padding-left: 42px; }
+    .form-group-platform .input-icon-wrap i {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%); color: #0067C8; font-size: 14px;
+    }
+
+    .btn-platform-primary {
+      width: 100%; background: #0C3C7C; color: white; border: none;
+      border-radius: 9999px; padding: 13px; font-size: 15px; font-weight: 700;
+      font-family: 'Open Sans', sans-serif; cursor: pointer; transition: all 0.2s ease;
+      letter-spacing: 0.2px; margin-top: 4px;
+    }
+    .btn-platform-primary:hover { background: #0067C8; box-shadow: 0 4px 16px rgba(0,103,200,0.4); }
+
+    .demo-accounts {
+      background: white; border-radius: 12px; padding: 16px;
+      margin-top: 24px; border: 1px solid #e8edf2;
+    }
+    .demo-accounts-title {
+      font-size: 11px; font-weight: 700; color: #a0aab4;
+      text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .demo-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 0; font-size: 12px; color: #4a5568;
+      border-bottom: 1px solid #f7f7f7;
+    }
+    .demo-item:last-child { border-bottom: none; }
+    .demo-item code {
+      font-size: 11px; background: #f0f4f8; padding: 2px 7px;
+      border-radius: 4px; color: #17458F;
+    }
+    .badge-role { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+    .badge-admin { background: rgba(0,103,200,0.1); color: #0067C8; }
+    .badge-president { background: #fff3cd; color: #856404; }
+    .badge-secretaire { background: rgba(23,162,184,0.1); color: #17a2b8; }
+    .badge-tresorier { background: rgba(40,167,69,0.1); color: #28a745; }
+
+    .platform-right-footer { margin-top: 28px; text-align: center; }
+    .platform-right-footer p { font-size: 12px; color: #a0aab4; margin: 0; }
+    .platform-right-footer a { color: #0067C8; text-decoration: none; font-weight: 600; }
+
+    .register-info {
+      background: rgba(0,103,200,0.06); border-left: 3px solid #0067C8;
+      border-radius: 0 8px 8px 0; padding: 12px 14px;
+      margin-bottom: 20px; font-size: 13px; color: #17458F;
+    }
+
+    #login-error { border-radius: 10px; font-size: 13px; margin-bottom: 16px; }
+
+    .pass-wrap { position: relative; }
+    .pass-wrap .form-control { padding-right: 42px; }
+    .pass-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: #a0aab4; cursor: pointer; padding: 0; font-size: 14px;
+    }
+    .pass-toggle:hover { color: #0067C8; }
+
+    /* ===== FEATURE MODAL ===== */
+    .feature-modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(10,30,70,0.55); z-index: 1000;
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .feature-modal-overlay.open { display: flex; }
+    .feature-modal {
+      background: white; border-radius: 20px; width: 520px;
+      max-width: calc(100vw - 32px); max-height: 85vh; overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      animation: modalIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .feature-modal-header {
+      padding: 28px 28px 20px; display: flex; align-items: flex-start;
+      gap: 16px; border-bottom: 1px solid #f0f2f5;
+    }
+    .feature-modal-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+    }
+    .feature-modal-title { flex: 1; }
+    .feature-modal-title h4 { font-size: 20px; font-weight: 800; color: #17458F; margin: 0 0 4px; }
+    .feature-modal-title p { font-size: 13px; color: #717171; margin: 0; }
+    .feature-modal-close {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: #f0f4f8; color: #717171; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0; transition: all 0.2s;
+    }
+    .feature-modal-close:hover { background: #e2e8f0; color: #17458F; }
+    .feature-modal-body { padding: 24px 28px; }
+    .feature-modal-body > p { font-size: 14px; color: #4a5568; line-height: 1.7; margin-bottom: 20px; }
+    .feature-modal-screens {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-bottom: 24px;
+    }
+    .screen-card {
+      background: #f5f8fc; border-radius: 10px; padding: 14px;
+      text-align: center; border: 1px solid #e8edf2;
+    }
+    .screen-card i { font-size: 28px; margin-bottom: 8px; display: block; }
+    .screen-card span { font-size: 12px; color: #4a5568; font-weight: 600; }
+    .feature-checklist { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 10px; }
+    .feature-checklist li { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: #2d3748; line-height: 1.5; }
+    .feature-checklist li i { color: #0067C8; font-size: 13px; margin-top: 2px; flex-shrink: 0; }
+    .feature-modal-footer { padding: 0 28px 24px; display: flex; gap: 10px; }
+    .btn-modal-primary {
+      flex: 1; background: #0C3C7C; color: white; border: none;
+      border-radius: 9999px; padding: 12px; font-size: 14px; font-weight: 700;
+      font-family: 'Open Sans', sans-serif; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-modal-primary:hover { background: #0067C8; }
+    .btn-modal-secondary {
+      background: transparent; color: #0067C8; border: 2px solid #0067C8;
+      border-radius: 9999px; padding: 10px 20px; font-size: 14px; font-weight: 700;
+      font-family: 'Open Sans', sans-serif; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-modal-secondary:hover { background: #0067C8; color: white; }
+
+    @media (max-width: 900px) {
+      .platform-left { display: none; }
+      .platform-right { width: 100%; padding: 32px 24px; }
+      .lang-selector { top: 12px; right: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== BACK TO HOME ===== -->
+<a href="landing.html" class="btn-back-home">
+  <i class="fa-solid fa-arrow-left"></i>
+  <span>Accueil</span>
+</a>
+
+<!-- ===== LANGUAGE SELECTOR ===== -->
+<div class="lang-selector" id="langSelector">
+  <button class="lang-btn" onclick="toggleLangMenu()" id="langBtn">
+    <span class="flag" id="currentFlag">🇫🇷</span>
+    <span class="lang-label" id="currentLang">Français</span>
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </button>
+  <div class="lang-dropdown" id="langDropdown">
+    <div class="lang-option active" onclick="setLang('fr')" id="opt-fr">
+      <span class="flag">🇫🇷</span>
+      <span class="lang-name">Français</span>
+      <i class="fa-solid fa-check check"></i>
+    </div>
+    <div class="lang-option" onclick="setLang('en')" id="opt-en">
+      <span class="flag">🇬🇧</span>
+      <span class="lang-name">English</span>
+    </div>
+    <div class="lang-option" onclick="setLang('es')" id="opt-es">
+      <span class="flag">🇪🇸</span>
+      <span class="lang-name">Español</span>
+    </div>
+    <div class="lang-option" onclick="setLang('pt')" id="opt-pt">
+      <span class="flag">🇵🇹</span>
+      <span class="lang-name">Português</span>
+    </div>
+  </div>
+</div>
+
+<div class="platform-page">
+
+  <!-- ===== LEFT PANEL ===== -->
+  <div class="platform-left">
+    <div class="platform-brand">
+      <div class="platform-brand-name">
+        <h1 style="font-size:clamp(24px,3.5vw,42px);font-weight:900;letter-spacing:2px;color:#fff;line-height:1.1;text-transform:uppercase;">CLUB MANAGER <em style="font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:0.85em;color:#F7A800;text-transform:none;letter-spacing:0;">Pro</em></h1>
+        <span data-i18n="tagline">La plateforme de gestion des associations et clubs</span>
+      </div>
+    </div>
+
+    <div class="platform-hero">
+      <h2 data-i18n-html="heroTitle">Gérez votre club<br><em>simplement et efficacement</em></h2>
+      <p data-i18n="heroDesc">CLUB MANAGER Pro centralise la gestion des membres, des cotisations, des réunions et des activités de votre association en une seule plateforme sécurisée.</p>
+
+      <div class="platform-features">
+        <div class="feature-item" onclick="openFeature('membres')">
+          <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="feature-text">
+            <strong data-i18n="feat1Title">Gestion des membres</strong>
+            <span data-i18n="feat1Sub">Annuaire, statuts, historique et communications</span>
+          </div>
+        </div>
+        <div class="feature-item" onclick="openFeature('cotisations')">
+          <div class="feature-icon"><i class="fa-solid fa-coins"></i></div>
+          <div class="feature-text">
+            <strong data-i18n="feat2Title">Cotisations & comptabilité</strong>
+            <span data-i18n="feat2Sub">Suivi des paiements, relances et rapports financiers</span>
+          </div>
+        </div>
+        <div class="feature-item" onclick="openFeature('reunions')">
+          <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <div class="feature-text">
+            <strong data-i18n="feat3Title">Réunions & activités</strong>
+            <span data-i18n="feat3Sub">Planification, présences et procès-verbaux</span>
+          </div>
+        </div>
+        <div class="feature-item" onclick="openFeature('dashboard')">
+          <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="feature-text">
+            <strong data-i18n="feat4Title">Tableau de bord</strong>
+            <span data-i18n="feat4Sub">Statistiques et indicateurs clés de votre club</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="platform-footer-left">
+      <p>&copy; 2026 <strong style="color:rgba(255,255,255,0.7);">Groupe BEHAVIORIQ</strong> — CLUB MANAGER Pro</p>
+      <p style="margin-top:4px;font-size:11px;">
+        <a href="legal.html#mentions" style="color:rgba(255,255,255,0.4);">Mentions légales</a> &nbsp;·&nbsp;
+        <a href="legal.html#rgpd" style="color:rgba(255,255,255,0.4);">Confidentialité</a> &nbsp;·&nbsp;
+        <a href="legal.html#cgu" style="color:rgba(255,255,255,0.4);">CGU</a> &nbsp;·&nbsp;
+        <a href="legal.html#cookies" style="color:rgba(255,255,255,0.4);">Cookies</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <div class="platform-right">
+
+    <div class="login-header">
+      <h3 data-i18n="welcome">Bienvenue</h3>
+      <p data-i18n="welcomeSub">Connectez-vous à votre espace club ou inscrivez votre club sur la plateforme.</p>
+    </div>
+
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchTab('login', this)" data-i18n="tabLogin">
+        <i class="fa-solid fa-right-to-bracket me-1"></i> Connexion
+      </button>
+      <button class="login-tab" onclick="switchTab('register', this)" data-i18n="tabRegister">
+        <i class="fa-solid fa-user-plus me-1"></i> Créer un compte
+      </button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="login-form-section active" id="tab-login">
+      <div id="login-error" class="alert alert-danger d-none">
+        <i class="fa-solid fa-circle-exclamation me-2"></i>
+        <span id="login-error-msg" data-i18n="loginError">Identifiants incorrects</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group-platform">
+          <label data-i18n="labelUsername"><i class="fa-solid fa-envelope me-1"></i> Email</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" class="form-control" id="loginUsername" data-i18n-placeholder="phUsername" placeholder="votre@email.com" autofocus>
+          </div>
+        </div>
+        <div class="form-group-platform">
+          <label data-i18n="labelPassword"><i class="fa-solid fa-lock me-1"></i> Mot de passe</label>
+          <div class="input-icon-wrap pass-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" class="form-control" id="loginPassword" data-i18n-placeholder="phPassword" placeholder="Votre mot de passe">
+            <button type="button" class="pass-toggle" onclick="togglePassword()">
+              <i class="fa-solid fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-platform-primary" data-i18n="btnLogin">
+          <i class="fa-solid fa-right-to-bracket me-2"></i> Se connecter
+        </button>
+      </form>
+
+      <div class="demo-accounts">
+        <div class="demo-accounts-title">
+          <i class="fa-solid fa-key"></i> <span data-i18n="demoTitle">Comptes disponibles</span>
+        </div>
+        <div class="demo-item">
+          <code>atout.dunon@gmail.com</code>
+          <span class="badge badge-role badge-admin" data-i18n="roleAdmin">Administrateur</span>
+        </div>
+        <div class="demo-item">
+          <code>president / president2025</code>
+          <span class="badge badge-role badge-president" data-i18n="rolePresident">Président</span>
+        </div>
+        <div class="demo-item">
+          <code>secretaire / secretaire2025</code>
+          <span class="badge badge-role badge-secretaire" data-i18n="roleSecretary">Secrétaire</span>
+        </div>
+        <div class="demo-item">
+          <code>tresorier / tresorier2025</code>
+          <span class="badge badge-role badge-tresorier" data-i18n="roleTreasurer">Trésorier</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="login-form-section" id="tab-register">
+      <div class="register-info">
+        <i class="fa-solid fa-circle-info me-2"></i>
+        <span data-i18n="registerInfo">Créez votre compte administrateur et configurez votre association en quelques minutes.</span>
+      </div>
+
+      <div id="register-error" class="alert alert-danger d-none mb-3" style="border-radius:10px;font-size:13px;">
+        <i class="fa-solid fa-circle-exclamation me-2"></i>
+        <span id="register-error-msg">Erreur lors de la création du compte.</span>
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="row">
+          <div class="col-6">
+            <div class="form-group-platform">
+              <label data-i18n="labelFirstName">Prénom <span style="color:#dc3545">*</span></label>
+              <input type="text" class="form-control" id="regFirstName" placeholder="Votre prénom" required>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="form-group-platform">
+              <label data-i18n="labelLastName">Nom <span style="color:#dc3545">*</span></label>
+              <input type="text" class="form-control" id="regLastName" placeholder="Votre nom" required>
+            </div>
+          </div>
+        </div>
+        <div class="form-group-platform">
+          <label data-i18n="labelEmail">Email <span style="color:#dc3545">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" class="form-control" id="regEmail" placeholder="votre@email.com" required>
+          </div>
+        </div>
+        <div class="form-group-platform">
+          <label data-i18n="labelRegPassword">Mot de passe <span style="color:#dc3545">*</span></label>
+          <div class="input-icon-wrap pass-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" class="form-control" id="regPassword" placeholder="Minimum 8 caractères" minlength="8" required>
+          </div>
+        </div>
+        <div class="form-group-platform">
+          <label>Confirmer le mot de passe <span style="color:#dc3545">*</span></label>
+          <div class="input-icon-wrap pass-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" class="form-control" id="regPasswordConfirm" placeholder="Ressaisissez le mot de passe" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-platform-primary" data-i18n="btnCreateClub">
+          <i class="fa-solid fa-rocket me-2"></i> Créer mon compte
+        </button>
+      </form>
+
+      <div id="register-success" class="alert alert-success d-none mt-3" style="border-radius:10px;font-size:13px;">
+        <i class="fa-solid fa-circle-check me-2"></i>
+        <span>Compte créé ! Configuration de votre association en cours…</span>
+      </div>
+    </div>
+
+    <div class="platform-right-footer">
+      <p>
+        <span data-i18n="needHelp">Besoin d'aide ?</span>
+        <a href="mailto:contact@behavioriq.fr">contact@behavioriq.fr</a> &nbsp;·&nbsp;
+        <a href="tel:+596696357557">+596 696 357 557</a>
+      </p>
+      <p style="margin-top:6px;font-size:11px;color:#b0bac4;">
+        Propulsé par <strong style="color:#0067C8;letter-spacing:0.5px;">BEHAVIOR<span style="color:#F7A800;">IQ</span></strong>
+        &nbsp;·&nbsp;
+        <a href="landing.html" style="color:#0067C8;">Découvrir l'application</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURE MODAL ===== -->
+<div class="feature-modal-overlay" id="featureModal" onclick="closeFeatureIfOutside(event)">
+  <div class="feature-modal" id="featureModalBox">
+    <div class="feature-modal-header">
+      <div class="feature-modal-icon" id="fmIcon"></div>
+      <div class="feature-modal-title">
+        <h4 id="fmTitle"></h4>
+        <p id="fmSubtitle"></p>
+      </div>
+      <button class="feature-modal-close" onclick="closeFeature()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="feature-modal-body">
+      <p id="fmDesc"></p>
+      <div class="feature-modal-screens" id="fmScreens"></div>
+      <ul class="feature-checklist" id="fmChecklist"></ul>
+    </div>
+    <div class="feature-modal-footer">
+      <button class="btn-modal-primary" id="fmCta" onclick="closeFeature(); switchTabDirect('register')"></button>
+      <button class="btn-modal-secondary" id="fmClose" onclick="closeFeature()"></button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/setup.js"></script>
+<script>
+/* ============================================================
+   TRANSLATIONS — High-quality multilingual content
+   ============================================================ */
+var T = {
+  fr: {
+    tagline:         'La plateforme de gestion des associations et clubs',
+    heroTitle:       'Gérez votre club<br><em>simplement et efficacement</em>',
+    heroDesc:        'CLUB MANAGER Pro centralise la gestion des membres, des cotisations, des réunions et des activités de votre club en une seule plateforme sécurisée.',
+    feat1Title:      'Gestion des membres',
+    feat1Sub:        'Annuaire, statuts, historique et communications',
+    feat2Title:      'Cotisations & comptabilité',
+    feat2Sub:        'Suivi des paiements, relances et rapports financiers',
+    feat3Title:      'Réunions & activités',
+    feat3Sub:        'Planification, présences et procès-verbaux',
+    feat4Title:      'Tableau de bord',
+    feat4Sub:        'Statistiques et indicateurs clés de votre club',
+    footerDisclaimer:'Solution de gestion pour associations et clubs.',
+    welcome:         'Bienvenue',
+    welcomeSub:      'Connectez-vous à votre espace club ou inscrivez votre club sur la plateforme.',
+    tabLogin:        '<i class="fa-solid fa-right-to-bracket me-1"></i> Connexion',
+    tabRegister:     '<i class="fa-solid fa-user-plus me-1"></i> Créer un compte',
+    loginError:      'Identifiants incorrects. Vérifiez votre login et mot de passe.',
+    labelUsername:   '<i class="fa-solid fa-envelope me-1"></i> Email',
+    phUsername:      'votre@email.com',
+    labelPassword:   '<i class="fa-solid fa-lock me-1"></i> Mot de passe',
+    phPassword:      'Votre mot de passe',
+    btnLogin:        '<i class="fa-solid fa-right-to-bracket me-2"></i> Se connecter',
+    demoTitle:       'Comptes de démonstration',
+    roleAdmin:       'Administrateur',
+    rolePresident:   'Président',
+    roleSecretary:   'Secrétaire',
+    roleTreasurer:   'Trésorier',
+    registerInfo:    'Inscrivez votre club en quelques minutes et commencez à gérer vos membres gratuitement.',
+    labelClubName:   'Nom du club <span style="color:#dc3545">*</span>',
+    phClubName:      'Ex : Club de Fort-de-France',
+    labelDistrict:       'District',
+    phDistrict:          'Ex : District 7030',
+    labelDistrictNumber: 'N° district',
+    phDistrictNumber:    'Ex : 7030',
+    labelZoneNumber:     'N° de zone',
+    phZoneNumber:        'Ex : 34',
+    labelClubNumber:     'N° de club',
+    phClubNumber:        'Ex : 12345',
+    labelFirstName:  'Prénom <span style="color:#dc3545">*</span>',
+    phFirstName:     'Prénom',
+    labelLastName:   'Nom <span style="color:#dc3545">*</span>',
+    phLastName:      'Nom',
+    labelEmail:      'Email <span style="color:#dc3545">*</span>',
+    phEmail:         'votre@email.com',
+    labelRegPassword:'Mot de passe <span style="color:#dc3545">*</span>',
+    phRegPassword:   'Minimum 8 caractères',
+    btnCreateClub:   '<i class="fa-solid fa-rocket me-2"></i> Créer mon compte',
+    registerSuccess: 'Compte créé ! Configuration de votre association en cours…',
+    needHelp:        'Besoin d\'aide ?',
+    contactSupport:  'Contactez le support',
+    fmCta:           '<i class="fa-solid fa-rocket me-2"></i> Inscrire mon club gratuitement',
+    fmClose:         'Fermer',
+    features: {
+      membres: {
+        title:    'Gestion des membres',
+        subtitle: 'Annuaire complet et gestion des profils',
+        desc:     'Gérez l\'ensemble des membres de votre club depuis un annuaire centralisé. Suivez les statuts, les mandats, les parrainages et conservez un historique complet de chaque rotarien.',
+        screens:  ['Annuaire','Fiches membres','Admission','Communications'],
+        checks: [
+          'Fiches membres complètes avec photo, coordonnées et classification professionnelle',
+          'Gestion des statuts : actif, honoraire, suspendu, démissionnaire',
+          'Suivi des mandats et des rôles au sein du club (Président, Secrétaire, Trésorier…)',
+          'Historique des parrainages et de l\'ancienneté Rotary',
+          'Envoi de communications groupées par statut ou rôle',
+          'Export Excel / PDF de l\'annuaire et des listes personnalisées'
+        ]
+      },
+      cotisations: {
+        title:    'Cotisations & comptabilité',
+        subtitle: 'Suivi financier complet du club',
+        desc:     'Suivez les cotisations de chaque membre en temps réel, gérez les relances automatiques et éditez les reçus. La comptabilité du club est simplifiée grâce à un journal des écritures et des rapports financiers clairs.',
+        screens:  ['Cotisations','Comptabilité','Relances','Rapports'],
+        checks: [
+          'Tableau de bord des paiements : payé, en attente, en retard, partiel',
+          'Enregistrement des versements avec historique complet par membre',
+          'Relances automatiques envoyées aux membres en retard de cotisation',
+          'Édition de reçus et d\'attestations de paiement personnalisés',
+          'Journal comptable avec écritures débit/crédit',
+          'Rapports financiers mensuels, trimestriels et annuels exportables'
+        ]
+      },
+      reunions: {
+        title:    'Réunions & activités',
+        subtitle: 'Organisation et suivi des événements du club',
+        desc:     'Planifiez vos réunions hebdomadaires et vos projets de service. Enregistrez les présences, rédigez les procès-verbaux directement en ligne et suivez la participation de chaque membre tout au long de l\'année.',
+        screens:  ['Planification','Présences','PV & comptes-rendus','Service & actions'],
+        checks: [
+          'Calendrier des réunions hebdomadaires avec ordre du jour intégré',
+          'Enregistrement des présences avec taux de participation par membre',
+          'Rédaction et archivage des procès-verbaux directement en ligne',
+          'Gestion des activités de service : projets, bénévolat, collectes',
+          'Notifications et rappels automatiques avant chaque réunion',
+          'Historique complet des réunions et des délibérations du bureau'
+        ]
+      },
+      dashboard: {
+        title:    'Tableau de bord',
+        subtitle: 'Vue synthétique et indicateurs clés',
+        desc:     'Accédez en un seul regard à tous les indicateurs essentiels de votre club : évolution des effectifs, santé financière, taux de participation et avancement des projets en cours.',
+        screens:  ['KPIs du club','Statistiques','Tâches & rappels','Alertes'],
+        checks: [
+          'Vue synthétique : membres actifs, cotisations encaissées, prochaines réunions',
+          'Graphiques d\'évolution des membres et des finances sur l\'année',
+          'Alertes prioritaires : membres en retard, PV manquants, échéances proches',
+          'Accès rapide aux actions fréquentes (ajouter un membre, enregistrer un paiement…)',
+          'Interface personnalisée selon votre rôle : Président, Secrétaire, Trésorier',
+          'Tableau de bord exportable en PDF pour vos rapports de bureau ou d\'assemblée générale'
+        ]
+      }
+    }
+  },
+  en: {
+    tagline:         'The Club The Rotary Club Management Platform Association Management Platform',
+    heroTitle:       'Manage your club<br><em>simply and efficiently</em>',
+    heroDesc:        'CLUB MANAGER Pro centralises member management, dues, meetings and club activities in one secure platform.',
+    feat1Title:      'Member Management',
+    feat1Sub:        'Directory, statuses, history and communications',
+    feat2Title:      'Dues & Accounting',
+    feat2Sub:        'Payment tracking, reminders and financial reports',
+    feat3Title:      'Meetings & Activities',
+    feat3Sub:        'Scheduling, attendance and minutes',
+    feat4Title:      'Dashboard',
+    feat4Sub:        'Statistics and key indicators for your club',
+    footerDisclaimer:'Independent club and association management solution.',
+    welcome:         'Welcome',
+    welcomeSub:      'Sign in to your club space or register your club on the platform.',
+    tabLogin:        '<i class="fa-solid fa-right-to-bracket me-1"></i> Sign In',
+    tabRegister:     '<i class="fa-solid fa-user-plus me-1"></i> Create Account',
+    loginError:      'Incorrect credentials. Please check your username and password.',
+    labelUsername:   '<i class="fa-solid fa-user me-1"></i> Username',
+    phUsername:      'Your username',
+    labelPassword:   '<i class="fa-solid fa-lock me-1"></i> Password',
+    phPassword:      'Your password',
+    btnLogin:        '<i class="fa-solid fa-right-to-bracket me-2"></i> Sign In',
+    demoTitle:       'Demo Accounts',
+    roleAdmin:       'Administrator',
+    rolePresident:   'President',
+    roleSecretary:   'Secretary',
+    roleTreasurer:   'Treasurer',
+    registerInfo:    'Register your club in minutes and start managing your members for free.',
+    labelClubName:   'Club Name <span style="color:#dc3545">*</span>',
+    phClubName:      'e.g. Club of Fort-de-France',
+    labelDistrict:       'District',
+    phDistrict:          'e.g. District 7030',
+    labelDistrictNumber: 'District No.',
+    phDistrictNumber:    'e.g. 7030',
+    labelZoneNumber:     'Zone No.',
+    phZoneNumber:        'e.g. 34',
+    labelClubNumber:     'Club No.',
+    phClubNumber:        'e.g. 12345',
+    labelFirstName:  'First Name <span style="color:#dc3545">*</span>',
+    phFirstName:     'First name',
+    labelLastName:   'Last Name <span style="color:#dc3545">*</span>',
+    phLastName:      'Last name',
+    labelEmail:      'Email <span style="color:#dc3545">*</span>',
+    phEmail:         'your@email.com',
+    labelRegPassword:'Password <span style="color:#dc3545">*</span>',
+    phRegPassword:   'Minimum 8 characters',
+    btnCreateClub:   '<i class="fa-solid fa-rocket me-2"></i> Create My Club Space',
+    registerSuccess: 'Your club has been successfully created! You can now sign in.',
+    needHelp:        'Need help?',
+    contactSupport:  'Contact support',
+    fmCta:           '<i class="fa-solid fa-rocket me-2"></i> Register My Club for Free',
+    fmClose:         'Close',
+    features: {
+      membres: {
+        title:    'Member Management',
+        subtitle: 'Complete directory and profile management',
+        desc:     'Manage all your club members from a centralised directory. Track statuses, terms of office, sponsorships, and maintain a full history for every Rotarian.',
+        screens:  ['Directory','Member Profiles','Admission','Communications'],
+        checks: [
+          'Complete member profiles with photo, contact details and professional classification',
+          'Status management: active, honorary, suspended, resigned',
+          'Track terms of office and roles within the club (President, Secretary, Treasurer…)',
+          'Sponsorship history and Rotary seniority tracking',
+          'Group communications by status or role',
+          'Excel / PDF export of the directory and custom lists'
+        ]
+      },
+      cotisations: {
+        title:    'Dues & Accounting',
+        subtitle: 'Complete financial management for your club',
+        desc:     'Track each member\'s dues in real time, manage automated reminders and issue receipts. Club accounting is simplified with a full transaction ledger and clear financial reports.',
+        screens:  ['Dues','Accounting','Reminders','Reports'],
+        checks: [
+          'Payment dashboard: paid, pending, overdue, partial',
+          'Payment recording with full history per member',
+          'Automatic reminders sent to members with outstanding dues',
+          'Custom receipt and payment confirmation generation',
+          'Double-entry accounting ledger with debit/credit entries',
+          'Monthly, quarterly and annual financial reports exportable to PDF'
+        ]
+      },
+      reunions: {
+        title:    'Meetings & Activities',
+        subtitle: 'Organisation and tracking of club events',
+        desc:     'Schedule your weekly meetings and service projects. Record attendance, draft minutes directly online and track each member\'s participation throughout the year.',
+        screens:  ['Scheduling','Attendance','Minutes','Service & Actions'],
+        checks: [
+          'Weekly meeting calendar with integrated agenda',
+          'Attendance recording with participation rates per member',
+          'Online drafting and archiving of meeting minutes',
+          'Service activity management: projects, volunteering, fundraising',
+          'Automatic notifications and reminders before each meeting',
+          'Complete archive of meetings and board resolutions'
+        ]
+      },
+      dashboard: {
+        title:    'Dashboard',
+        subtitle: 'Summary view and key indicators',
+        desc:     'Get an at-a-glance view of all your club\'s essential indicators: membership trends, financial health, attendance rates and progress of ongoing projects.',
+        screens:  ['Club KPIs','Statistics','Tasks & Reminders','Alerts'],
+        checks: [
+          'Summary view: active members, collected dues, upcoming meetings',
+          'Year-on-year charts for membership and financial trends',
+          'Priority alerts: overdue payments, missing minutes, approaching deadlines',
+          'Quick access to frequent actions (add a member, record a payment…)',
+          'Personalised interface based on your role: President, Secretary, Treasurer',
+          'Exportable to PDF for board reports or general assembly presentations'
+        ]
+      }
+    }
+  },
+  es: {
+    tagline:         'La plataforma de gestión de clubes y asociaciones',
+    heroTitle:       'Gestione su club<br><em>de forma simple y eficiente</em>',
+    heroDesc:        'CLUB MANAGER Pro centraliza la gestión de miembros, cuotas, reuniones y actividades del club en una sola plataforma segura.',
+    feat1Title:      'Gestión de miembros',
+    feat1Sub:        'Directorio, estados, historial y comunicaciones',
+    feat2Title:      'Cuotas y contabilidad',
+    feat2Sub:        'Seguimiento de pagos, recordatorios e informes financieros',
+    feat3Title:      'Reuniones y actividades',
+    feat3Sub:        'Planificación, asistencia y actas',
+    feat4Title:      'Panel de control',
+    feat4Sub:        'Estadísticas e indicadores clave de su club',
+    footerDisclaimer:'Solución de gestión para clubes y asociaciones.',
+    welcome:         'Bienvenido',
+    welcomeSub:      'Inicie sesión en su espacio de club o registre su club en la plataforma.',
+    tabLogin:        '<i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar sesión',
+    tabRegister:     '<i class="fa-solid fa-user-plus me-1"></i> Crear cuenta',
+    loginError:      'Credenciales incorrectas. Verifique su nombre de usuario y contraseña.',
+    labelUsername:   '<i class="fa-solid fa-user me-1"></i> Usuario',
+    phUsername:      'Su nombre de usuario',
+    labelPassword:   '<i class="fa-solid fa-lock me-1"></i> Contraseña',
+    phPassword:      'Su contraseña',
+    btnLogin:        '<i class="fa-solid fa-right-to-bracket me-2"></i> Iniciar sesión',
+    demoTitle:       'Cuentas de demostración',
+    roleAdmin:       'Administrador',
+    rolePresident:   'Presidente',
+    roleSecretary:   'Secretario',
+    roleTreasurer:   'Tesorero',
+    registerInfo:    'Registre su club en pocos minutos y comience a gestionar sus miembros de forma gratuita.',
+    labelClubName:   'Nombre del club <span style="color:#dc3545">*</span>',
+    phClubName:      'Ej: Club de Fort-de-France',
+    labelDistrict:       'Distrito',
+    phDistrict:          'Ej: Distrito 7030',
+    labelDistrictNumber: 'N° de distrito',
+    phDistrictNumber:    'Ej: 7030',
+    labelZoneNumber:     'N° de zona',
+    phZoneNumber:        'Ej: 34',
+    labelClubNumber:     'N° de club',
+    phClubNumber:        'Ej: 12345',
+    labelFirstName:  'Nombre <span style="color:#dc3545">*</span>',
+    phFirstName:     'Nombre',
+    labelLastName:   'Apellido <span style="color:#dc3545">*</span>',
+    phLastName:      'Apellido',
+    labelEmail:      'Correo electrónico <span style="color:#dc3545">*</span>',
+    phEmail:         'su@correo.com',
+    labelRegPassword:'Contraseña <span style="color:#dc3545">*</span>',
+    phRegPassword:   'Mínimo 8 caracteres',
+    btnCreateClub:   '<i class="fa-solid fa-rocket me-2"></i> Crear mi espacio de club',
+    registerSuccess: '¡Su club ha sido creado con éxito! Ahora puede iniciar sesión.',
+    needHelp:        '¿Necesita ayuda?',
+    contactSupport:  'Contactar soporte',
+    fmCta:           '<i class="fa-solid fa-rocket me-2"></i> Registrar mi club gratis',
+    fmClose:         'Cerrar',
+    features: {
+      membres: {
+        title:    'Gestión de miembros',
+        subtitle: 'Directorio completo y gestión de perfiles',
+        desc:     'Gestione todos los miembros de su club desde un directorio centralizado. Realice un seguimiento de estados, mandatos, padrinos y mantenga un historial completo de cada rotario.',
+        screens:  ['Directorio','Fichas de miembros','Admisión','Comunicaciones'],
+        checks: [
+          'Fichas de miembros completas con foto, datos de contacto y clasificación profesional',
+          'Gestión de estados: activo, honorario, suspendido, dimitido',
+          'Seguimiento de mandatos y roles en el club (Presidente, Secretario, Tesorero…)',
+          'Historial de padrinos y antigüedad en Rotary',
+          'Comunicaciones grupales por estado o rol',
+          'Exportación a Excel / PDF del directorio y listas personalizadas'
+        ]
+      },
+      cotisaciones: {
+        title:    'Cuotas y contabilidad',
+        subtitle: 'Gestión financiera completa del club',
+        desc:     'Realice un seguimiento de las cuotas de cada miembro en tiempo real, gestione recordatorios automáticos y emita recibos. La contabilidad del club se simplifica con un libro de asientos y claros informes financieros.',
+        screens:  ['Cuotas','Contabilidad','Recordatorios','Informes'],
+        checks: [
+          'Panel de pagos: pagado, pendiente, atrasado, parcial',
+          'Registro de pagos con historial completo por miembro',
+          'Recordatorios automáticos a miembros con cuotas pendientes',
+          'Generación de recibos y confirmaciones de pago personalizados',
+          'Libro contable de doble entrada con asientos de débito/crédito',
+          'Informes financieros mensuales, trimestrales y anuales exportables'
+        ]
+      },
+      reunions: {
+        title:    'Reuniones y actividades',
+        subtitle: 'Organización y seguimiento de eventos del club',
+        desc:     'Planifique sus reuniones semanales y proyectos de servicio. Registre la asistencia, redacte actas directamente en línea y realice un seguimiento de la participación de cada miembro durante el año.',
+        screens:  ['Planificación','Asistencia','Actas','Servicio y acciones'],
+        checks: [
+          'Calendario de reuniones semanales con orden del día integrado',
+          'Registro de asistencia con tasas de participación por miembro',
+          'Redacción y archivo en línea de las actas de reunión',
+          'Gestión de actividades de servicio: proyectos, voluntariado, colectas',
+          'Notificaciones y recordatorios automáticos antes de cada reunión',
+          'Archivo completo de reuniones y resoluciones de la junta'
+        ]
+      },
+      dashboard: {
+        title:    'Panel de control',
+        subtitle: 'Vista resumida e indicadores clave',
+        desc:     'Acceda de un vistazo a todos los indicadores esenciales de su club: evolución de miembros, salud financiera, tasas de participación y avance de los proyectos en curso.',
+        screens:  ['KPIs del club','Estadísticas','Tareas y recordatorios','Alertas'],
+        checks: [
+          'Vista resumen: miembros activos, cuotas recaudadas, próximas reuniones',
+          'Gráficos de evolución de miembros y finanzas durante el año',
+          'Alertas prioritarias: pagos atrasados, actas faltantes, plazos próximos',
+          'Acceso rápido a acciones frecuentes (añadir miembro, registrar pago…)',
+          'Interfaz personalizada según su rol: Presidente, Secretario, Tesorero',
+          'Exportable a PDF para informes de junta o asamblea general'
+        ]
+      }
+    }
+  },
+  pt: {
+    tagline:         'A plataforma de gestão de clubes e associações',
+    heroTitle:       'Gerencie seu clube<br><em>de forma simples e eficiente</em>',
+    heroDesc:        'O CLUB MANAGER Pro centraliza a gestão de membros, contribuições, reuniões e atividades do clube numa única plataforma segura.',
+    feat1Title:      'Gestão de membros',
+    feat1Sub:        'Diretório, situações, histórico e comunicações',
+    feat2Title:      'Contribuições e contabilidade',
+    feat2Sub:        'Acompanhamento de pagamentos, lembretes e relatórios',
+    feat3Title:      'Reuniões e atividades',
+    feat3Sub:        'Planeamento, presenças e atas',
+    feat4Title:      'Painel de controlo',
+    feat4Sub:        'Estatísticas e indicadores-chave do seu clube',
+    footerDisclaimer:'Solução de gestão para clubes e associações.',
+    welcome:         'Bem-vindo',
+    welcomeSub:      'Inicie sessão no seu espaço de clube ou registe o seu clube na plataforma.',
+    tabLogin:        '<i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar sessão',
+    tabRegister:     '<i class="fa-solid fa-user-plus me-1"></i> Criar conta',
+    loginError:      'Credenciais incorretas. Verifique o seu nome de utilizador e palavra-passe.',
+    labelUsername:   '<i class="fa-solid fa-user me-1"></i> Utilizador',
+    phUsername:      'O seu nome de utilizador',
+    labelPassword:   '<i class="fa-solid fa-lock me-1"></i> Palavra-passe',
+    phPassword:      'A sua palavra-passe',
+    btnLogin:        '<i class="fa-solid fa-right-to-bracket me-2"></i> Iniciar sessão',
+    demoTitle:       'Contas de demonstração',
+    roleAdmin:       'Administrador',
+    rolePresident:   'Presidente',
+    roleSecretary:   'Secretário',
+    roleTreasurer:   'Tesoureiro',
+    registerInfo:    'Registe o seu clube em poucos minutos e comece a gerir os seus membros gratuitamente.',
+    labelClubName:   'Nome do clube <span style="color:#dc3545">*</span>',
+    phClubName:      'Ex: Rotary Club de Fort-de-France',
+    labelDistrict:       'Distrito',
+    phDistrict:          'Ex: Distrito 7030',
+    labelDistrictNumber: 'N° do distrito',
+    phDistrictNumber:    'Ex: 7030',
+    labelZoneNumber:     'N° de zona',
+    phZoneNumber:        'Ex: 34',
+    labelClubNumber:     'N° do clube',
+    phClubNumber:        'Ex: 12345',
+    labelFirstName:  'Nome <span style="color:#dc3545">*</span>',
+    phFirstName:     'Nome',
+    labelLastName:   'Apelido <span style="color:#dc3545">*</span>',
+    phLastName:      'Apelido',
+    labelEmail:      'Email <span style="color:#dc3545">*</span>',
+    phEmail:         'o.seu@email.com',
+    labelRegPassword:'Palavra-passe <span style="color:#dc3545">*</span>',
+    phRegPassword:   'Mínimo 8 caracteres',
+    btnCreateClub:   '<i class="fa-solid fa-rocket me-2"></i> Criar o meu espaço de clube',
+    registerSuccess: 'O seu clube foi criado com sucesso! Pode agora iniciar sessão.',
+    needHelp:        'Precisa de ajuda?',
+    contactSupport:  'Contactar o suporte',
+    fmCta:           '<i class="fa-solid fa-rocket me-2"></i> Registar o meu clube gratuitamente',
+    fmClose:         'Fechar',
+    features: {
+      membres: {
+        title:    'Gestão de membros',
+        subtitle: 'Diretório completo e gestão de perfis',
+        desc:     'Gira todos os membros do seu clube a partir de um diretório centralizado. Acompanhe situações, mandatos, padrinhos e mantenha um historial completo de cada rotário.',
+        screens:  ['Diretório','Fichas de membros','Admissão','Comunicações'],
+        checks: [
+          'Fichas de membros completas com foto, contactos e classificação profissional',
+          'Gestão de situações: ativo, honorário, suspenso, demissionário',
+          'Acompanhamento de mandatos e funções no clube (Presidente, Secretário, Tesoureiro…)',
+          'Historial de apadrinhamentos e antiguidade no Rotary',
+          'Comunicações em grupo por situação ou função',
+          'Exportação para Excel / PDF do diretório e listas personalizadas'
+        ]
+      },
+      cotisations: {
+        title:    'Contribuições e contabilidade',
+        subtitle: 'Gestão financeira completa do clube',
+        desc:     'Acompanhe as contribuições de cada membro em tempo real, gira lembretes automáticos e emita recibos. A contabilidade do clube é simplificada com um livro de lançamentos e relatórios financeiros claros.',
+        screens:  ['Contribuições','Contabilidade','Lembretes','Relatórios'],
+        checks: [
+          'Painel de pagamentos: pago, pendente, em atraso, parcial',
+          'Registo de pagamentos com historial completo por membro',
+          'Lembretes automáticos enviados a membros com contribuições em atraso',
+          'Geração de recibos e confirmações de pagamento personalizados',
+          'Livro contabilístico de partidas dobradas com lançamentos de débito/crédito',
+          'Relatórios financeiros mensais, trimestrais e anuais exportáveis'
+        ]
+      },
+      reunions: {
+        title:    'Reuniões e atividades',
+        subtitle: 'Organização e acompanhamento de eventos do clube',
+        desc:     'Planeie as suas reuniões semanais e projetos de serviço. Registe presenças, redija atas diretamente online e acompanhe a participação de cada membro ao longo do ano.',
+        screens:  ['Planeamento','Presenças','Atas','Serviço e ações'],
+        checks: [
+          'Calendário de reuniões semanais com ordem de trabalhos integrada',
+          'Registo de presenças com taxas de participação por membro',
+          'Redação e arquivo online de atas de reunião',
+          'Gestão de atividades de serviço: projetos, voluntariado, angariações',
+          'Notificações e lembretes automáticos antes de cada reunião',
+          'Arquivo completo de reuniões e deliberações da direção'
+        ]
+      },
+      dashboard: {
+        title:    'Painel de controlo',
+        subtitle: 'Vista resumida e indicadores-chave',
+        desc:     'Aceda de relance a todos os indicadores essenciais do seu clube: evolução dos sócios, saúde financeira, taxas de participação e progresso dos projetos em curso.',
+        screens:  ['KPIs do clube','Estatísticas','Tarefas e lembretes','Alertas'],
+        checks: [
+          'Vista resumida: membros ativos, contribuições cobradas, próximas reuniões',
+          'Gráficos de evolução de membros e finanças ao longo do ano',
+          'Alertas prioritários: pagamentos em atraso, atas em falta, prazos próximos',
+          'Acesso rápido a ações frequentes (adicionar membro, registar pagamento…)',
+          'Interface personalizada consoante a sua função: Presidente, Secretário, Tesoureiro',
+          'Exportável para PDF para relatórios de direção ou assembleia geral'
+        ]
+      }
+    }
+  }
+};
+
+var LANG_META = {
+  fr: { flag: '🇫🇷', name: 'Français' },
+  en: { flag: '🇬🇧', name: 'English' },
+  es: { flag: '🇪🇸', name: 'Español' },
+  pt: { flag: '🇵🇹', name: 'Português' }
+};
+
+var currentLang = localStorage.getItem('rm_lang') || 'fr';
+
+/* ---- Apply translations ---- */
+function applyTranslations(lang) {
+  var t = T[lang];
+  if (!t) return;
+  document.documentElement.lang = lang;
+
+  // innerHTML keys
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n-html');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  // textContent / innerHTML keys
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  // placeholder keys
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] !== undefined) el.placeholder = t[key];
+  });
+  // Page title
+  document.title = 'CLUB MANAGER Pro — ' + t.tagline;
+}
+
+/* ---- Language switcher UI ---- */
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('rm_lang', lang);
+  var meta = LANG_META[lang];
+  document.getElementById('currentFlag').textContent = meta.flag;
+  document.getElementById('currentLang').textContent = meta.name;
+  // Update options
+  Object.keys(LANG_META).forEach(function(l) {
+    var opt = document.getElementById('opt-' + l);
+    if (!opt) return;
+    opt.classList.toggle('active', l === lang);
+    var check = opt.querySelector('.check');
+    if (l === lang) {
+      if (!check) {
+        var i = document.createElement('i');
+        i.className = 'fa-solid fa-check check';
+        opt.appendChild(i);
+      }
+    } else {
+      if (check) check.remove();
+    }
+  });
+  applyTranslations(lang);
+  closeLangMenu();
+}
+
+function toggleLangMenu() {
+  document.getElementById('langSelector').classList.toggle('open');
+}
+function closeLangMenu() {
+  document.getElementById('langSelector').classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  if (!document.getElementById('langSelector').contains(e.target)) closeLangMenu();
+});
+
+/* ---- Feature modal ---- */
+var FEATURE_ICONS = {
+  membres:     { icon: 'fa-solid fa-users',       color: '#0067C8', bg: 'rgba(0,103,200,0.1)' },
+  cotisations: { icon: 'fa-solid fa-coins',        color: '#d4900f', bg: 'rgba(247,168,27,0.12)' },
+  reunions:    { icon: 'fa-solid fa-calendar-days',color: '#17a2b8', bg: 'rgba(23,162,184,0.1)' },
+  dashboard:   { icon: 'fa-solid fa-chart-line',   color: '#28a745', bg: 'rgba(40,167,69,0.1)' }
+};
+var SCREEN_ICONS = {
+  membres:     ['fa-solid fa-address-book','fa-solid fa-id-card','fa-solid fa-user-plus','fa-solid fa-envelope'],
+  cotisations: ['fa-solid fa-file-invoice-dollar','fa-solid fa-book-open','fa-solid fa-bell','fa-solid fa-chart-pie'],
+  reunions:    ['fa-solid fa-calendar-plus','fa-solid fa-clipboard-check','fa-solid fa-file-lines','fa-solid fa-hands-helping'],
+  dashboard:   ['fa-solid fa-gauge-high','fa-solid fa-chart-bar','fa-solid fa-list-check','fa-solid fa-bell']
+};
+var SCREEN_COLORS = {
+  membres:     ['#0067C8','#17458F','#28a745','#F7A800'],
+  cotisations: ['#d4900f','#0067C8','#dc3545','#28a745'],
+  reunions:    ['#17a2b8','#0067C8','#17458F','#28a745'],
+  dashboard:   ['#28a745','#0067C8','#F7A800','#dc3545']
+};
+
+function openFeature(key) {
+  var t = T[currentLang];
+  var f = t.features[key] || T['fr'].features[key];
+  var meta = FEATURE_ICONS[key];
+  var modal = document.getElementById('featureModal');
+
+  document.getElementById('fmTitle').textContent = f.title;
+  document.getElementById('fmSubtitle').textContent = f.subtitle;
+  document.getElementById('fmDesc').textContent = f.desc;
+
+  var icon = document.getElementById('fmIcon');
+  icon.innerHTML = '<i class="' + meta.icon + '" style="color:' + meta.color + '"></i>';
+  icon.style.background = meta.bg;
+
+  var icons = SCREEN_ICONS[key];
+  var colors = SCREEN_COLORS[key];
+  document.getElementById('fmScreens').innerHTML = f.screens.map(function(s, i) {
+    return '<div class="screen-card"><i class="' + icons[i] + '" style="color:' + colors[i] + '"></i><span>' + s + '</span></div>';
+  }).join('');
+
+  document.getElementById('fmChecklist').innerHTML = f.checks.map(function(c) {
+    return '<li><i class="fa-solid fa-circle-check"></i>' + c + '</li>';
+  }).join('');
+
+  document.getElementById('fmCta').innerHTML = t.fmCta;
+  document.getElementById('fmClose').textContent = t.fmClose;
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFeature() {
+  document.getElementById('featureModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeFeatureIfOutside(e) {
+  if (e.target === document.getElementById('featureModal')) closeFeature();
+}
+
+/* ---- Tab switcher ---- */
+function switchTab(tab, btn) {
+  document.querySelectorAll('.login-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.login-form-section').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+function switchTabDirect(tab) {
+  document.querySelectorAll('.login-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.login-form-section').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('tab-' + tab).classList.add('active');
+  var idx = tab === 'login' ? 0 : 1;
+  document.querySelectorAll('.login-tab')[idx].classList.add('active');
+}
+
+/* ---- Password toggle ---- */
+function togglePassword() {
+  var inp = document.getElementById('loginPassword');
+  var icon = document.getElementById('eyeIcon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'fa-solid fa-eye-slash';
+  } else {
+    inp.type = 'password';
+    icon.className = 'fa-solid fa-eye';
+  }
+}
+
+/* ---- Login form ---- */
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var u = document.getElementById('loginUsername').value.trim();
+  var p = document.getElementById('loginPassword').value;
+  var result = RC.Auth.login(u, p);
+  if (result) {
+    if (!RC.Setup.isSetupDone()) {
+      RC.Setup.checkAndRun();
+    } else {
+      window.location.href = 'dashboard.html';
+    }
+  } else {
+    var errDiv = document.getElementById('login-error');
+    document.getElementById('login-error-msg').textContent = T[currentLang].loginError || T.fr.loginError;
+    errDiv.classList.remove('d-none');
+  }
+});
+
+/* ---- Register form ---- */
+function handleRegister(e) {
+  e.preventDefault();
+  var email    = document.getElementById('regEmail').value.trim();
+  var password = document.getElementById('regPassword').value;
+  var confirm  = document.getElementById('regPasswordConfirm').value;
+  var prenom   = document.getElementById('regFirstName').value.trim();
+  var nom      = document.getElementById('regLastName').value.trim();
+
+  var errDiv  = document.getElementById('register-error');
+  var errMsg  = document.getElementById('register-error-msg');
+  errDiv.classList.add('d-none');
+
+  if (password !== confirm) {
+    errMsg.textContent = 'Les mots de passe ne correspondent pas.';
+    errDiv.classList.remove('d-none');
+    return;
+  }
+  if (password.length < 8) {
+    errMsg.textContent = 'Le mot de passe doit contenir au moins 8 caractères.';
+    errDiv.classList.remove('d-none');
+    return;
+  }
+
+  var users = RC.Storage.getAll(RC.CONFIG.STORAGE_KEYS.users) || [];
+  var exists = users.find(function(u) { return u.email === email || u.username === email; });
+  if (exists) {
+    errMsg.textContent = 'Cette adresse email est déjà utilisée.';
+    errDiv.classList.remove('d-none');
+    return;
+  }
+
+  var newUser = {
+    id: 'usr_' + Date.now(),
+    username: email,
+    email: email,
+    passwordHash: RC.Auth.hashPassword(password),
+    role: 'admin',
+    nom: nom,
+    prenom: prenom,
+    active: true,
+    createdAt: new Date().toISOString()
+  };
+  users.push(newUser);
+  RC.Storage.set(RC.CONFIG.STORAGE_KEYS.users, users);
+
+  document.getElementById('register-success').classList.remove('d-none');
+  document.getElementById('registerForm').reset();
+
+  setTimeout(function() {
+    var result = RC.Auth.login(email, password);
+    if (result) {
+      localStorage.removeItem(RC.Setup.SETUP_KEY);
+      RC.Setup.checkAndRun();
+    }
+  }, 800);
+}
+
+/* ---- Init ---- */
+setLang(currentLang);
+
+if (RC.Auth.isLoggedIn()) {
+  if (!RC.Setup.isSetupDone()) {
+    RC.Setup.checkAndRun();
+  } else {
+    window.location.href = 'dashboard.html';
+  }
+}
+</script>
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').then(function(reg) {
+      console.log('[App] Service Worker enregistré:', reg.scope);
+
+      // Détection d'une mise à jour disponible
+      reg.addEventListener('updatefound', function() {
+        var newWorker = reg.installing;
+        newWorker.addEventListener('statechange', function() {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            _showUpdateBanner(newWorker);
+          }
+        });
+      });
+    }).catch(function(err) {
+      console.warn('[App] Service Worker non enregistré:', err);
+    });
+  });
+
+  // Écouter les messages du SW
+  navigator.serviceWorker.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'SW_UPDATED') {
+      console.log('[App] Nouvelle version SW:', event.data.version);
+    }
+  });
+}
+
+function _showUpdateBanner(newWorker) {
+  var banner = document.createElement('div');
+  banner.id  = 'rm-update-banner';
+  banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#17458F;color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:9999;box-shadow:0 -4px 20px rgba(0,0,0,0.3);font-family:Open Sans,sans-serif;';
+  banner.innerHTML =
+    '<span><i class="fa-solid fa-rotate me-2"></i><strong>Nouvelle version disponible</strong> — Rechargez pour mettre à jour CLUB MANAGER Pro</span>' +
+    '<div class="d-flex gap-2">' +
+    '<button onclick="document.getElementById(\'rm-update-banner\').remove()" style="background:transparent;border:1px solid rgba(255,255,255,0.5);color:#fff;padding:6px 14px;border-radius:6px;cursor:pointer;">Plus tard</button>' +
+    '<button onclick="newWorker.postMessage({type:\'SKIP_WAITING\'})" style="background:#F7A800;border:none;color:#000;font-weight:700;padding:6px 18px;border-radius:6px;cursor:pointer;">Mettre à jour</button>' +
+    '</div>';
+  document.body.appendChild(banner);
+
+  // Quand le nouveau SW prend le contrôle, recharger
+  navigator.serviceWorker.addEventListener('controllerchange', function() {
+    window.location.reload();
+  });
+}
+</script>
+</body>
+</html>

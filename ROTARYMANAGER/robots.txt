@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /landing.html
+Allow: /legal.html
+Allow: /checkout-success.html
+
+# Exclure les pages applicatives (pas de valeur SEO)
+Disallow: /dashboard.html
+Disallow: /index.html
+Disallow: /superadmin.html
+Disallow: /generate-icons.html
+Disallow: /js/
+Disallow: /css/
+
+# Fichiers système
+Disallow: /sw.js
+Disallow: /manifest.json
+
+Sitemap: https://rotarymanager.netlify.app/sitemap.xml

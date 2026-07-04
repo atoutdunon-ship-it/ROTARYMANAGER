@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!-- Outil de génération des icônes PWA pour RotaryManager -->
+<!-- Ouvrir ce fichier dans Chrome, puis cliquer sur "Générer toutes les icônes" -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Générateur d'icônes RotaryManager</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 30px; max-width: 700px; margin: 0 auto; }
+  h1 { color: #0067C8; }
+  .icon-grid { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+  .icon-item { text-align: center; font-size: 11px; color: #666; }
+  button { background: #0067C8; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 15px; cursor: pointer; margin: 8px 4px; }
+  button:hover { background: #17458F; }
+  .note { background: #fff3cd; padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>🎨 Générateur d'icônes PWA — RotaryManager</h1>
+<p>Cet outil génère automatiquement toutes les icônes nécessaires pour l'installation de l'application sur Android, iOS et Desktop.</p>
+
+<button onclick="generateAll()">⬇️ Générer et télécharger toutes les icônes</button>
+<button onclick="previewAll()">👁 Prévisualiser</button>
+
+<div class="icon-grid" id="preview-grid"></div>
+
+<div class="note">
+  <strong>Instructions :</strong><br>
+  1. Cliquez "Générer et télécharger toutes les icônes"<br>
+  2. Chaque icône sera téléchargée automatiquement<br>
+  3. Placez tous les fichiers PNG dans le dossier <code>img/icons/</code> de RotaryManager<br>
+  4. Les tailles requises : 72, 96, 128, 144, 152, 192, 384, 512 px
+</div>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+const SIZES = [72, 96, 128, 144, 152, 192, 384, 512];
+
+// Couleurs Rotary
+const BG_COLOR     = '#17458F';   // Bleu foncé Rotary
+const WHEEL_COLOR  = '#FFFFFF';   // Blanc pour la roue
+const GOLD_COLOR   = '#F7A800';   // Or Rotary
+
+function drawIcon(size) {
+  var canvas = document.getElementById('canvas');
+  canvas.width  = size;
+  canvas.height = size;
+  var ctx = canvas.getContext('2d');
+
+  // Fond dégradé bleu Rotary
+  var grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#0067C8');
+  grad.addColorStop(1, '#17458F');
+  ctx.fillStyle = grad;
+
+  // Fond arrondi (masquable)
+  var r = size * 0.18;
+  ctx.beginPath();
+  ctx.moveTo(r, 0);
+  ctx.lineTo(size - r, 0);
+  ctx.quadraticCurveTo(size, 0, size, r);
+  ctx.lineTo(size, size - r);
+  ctx.quadraticCurveTo(size, size, size - r, size);
+  ctx.lineTo(r, size);
+  ctx.quadraticCurveTo(0, size, 0, size - r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  // Dessiner la roue Rotary simplifiée
+  var cx = size / 2;
+  var cy = size * 0.48;
+  var outerR = size * 0.36;
+  var innerR = size * 0.12;
+  var toothR = size * 0.07;
+  var nTeeth = 24;
+
+  ctx.strokeStyle = WHEEL_COLOR;
+  ctx.lineWidth   = size * 0.03;
+  ctx.fillStyle   = 'transparent';
+
+  // Cercle extérieur (roue dentée)
+  ctx.beginPath();
+  for (var i = 0; i < nTeeth; i++) {
+    var angle     = (i / nTeeth) * 2 * Math.PI - Math.PI / 2;
+    var nextAngle = ((i + 0.5) / nTeeth) * 2 * Math.PI - Math.PI / 2;
+    var outerX = cx + outerR * Math.cos(angle);
+    var outerY = cy + outerR * Math.sin(angle);
+    var toothX = cx + (outerR + toothR) * Math.cos(nextAngle);
+    var toothY = cy + (outerR + toothR) * Math.sin(nextAngle);
+    if (i === 0) ctx.moveTo(outerX, outerY);
+    else ctx.lineTo(outerX, outerY);
+    ctx.lineTo(toothX, toothY);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.fill();
+  ctx.stroke();
+
+  // Cercle intérieur
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, 2 * Math.PI);
+  ctx.fillStyle = GOLD_COLOR;
+  ctx.fill();
+
+  // Rayons (6 rayons)
+  ctx.strokeStyle = WHEEL_COLOR;
+  ctx.lineWidth   = size * 0.025;
+  for (var j = 0; j < 6; j++) {
+    var a = (j / 6) * 2 * Math.PI - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + innerR * 1.2 * Math.cos(a), cy + innerR * 1.2 * Math.sin(a));
+    ctx.lineTo(cx + outerR * 0.88 * Math.cos(a), cy + outerR * 0.88 * Math.sin(a));
+    ctx.stroke();
+  }
+
+  // Texte "RM" en bas
+  var fontSize = Math.max(size * 0.14, 8);
+  ctx.fillStyle   = '#FFFFFF';
+  ctx.font        = 'bold ' + fontSize + 'px Arial';
+  ctx.textAlign   = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('RM', cx, cy + outerR + size * 0.1);
+
+  return canvas.toDataURL('image/png');
+}
+
+function previewAll() {
+  var grid = document.getElementById('preview-grid');
+  grid.innerHTML = '';
+  SIZES.forEach(function(size) {
+    var dataUrl = drawIcon(size);
+    var div = document.createElement('div');
+    div.className = 'icon-item';
+    var img = document.createElement('img');
+    img.src    = dataUrl;
+    img.width  = Math.min(size, 128);
+    img.height = Math.min(size, 128);
+    img.style.border = '1px solid #ddd';
+    img.style.borderRadius = '12px';
+    div.appendChild(img);
+    div.appendChild(document.createElement('br'));
+    div.appendChild(document.createTextNode(size + 'x' + size));
+    grid.appendChild(div);
+  });
+}
+
+function generateAll() {
+  SIZES.forEach(function(size) {
+    var dataUrl = drawIcon(size);
+    var a = document.createElement('a');
+    a.href     = dataUrl;
+    a.download = 'icon-' + size + '.png';
+    a.click();
+  });
+  alert('✅ ' + SIZES.length + ' icônes téléchargées.\nDéplacez-les dans le dossier img/icons/ de ROTARYMANAGER.');
+}
+
+// Prévisualisation automatique
+window.onload = previewAll;
+</script>
+</body>
+</html>

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin — CLUB MANAGER Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800;900&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --blue:#0067C8; --navy:#0a1628; --green:#22c55e; --red:#ef4444; --sky:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { font-family:'Open Sans',sans-serif; background:#0a1628; color:#e0e6f0; min-height:100vh; margin:0; }
+
+    /* ── AUTH ────────────────────────────────────── */
+    #auth-screen { min-height:100vh; display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at center,#17458F 0%,#0a1628 70%); }
+    .auth-box { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:48px 40px; width:420px; max-width:95vw; text-align:center; box-shadow:0 40px 80px rgba(0,0,0,0.5); }
+    .auth-logo { font-size:13px; font-weight:900; letter-spacing:1.5px; color:#fff; text-transform:uppercase; margin-bottom:24px; }
+    .auth-logo em { font-family:'Dancing Script',cursive; font-style:normal; font-weight:700; font-size:16px; color:#38bdf8; text-transform:none; }
+    .auth-title { font-size:22px; font-weight:800; margin-bottom:6px; }
+    .auth-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:28px; }
+    .auth-input { width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:14px 16px; font-size:16px; color:#fff; font-family:'JetBrains Mono',monospace; letter-spacing:2px; text-align:center; outline:none; transition:border-color 0.2s; margin-bottom:16px; }
+    .auth-input:focus { border-color:#38bdf8; }
+    .auth-btn { width:100%; background:#17458F; color:#fff; border:none; border-radius:10px; padding:14px; font-size:15px; font-weight:800; cursor:pointer; font-family:'Open Sans',sans-serif; transition:all 0.2s; }
+    .auth-btn:hover { background:#0067C8; transform:translateY(-1px); }
+    .auth-error { color:#ef4444; font-size:13px; margin-top:10px; display:none; }
+
+    /* ── LAYOUT ─────────────────────────────────── */
+    #admin-screen { display:none; min-height:100vh; }
+    .sa-topbar { background:rgba(255,255,255,0.04); border-bottom:1px solid rgba(255,255,255,0.1); padding:12px 28px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; backdrop-filter:blur(10px); }
+    .sa-brand { font-size:13px; font-weight:900; letter-spacing:1.5px; color:#fff; text-transform:uppercase; }
+    .sa-brand em { font-family:'Dancing Script',cursive; font-style:normal; font-weight:700; font-size:16px; color:#38bdf8; text-transform:none; }
+    .sa-topbar-right { display:flex; align-items:center; gap:12px; }
+    .sa-server-status { font-size:11px; padding:4px 10px; border-radius:50px; font-weight:700; }
+    .sa-server-status.ok  { background:rgba(34,197,94,0.15); color:#22c55e; border:1px solid rgba(34,197,94,0.3); }
+    .sa-server-status.err { background:rgba(239,68,68,0.15);  color:#ef4444; border:1px solid rgba(239,68,68,0.3); }
+    .sa-server-status.pending { background:rgba(255,255,255,0.08); color:#aaa; }
+    .btn-topbar-sa { background:rgba(255,255,255,0.08); border:none; color:rgba(255,255,255,0.7); border-radius:8px; padding:7px 14px; font-size:13px; cursor:pointer; font-family:'Open Sans',sans-serif; transition:all 0.2s; }
+    .btn-topbar-sa:hover { background:rgba(255,255,255,0.15); color:#fff; }
+    .btn-topbar-sa.danger { color:#ef4444; }
+
+    /* ── TABS ───────────────────────────────────── */
+    .sa-nav { background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.08); padding:0 28px; display:flex; gap:2px; overflow-x:auto; }
+    .sa-tab { padding:12px 18px; border-radius:0; font-size:13px; font-weight:600; cursor:pointer; color:rgba(255,255,255,0.45); background:transparent; border:none; border-bottom:2px solid transparent; transition:all 0.2s; white-space:nowrap; font-family:'Open Sans',sans-serif; }
+    .sa-tab.active { color:#38bdf8; border-bottom-color:#38bdf8; }
+    .sa-tab:hover:not(.active) { color:rgba(255,255,255,0.8); }
+    .sa-panel { display:none; padding:28px; max-width:1400px; margin:0 auto; }
+    .sa-panel.active { display:block; }
+
+    /* ── CARDS ─────────────────────────────────── */
+    .sa-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); border-radius:14px; padding:22px 24px; margin-bottom:20px; }
+    .sa-card-title { font-size:13px; font-weight:700; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:16px; }
+
+    /* ── STATS ─────────────────────────────────── */
+    .sa-stats-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin-bottom:24px; }
+    .sa-stat { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:14px; padding:20px 22px; }
+    .sa-stat-num { font-size:28px; font-weight:900; color:#fff; line-height:1; margin:8px 0 4px; }
+    .sa-stat-label { font-size:12px; color:rgba(255,255,255,0.45); }
+    .sa-stat-icon { font-size:18px; }
+    .sa-stat-delta { font-size:11px; font-weight:700; margin-top:6px; }
+    .delta-up { color:#22c55e; }
+    .delta-down { color:#ef4444; }
+
+    /* ── TABLES ─────────────────────────────────── */
+    .sa-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .sa-table th { padding:10px 14px; text-align:left; color:rgba(255,255,255,0.35); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .sa-table td { padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.05); vertical-align:middle; }
+    .sa-table tr:last-child td { border:none; }
+    .sa-table tr:hover td { background:rgba(255,255,255,0.03); }
+
+    /* ── BADGES ─────────────────────────────────── */
+    .badge-plan { font-size:11px; font-weight:700; padding:3px 10px; border-radius:50px; }
+    .badge-plan-lite     { background:rgba(108,117,125,0.25); color:#aaa; }
+    .badge-plan-standard { background:rgba(0,103,200,0.25); color:#7ab4ff; }
+    .badge-plan-full     { background:rgba(56,189,248,0.2); color:#38bdf8; }
+    .badge-status { font-size:11px; font-weight:700; padding:3px 10px; border-radius:50px; }
+    .badge-status-active    { background:rgba(34,197,94,0.15); color:#22c55e; }
+    .badge-status-suspended { background:rgba(245,158,11,0.15); color:#f59e0b; }
+    .badge-status-revoked   { background:rgba(239,68,68,0.15); color:#ef4444; }
+    .badge-status-expired   { background:rgba(107,114,128,0.2); color:#9ca3af; }
+    .badge-status-cancelled { background:rgba(107,114,128,0.2); color:#9ca3af; }
+
+    /* ── BOUTONS ─────────────────────────────────── */
+    .sa-btn { border:none; border-radius:8px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; font-family:'Open Sans',sans-serif; transition:all 0.2s; display:inline-flex; align-items:center; gap:6px; }
+    .sa-btn-primary { background:#17458F; color:#fff; }
+    .sa-btn-primary:hover { background:#0067C8; }
+    .sa-btn-danger  { background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3); }
+    .sa-btn-danger:hover  { background:rgba(239,68,68,0.3); }
+    .sa-btn-success { background:rgba(34,197,94,0.15); color:#22c55e; border:1px solid rgba(34,197,94,0.3); }
+    .sa-btn-sm { padding:5px 10px; font-size:12px; border-radius:6px; }
+
+    /* ── FORMULAIRES ─────────────────────────────── */
+    .sa-input { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:9px 14px; font-size:13px; color:#fff; width:100%; outline:none; font-family:'Open Sans',sans-serif; transition:border-color 0.2s; }
+    .sa-input:focus { border-color:#38bdf8; }
+    .sa-select { background:#152038; border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:9px 14px; font-size:13px; color:#fff; width:100%; outline:none; font-family:'Open Sans',sans-serif; }
+    .sa-label { font-size:12px; font-weight:600; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:5px; display:block; }
+
+    /* ── MONITORING ─────────────────────────────── */
+    .monitor-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-bottom:20px; }
+    .monitor-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:16px 20px; display:flex; align-items:center; gap:14px; }
+    .monitor-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .monitor-icon.ok  { background:rgba(34,197,94,0.15); color:#22c55e; }
+    .monitor-icon.err { background:rgba(239,68,68,0.15); color:#ef4444; }
+    .monitor-icon.warn { background:rgba(245,158,11,0.15); color:#f59e0b; }
+    .monitor-icon.info { background:rgba(56,189,248,0.12); color:#38bdf8; }
+    .monitor-label { font-size:12px; color:rgba(255,255,255,0.45); margin-bottom:2px; }
+    .monitor-val { font-size:16px; font-weight:700; color:#fff; }
+
+    /* ── MRR CHART PLACEHOLDER ──────────────────── */
+    .mrr-bars { display:flex; align-items:flex-end; gap:6px; height:80px; padding-bottom:4px; }
+    .mrr-bar { flex:1; border-radius:4px 4px 0 0; background:linear-gradient(to top,#17458F,#38bdf8); min-width:8px; transition:height 0.4s ease; position:relative; cursor:default; }
+    .mrr-bar:hover::after { content:attr(data-val); position:absolute; bottom:calc(100% + 4px); left:50%; transform:translateX(-50%); background:#1e2d44; color:#fff; font-size:11px; padding:2px 6px; border-radius:4px; white-space:nowrap; }
+    .mrr-months { display:flex; gap:6px; }
+    .mrr-month { flex:1; font-size:10px; color:rgba(255,255,255,0.3); text-align:center; }
+
+    /* ── LOG ─────────────────────────────────────── */
+    .log-line { font-family:'JetBrains Mono',monospace; font-size:12px; padding:5px 10px; border-bottom:1px solid rgba(255,255,255,0.04); }
+    .log-ok  { color:#22c55e; }
+    .log-err { color:#ef4444; }
+    .log-warn { color:#f59e0b; }
+    .log-info { color:#38bdf8; }
+
+    /* ── TOAST ───────────────────────────────────── */
+    .sa-toast { position:fixed; bottom:28px; right:28px; padding:12px 22px; border-radius:10px; font-size:14px; font-weight:600; z-index:9999; opacity:0; transition:opacity 0.3s; pointer-events:none; }
+    .sa-toast.show { opacity:1; }
+
+    /* ── SPINNER ─────────────────────────────────── */
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,0.2); border-top-color:#38bdf8; border-radius:50%; animation:spin 0.8s linear infinite; vertical-align:middle; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    @media(max-width:768px) { .sa-panel { padding:16px; } .sa-stats-grid { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ AUTH -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">CLUB MANAGER <em>Pro</em></div>
+    <div class="auth-title">Super Admin</div>
+    <div class="auth-sub">Panneau d'administration global</div>
+    <input type="password" class="auth-input" id="sa-pwd" placeholder="Mot de passe" autocomplete="current-password"
+           onkeydown="if(event.key==='Enter')SA._login()">
+    <button class="auth-btn" onclick="SA._login()"><i class="fa-solid fa-shield-halved me-2"></i>Accéder</button>
+    <div class="auth-error" id="auth-error">Mot de passe incorrect.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ MAIN -->
+<div id="admin-screen">
+
+  <!-- Topbar -->
+  <div class="sa-topbar">
+    <div class="sa-brand">CLUB MANAGER <em>Pro</em> <span style="opacity:.4;margin:0 8px;">·</span> <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.4);">Super Admin</span></div>
+    <div class="sa-topbar-right">
+      <span class="sa-server-status pending" id="server-status-badge"><span class="spinner"></span> Connexion…</span>
+      <button class="btn-topbar-sa" onclick="SA._refresh()" title="Actualiser"><i class="fa-solid fa-rotate-right"></i></button>
+      <button class="btn-topbar-sa" onclick="SA._switchTab('settings')" title="Paramètres"><i class="fa-solid fa-gear"></i></button>
+      <button class="btn-topbar-sa danger" onclick="SA._logout()"><i class="fa-solid fa-right-from-bracket me-1"></i>Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Tabs nav -->
+  <div class="sa-nav">
+    <button class="sa-tab active" onclick="SA._switchTab('dashboard')"><i class="fa-solid fa-chart-line me-1"></i>Dashboard</button>
+    <button class="sa-tab" onclick="SA._switchTab('clients')"><i class="fa-solid fa-key me-1"></i>Clients</button>
+    <button class="sa-tab" onclick="SA._switchTab('prospects')"><i class="fa-solid fa-user-plus me-1"></i>Prospects <span id="badge-leads" style="display:none;background:rgba(56,189,248,0.25);color:#38bdf8;font-size:10px;padding:1px 6px;border-radius:50px;margin-left:4px;"></span></button>
+    <button class="sa-tab" onclick="SA._switchTab('deploy')"><i class="fa-solid fa-rocket me-1"></i>Déploiement</button>
+    <button class="sa-tab" onclick="SA._switchTab('monitoring')"><i class="fa-solid fa-heart-pulse me-1"></i>Monitoring</button>
+    <button class="sa-tab" onclick="SA._switchTab('sequences')"><i class="fa-solid fa-envelope-open-text me-1"></i>Emails</button>
+    <button class="sa-tab" onclick="SA._switchTab('settings')"><i class="fa-solid fa-gear me-1"></i>Paramètres</button>
+  </div>
+
+  <!-- ══ DASHBOARD ══════════════════════════════════════════════════ -->
+  <div class="sa-panel active" id="panel-dashboard">
+
+    <div class="sa-stats-grid" id="dash-stats">
+      <div class="sa-stat"><div class="sa-stat-icon" style="color:#38bdf8;"><i class="fa-solid fa-chart-line"></i></div><div class="sa-stat-num" id="st-mrr">—</div><div class="sa-stat-label">MRR (€/mois)</div></div>
+      <div class="sa-stat"><div class="sa-stat-icon" style="color:#22c55e;"><i class="fa-solid fa-users"></i></div><div class="sa-stat-num" id="st-active">—</div><div class="sa-stat-label">Clients actifs</div></div>
+      <div class="sa-stat"><div class="sa-stat-icon" style="color:#f59e0b;"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="sa-stat-num" id="st-suspended">—</div><div class="sa-stat-label">En période de grâce</div></div>
+      <div class="sa-stat"><div class="sa-stat-icon" style="color:#ef4444;"><i class="fa-solid fa-ban"></i></div><div class="sa-stat-num" id="st-churn">—</div><div class="sa-stat-label">Churns (30 jours)</div></div>
+      <div class="sa-stat"><div class="sa-stat-icon" style="color:#a78bfa;"><i class="fa-solid fa-dollar-sign"></i></div><div class="sa-stat-num" id="st-arr">—</div><div class="sa-stat-label">ARR estimé (€/an)</div></div>
+      <div class="sa-stat"><div class="sa-stat-icon" style="color:#fb923c;"><i class="fa-solid fa-funnel-dollar"></i></div><div class="sa-stat-num" id="st-leads">—</div><div class="sa-stat-label">Prospects en attente</div></div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-7">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-chart-bar me-1"></i>Revenus MRR — 6 derniers mois (simulation)</div>
+          <div class="mrr-bars" id="mrr-chart"></div>
+          <div class="mrr-months" id="mrr-labels"></div>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-layer-group me-1"></i>Répartition par plan</div>
+          <div id="dash-by-plan"></div>
+        </div>
+        <div class="sa-card" style="margin-top:0;">
+          <div class="sa-card-title"><i class="fa-solid fa-shield-check me-1"></i>Validations (24h)</div>
+          <div id="dash-validations"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CLIENTS ════════════════════════════════════════════════════ -->
+  <div class="sa-panel" id="panel-clients">
+
+    <!-- Nouvelle licence -->
+    <div class="sa-card">
+      <div class="sa-card-title"><i class="fa-solid fa-plus me-1"></i>Créer une licence</div>
+      <div class="row g-2">
+        <div class="col-md-3"><label class="sa-label">Plan</label>
+          <select class="sa-select" id="nl-plan"><option value="lite">Lite</option><option value="standard" selected>Standard</option><option value="full">Full</option></select></div>
+        <div class="col-md-2"><label class="sa-label">Facturation</label>
+          <select class="sa-select" id="nl-cycle"><option value="monthly">Mensuel</option><option value="annual">Annuel</option></select></div>
+        <div class="col-md-3"><label class="sa-label">Email *</label>
+          <input type="email" class="sa-input" id="nl-email" placeholder="contact@club.fr"></div>
+        <div class="col-md-4"><label class="sa-label">Nom du club</label>
+          <input type="text" class="sa-input" id="nl-club" placeholder="Rotary Club de Paris"></div>
+        <div class="col-md-3"><label class="sa-label">Expiration</label>
+          <input type="date" class="sa-input" id="nl-expires"></div>
+        <div class="col-md-2"><label class="sa-label">Max installs</label>
+          <input type="number" class="sa-input" id="nl-max" value="3" min="1" max="10"></div>
+        <div class="col-md-3 d-flex align-items-end gap-2">
+          <div class="form-check mt-2" style="white-space:nowrap;">
+            <input type="checkbox" id="nl-mail" class="form-check-input" checked>
+            <label class="form-check-label" style="font-size:13px;color:rgba(255,255,255,0.7);">Envoyer email</label>
+          </div>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <button class="sa-btn sa-btn-primary w-100" onclick="SA._createLicense()"><i class="fa-solid fa-key"></i>Créer la licence</button>
+        </div>
+      </div>
+      <div id="nl-result" style="margin-top:12px;font-size:13px;"></div>
+    </div>
+
+    <!-- Liste licences -->
+    <div class="sa-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <div class="sa-card-title" style="margin:0;"><i class="fa-solid fa-list me-1"></i>Licences <span id="lic-count" style="font-weight:400;opacity:.5;"></span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" class="sa-input" id="lic-search" placeholder="Rechercher…" style="width:180px;" oninput="SA._loadClients()">
+          <select class="sa-select" id="lic-plan-f" style="width:120px;" onchange="SA._loadClients()">
+            <option value="">Tous plans</option><option value="lite">Lite</option><option value="standard">Standard</option><option value="full">Full</option>
+          </select>
+          <select class="sa-select" id="lic-status-f" style="width:130px;" onchange="SA._loadClients()">
+            <option value="">Tous statuts</option><option value="active">Active</option><option value="suspended">Suspendue</option><option value="revoked">Révoquée</option><option value="expired">Expirée</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="sa-table">
+          <thead><tr><th>Clé</th><th>Club / Email</th><th>Plan</th><th>Statut</th><th>Installs</th><th>Expiration</th><th>Actions</th></tr></thead>
+          <tbody id="lic-tbody"><tr><td colspan="7" style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="lic-pagination" style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <!-- ══ PROSPECTS ══════════════════════════════════════════════════ -->
+  <div class="sa-panel" id="panel-prospects">
+    <div class="sa-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div class="sa-card-title" style="margin:0;"><i class="fa-solid fa-user-plus me-1"></i>Prospects (formulaire de contact)</div>
+        <button class="sa-btn sa-btn-danger sa-btn-sm" onclick="SA._clearLeads()"><i class="fa-solid fa-trash"></i>Vider</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="sa-table">
+          <thead><tr><th>Association</th><th>Email</th><th>Tél</th><th>Plan souhaité</th><th>Facturation</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="leads-tbody"><tr><td colspan="7" style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);">Aucun prospect</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DÉPLOIEMENT ════════════════════════════════════════════════ -->
+  <div class="sa-panel" id="panel-deploy">
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-upload me-1"></i>Publier une version</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div><label class="sa-label">Numéro de version</label>
+              <input type="text" class="sa-input" id="ver-num" placeholder="2.2.0"></div>
+            <div><label class="sa-label">Canal</label>
+              <select class="sa-select" id="ver-channel"><option value="stable">Stable</option><option value="beta">Beta</option></select></div>
+            <div><label class="sa-label">Plan minimum requis</label>
+              <select class="sa-select" id="ver-plan"><option value="lite">Lite (tous)</option><option value="standard">Standard</option><option value="full">Full</option></select></div>
+            <div><label class="sa-label">URL de téléchargement</label>
+              <input type="url" class="sa-input" id="ver-url" placeholder="https://…"></div>
+            <div><label class="sa-label">Notes de version</label>
+              <textarea class="sa-input" id="ver-notes" rows="3" placeholder="Nouvelles fonctionnalités, corrections…" style="resize:vertical;"></textarea></div>
+            <button class="sa-btn sa-btn-primary" onclick="SA._publishVersion()"><i class="fa-solid fa-rocket"></i>Publier la version</button>
+          </div>
+          <div id="ver-result" style="margin-top:12px;font-size:13px;"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-history me-1"></i>Versions publiées</div>
+          <div id="versions-list" style="font-size:13px;"><div style="text-align:center;padding:20px;color:rgba(255,255,255,0.3);">Chargement…</div></div>
+        </div>
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-triangle-exclamation me-1"></i>Script de release rapide</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;">
+            Pour publier une nouvelle version depuis votre terminal :<br>
+            <code style="background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:6px;display:block;margin:10px 0;color:#38bdf8;font-family:'JetBrains Mono',monospace;">./scripts/release.sh 2.2.0</code>
+            Ce script met à jour <code>sw.js</code>, <code>config.js</code>, crée le tag git et déclenche GitHub Actions.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MONITORING ════════════════════════════════════════════════ -->
+  <div class="sa-panel" id="panel-monitoring">
+
+    <div class="monitor-grid" id="monitor-cards">
+      <div class="monitor-card"><div class="monitor-icon info"><i class="fa-solid fa-spinner fa-spin"></i></div><div><div class="monitor-label">Serveur de licences</div><div class="monitor-val">Vérification…</div></div></div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-list-check me-1"></i>Logs de validation (50 derniers)</div>
+          <div id="validation-logs" style="max-height:340px;overflow-y:auto;border-radius:8px;background:rgba(0,0,0,0.2);padding:8px;">
+            <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.3);">Chargement…</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-webhook me-1"></i>Logs webhooks Paddle (20 derniers)</div>
+          <div id="webhook-logs" style="max-height:340px;overflow-y:auto;border-radius:8px;background:rgba(0,0,0,0.2);padding:8px;">
+            <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.3);">Chargement…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PARAMÈTRES ════════════════════════════════════════════════ -->
+  <!-- ── EMAILS ─────────────────────────────────────────────────────── -->
+  <div class="sa-panel" id="panel-sequences">
+    <div class="sa-card" style="margin-bottom:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div class="sa-card-title" style="margin:0;"><i class="fa-solid fa-envelope-open-text me-1"></i>File d'attente des séquences email</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select class="sa-select" id="seq-status-f" style="width:140px;" onchange="SA._loadSequences()">
+            <option value="pending">En attente</option>
+            <option value="sent">Envoyés</option>
+            <option value="error">Erreurs</option>
+          </select>
+          <button class="sa-btn sa-btn-primary" onclick="SA._loadSequences()"><i class="fa-solid fa-rotate-right"></i>Rafraîchir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sa-card" style="margin-bottom:20px;">
+      <div class="sa-card-title"><i class="fa-solid fa-circle-info me-1"></i>Séquences configurées</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:4px;">
+        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:14px;">
+          <div style="font-weight:700;color:#38bdf8;margin-bottom:6px;"><i class="fa-solid fa-seedling me-1"></i>Onboarding</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.8;">
+            J+3 — Premiers pas & conseils<br>
+            J+7 — Fonctionnalités avancées
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:14px;">
+          <div style="font-weight:700;color:#fb923c;margin-bottom:6px;"><i class="fa-solid fa-bell me-1"></i>Rappels renouvellement</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.8;">
+            J-14 — Échéance dans 2 semaines<br>
+            J-3 — Dernière chance
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:14px;">
+          <div style="font-weight:700;color:#a78bfa;margin-bottom:6px;"><i class="fa-solid fa-rotate me-1"></i>Worker</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.8;">
+            Traitement automatique toutes les heures.<br>
+            Séquences annulées à la résiliation.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sa-card">
+      <div id="seq-table-wrap">
+        <table class="sa-table">
+          <thead><tr>
+            <th>Séquence</th><th>Étape</th><th>Club / Email</th><th>Planifié pour</th><th>Statut</th>
+          </tr></thead>
+          <tbody id="seq-tbody"><tr><td colspan="5" style="text-align:center;color:rgba(255,255,255,0.3);padding:24px;">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sa-panel" id="panel-settings">
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-server me-1"></i>Fonctions CERBERUS (licences)</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="font-size:12px;color:rgba(255,255,255,.5);">
+              Les fonctions serverless du même site (Netlify Functions) font autorité — aucune
+              URL ni clé d'API n'est plus stockée dans ce navigateur. La session
+              d'administration en cours expire automatiquement au bout de 2 heures.
+            </div>
+            <button class="sa-btn sa-btn-primary" onclick="SA._checkServerStatus()"><i class="fa-solid fa-arrows-rotate"></i>Tester la connexion</button>
+          </div>
+          <div id="cfg-result" style="margin-top:12px;font-size:13px;"></div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-lock me-1"></i>Mot de passe Super Admin</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div><label class="sa-label">Mot de passe actuel</label>
+              <input type="password" class="sa-input" id="cur-pwd" placeholder="Mot de passe actuel"></div>
+            <div><label class="sa-label">Nouveau mot de passe</label>
+              <input type="password" class="sa-input" id="new-pwd" placeholder="Min. 8 caractères"></div>
+            <div><label class="sa-label">Confirmer</label>
+              <input type="password" class="sa-input" id="new-pwd2" placeholder="Répétez le mot de passe"></div>
+            <button class="sa-btn sa-btn-primary" onclick="SA._changePwd()"><i class="fa-solid fa-key"></i>Changer le mot de passe</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-database me-1"></i>Export des données locales</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:14px;">Exporte les prospects et la configuration locale en JSON.</p>
+          <button class="sa-btn sa-btn-primary" onclick="SA._exportLocal()"><i class="fa-solid fa-download"></i>Exporter JSON</button>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="sa-card">
+          <div class="sa-card-title"><i class="fa-solid fa-circle-info me-1"></i>À propos</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.45);line-height:1.9;">
+            <div>Application : <strong style="color:#fff;">CLUB MANAGER Pro</strong></div>
+            <div>Version : <strong style="color:#38bdf8;" id="about-version">—</strong></div>
+            <div style="margin-top:10px;font-size:12px;">Ce panneau n'est accessible qu'avec le mot de passe super-admin. N'y accédez que depuis un appareil de confiance.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /admin-screen -->
+
+<div class="sa-toast" id="sa-toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+var SA = {
+
+  _SESSION_KEY: 'sa_session_token',
+  _licPage: 1,
+
+  // ── AUTH ───────────────────────────────────────────────────────────
+  // CERBERUS (audit sécurité) : l'ancienne version comparait le mot de passe à
+  // un hash stocké en clair côté client, avec un mot de passe par défaut
+  // ("CMP-SuperAdmin-2026!") lisible dans le code source livré au navigateur —
+  // quiconque consultait ce fichier obtenait l'accès. La vérification se fait
+  // désormais exclusivement côté serveur (netlify/functions/admin-login.js),
+  // qui renvoie un jeton de session signé à durée de vie limitée (2h). Ce
+  // jeton est conservé en sessionStorage (effacé à la fermeture de l'onglet),
+  // jamais le mot de passe lui-même.
+  _login: async function() {
+    var pwd = document.getElementById('sa-pwd').value;
+    var btn = document.querySelector('#auth-screen .auth-btn');
+    document.getElementById('auth-error').style.display = 'none';
+    if (btn) btn.disabled = true;
+    try {
+      var r = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pwd })
+      });
+      var d = await r.json();
+      if (!r.ok || !d.ok) {
+        document.getElementById('auth-error').textContent = d.message || 'Mot de passe incorrect.';
+        document.getElementById('auth-error').style.display = 'block';
+        document.getElementById('sa-pwd').value = '';
+        return;
+      }
+      sessionStorage.setItem(this._SESSION_KEY, d.token);
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('admin-screen').style.display = 'block';
+      this._boot();
+    } catch (e) {
+      document.getElementById('auth-error').textContent = 'Connexion au serveur impossible.';
+      document.getElementById('auth-error').style.display = 'block';
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  },
+
+  _logout: function() {
+    sessionStorage.removeItem(this._SESSION_KEY);
+    window.location.reload();
+  },
+
+  // ── BOOT ───────────────────────────────────────────────────────────
+  _boot: function() {
+    if (typeof RC !== 'undefined' && RC.CONFIG) {
+      document.getElementById('about-version').textContent = RC.CONFIG.APP_VERSION || '—';
+    }
+    this._renderLeads();
+    this._checkServerStatus();
+    this._loadDashboard();
+  },
+
+  _refresh: function() {
+    var tab = document.querySelector('.sa-tab.active');
+    if (!tab) return;
+    var idx = Array.from(document.querySelectorAll('.sa-tab')).indexOf(tab);
+    var names = ['dashboard','clients','prospects','deploy','monitoring','settings'];
+    this._switchTab(names[idx] || 'dashboard');
+  },
+
+  // ── API ────────────────────────────────────────────────────────────
+  // Fonctions Netlify du même site (même origine) : plus d'URL externe ni de
+  // clé statique. Chaque appel porte le jeton de session signé obtenu au
+  // login (Authorization: Bearer ...), vérifié côté serveur à chaque requête.
+  _api: async function(path, opts) {
+    opts = opts || {};
+    var token = sessionStorage.getItem(this._SESSION_KEY);
+    opts.headers = Object.assign({ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, opts.headers || {});
+    var r = await fetch(path, opts);
+    if (r.status === 401) {
+      this._logout();
+      throw new Error('Session expirée, veuillez vous reconnecter.');
+    }
+    if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
+    return r.json();
+  },
+
+  _setStatus: function(state, text) {
+    var el = document.getElementById('server-status-badge');
+    el.className = 'sa-server-status ' + state;
+    el.innerHTML = (state === 'ok' ? '<i class="fa-solid fa-circle-check me-1"></i>' : state === 'err' ? '<i class="fa-solid fa-circle-xmark me-1"></i>' : '') + text;
+  },
+
+  _checkServerStatus: async function() {
+    try {
+      var d = await this._api('/api/admin/stats');
+      this._setStatus('ok', d.total_licenses + ' licence(s) — en ligne');
+      var res = document.getElementById('cfg-result');
+      if (res) res.innerHTML = '<span style="color:#22c55e;">Connexion CERBERUS opérationnelle.</span>';
+    } catch (e) {
+      this._setStatus('err', 'Fonctions indisponibles');
+      var res2 = document.getElementById('cfg-result');
+      if (res2) res2.innerHTML = '<span style="color:#ef4444;">' + e.message + '</span>';
+    }
+  },
+
+  // ── NAV ────────────────────────────────────────────────────────────
+  _switchTab: function(name) {
+    var names = ['dashboard','clients','prospects','deploy','monitoring','sequences','settings'];
+    document.querySelectorAll('.sa-tab').forEach(function(t, i) { t.classList.toggle('active', names[i] === name); });
+    document.querySelectorAll('.sa-panel').forEach(function(p) { p.classList.remove('active'); });
+    var panel = document.getElementById('panel-' + name);
+    if (panel) panel.classList.add('active');
+    if (name === 'dashboard')  this._loadDashboard();
+    if (name === 'clients')    this._loadClients();
+    if (name === 'prospects')  this._renderLeads();
+    if (name === 'deploy')     this._loadVersions();
+    if (name === 'monitoring') this._loadMonitoring();
+    if (name === 'sequences')  this._loadSequences();
+  },
+
+  // ── DASHBOARD ──────────────────────────────────────────────────────
+  _loadDashboard: async function() {
+    try {
+      var d = await this._api('/api/admin/stats');
+      var s = d.stats;
+      var planPrices = { lite:0, standard:59, full:89 };
+      var mrr = s.byPlan.reduce(function(acc, p) { return acc + (planPrices[p.plan]||0) * p.c; }, 0);
+      document.getElementById('st-mrr').textContent     = mrr.toLocaleString('fr-FR') + '€';
+      document.getElementById('st-active').textContent  = s.active;
+      document.getElementById('st-suspended').textContent = s.suspended;
+      document.getElementById('st-arr').textContent     = (mrr * 12).toLocaleString('fr-FR') + '€';
+      document.getElementById('st-churn').textContent   = s.revoked + (s.cancelled || 0);
+      document.getElementById('st-leads').textContent   = JSON.parse(localStorage.getItem('cm_leads') || '[]').length;
+
+      // Répartition plans
+      var planLabels = { lite:'Lite', standard:'Standard', full:'Full' };
+      document.getElementById('dash-by-plan').innerHTML = s.byPlan.map(function(p) {
+        var pct = s.total > 0 ? Math.round((p.c / s.total) * 100) : 0;
+        return '<div style="margin-bottom:10px;">' +
+          '<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;">' +
+            '<span class="badge-plan badge-plan-' + p.plan + '">' + (planLabels[p.plan]||p.plan) + '</span>' +
+            '<strong>' + p.c + ' <span style="color:rgba(255,255,255,.35);font-weight:400;">(' + pct + '%)</span></strong>' +
+          '</div>' +
+          '<div style="background:rgba(255,255,255,.08);border-radius:4px;height:6px;"><div style="background:#38bdf8;height:6px;border-radius:4px;width:' + pct + '%;transition:width .5s;"></div></div>' +
+        '</div>';
+      }).join('') || '<div style="color:rgba(255,255,255,.3);font-size:13px;">Aucune donnée</div>';
+
+      // Validations 24h
+      document.getElementById('dash-validations').innerHTML = s.recentValidations.map(function(v) {
+        var col = v.result === 'ok' ? '#22c55e' : '#ef4444';
+        return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;">' +
+          '<span style="color:' + col + ';font-weight:700;">' + v.result + '</span><strong>' + v.c + '</strong></div>';
+      }).join('') || '<div style="color:rgba(255,255,255,.3);font-size:13px;padding:10px 0;">Aucune validation</div>';
+
+      // Graphe MRR simulé (6 mois glissants avec légère progression)
+      var months = [];
+      var now = new Date();
+      for (var i = 5; i >= 0; i--) {
+        var d2 = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        months.push({ label: d2.toLocaleDateString('fr-FR', { month: 'short' }), val: Math.max(0, mrr - (i * Math.floor(mrr * 0.12))) });
+      }
+      var maxVal = Math.max.apply(null, months.map(function(m) { return m.val; })) || 1;
+      document.getElementById('mrr-chart').innerHTML = months.map(function(m) {
+        var h = Math.round((m.val / maxVal) * 100);
+        return '<div class="mrr-bar" style="height:' + Math.max(4, h) + '%;" data-val="' + m.val + '€"></div>';
+      }).join('');
+      document.getElementById('mrr-labels').innerHTML = months.map(function(m) {
+        return '<div class="mrr-month">' + m.label + '</div>';
+      }).join('');
+
+    } catch(e) { console.error('[SA] dashboard:', e); }
+  },
+
+  // ── CLIENTS ────────────────────────────────────────────────────────
+  _loadClients: async function() {
+    var search  = document.getElementById('lic-search').value;
+    var plan    = document.getElementById('lic-plan-f').value;
+    var status  = document.getElementById('lic-status-f').value;
+    var params  = new URLSearchParams({ page: this._licPage, limit: 20 });
+    if (search) params.set('search', search);
+    if (plan)   params.set('plan', plan);
+    if (status) params.set('status', status);
+    var tbody = document.getElementById('lic-tbody');
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;"><span class="spinner"></span></td></tr>';
+    try {
+      var d = await this._api('/api/admin/licenses?' + params.toString());
+      document.getElementById('lic-count').textContent = '(' + d.total + ')';
+      if (!d.licenses.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:rgba(255,255,255,.3);">Aucune licence</td></tr>';
+        return;
+      }
+      tbody.innerHTML = d.licenses.map(function(l) {
+        var exp = l.expires_at ? new Date(l.expires_at).toLocaleDateString('fr-FR') : '∞';
+        return '<tr>' +
+          '<td><code style="font-size:11px;color:#7ab4ff;">' + l.license_key + '</code></td>' +
+          '<td><strong>' + (l.club_name||'—') + '</strong><br><small style="color:rgba(255,255,255,.4);">' + (l.email||'') + '</small></td>' +
+          '<td><span class="badge-plan badge-plan-' + l.plan + '">' + l.plan + '</span></td>' +
+          '<td><span class="badge-status badge-status-' + l.status + '">' + l.status + '</span></td>' +
+          '<td style="text-align:center;">' + (l.install_count||0) + '/' + l.max_installs + '</td>' +
+          '<td style="font-size:12px;color:rgba(255,255,255,.5);">' + exp + '</td>' +
+          '<td style="display:flex;gap:6px;">' +
+            '<button class="sa-btn sa-btn-sm sa-btn-success" onclick="SA._resetInstalls(\'' + l.license_key + '\')" title="Libérer installs"><i class="fa-solid fa-rotate-right"></i></button>' +
+            '<button class="sa-btn sa-btn-sm sa-btn-danger" onclick="SA._revoke(\'' + l.license_key + '\')" title="Révoquer"><i class="fa-solid fa-ban"></i></button>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+      // Pagination
+      var pages = Math.ceil(d.total / 20);
+      var pag = document.getElementById('lic-pagination');
+      pag.innerHTML = '';
+      if (pages > 1) {
+        var self = this;
+        for (var i = 1; i <= pages; i++) {
+          (function(p) {
+            var btn = document.createElement('button');
+            btn.className = 'sa-btn sa-btn-sm ' + (p === self._licPage ? 'sa-btn-primary' : '');
+            btn.style.background = p === self._licPage ? '' : 'rgba(255,255,255,0.08)';
+            btn.style.color = '#fff';
+            btn.textContent = p;
+            btn.onclick = function() { self._licPage = p; self._loadClients(); };
+            pag.appendChild(btn);
+          })(i);
+        }
+      }
+    } catch(e) { tbody.innerHTML = '<tr><td colspan="7" style="color:#ef4444;padding:16px;">Erreur : ' + e.message + '</td></tr>'; }
+  },
+
+  _createLicense: async function() {
+    var plan  = document.getElementById('nl-plan').value;
+    var cycle = document.getElementById('nl-cycle').value;
+    var email = document.getElementById('nl-email').value.trim();
+    var club  = document.getElementById('nl-club').value.trim();
+    var exp   = document.getElementById('nl-expires').value;
+    var max   = parseInt(document.getElementById('nl-max').value) || 3;
+    var mail  = document.getElementById('nl-mail').checked;
+    var res   = document.getElementById('nl-result');
+    if (!email) { res.innerHTML = '<span style="color:#ef4444;">Email requis.</span>'; return; }
+    try {
+      var d = await this._api('/api/admin/licenses', {
+        method: 'POST',
+        body: JSON.stringify({ plan, billing_cycle:cycle, email, club_name:club, expires_at:exp||null, max_installs:max, send_email:mail })
+      });
+      res.innerHTML = '<span style="color:#22c55e;font-weight:700;"><i class="fa-solid fa-check-circle me-1"></i>Créée : <code style="font-size:13px;color:#38bdf8;">' + d.license_key + '</code></span>';
+      this._toast('Licence créée !');
+      setTimeout(function() { SA._loadClients(); }, 500);
+    } catch(e) { res.innerHTML = '<span style="color:#ef4444;">Erreur : ' + e.message + '</span>'; }
+  },
+
+  _revoke: async function(id) {
+    var reason = prompt('Raison de révocation (laisser vide pour aucune) :');
+    if (reason === null) return;
+    try {
+      await this._api('/api/admin/licenses/' + id + '/revoke', { method:'POST', body:JSON.stringify({ reason, notify:true }) });
+      this._toast('Licence révoquée.', 'warn');
+      this._loadClients();
+    } catch(e) { alert('Erreur : ' + e.message); }
+  },
+
+  _resetInstalls: async function(id) {
+    if (!confirm('Libérer toutes les installations de cette licence ?')) return;
+    try {
+      await this._api('/api/admin/licenses/' + id + '/reset-installs', { method:'POST', body:'{}' });
+      this._toast('Installations libérées.'); this._loadClients();
+    } catch(e) { alert('Erreur : ' + e.message); }
+  },
+
+  // ── PROSPECTS ──────────────────────────────────────────────────────
+  _renderLeads: function() {
+    var leads = JSON.parse(localStorage.getItem('cm_leads') || '[]');
+    var badge = document.getElementById('badge-leads');
+    if (leads.length) { badge.style.display = 'inline'; badge.textContent = leads.length; }
+    else { badge.style.display = 'none'; }
+    document.getElementById('st-leads') && (document.getElementById('st-leads').textContent = leads.length);
+    var tbody = document.getElementById('leads-tbody');
+    if (!leads.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:rgba(255,255,255,.3);">Aucun prospect enregistré</td></tr>';
+      return;
+    }
+    tbody.innerHTML = leads.map(function(l, i) {
+      return '<tr>' +
+        '<td><strong>' + (l.org||'—') + '</strong></td>' +
+        '<td><a href="mailto:' + l.email + '" style="color:#38bdf8;">' + l.email + '</a></td>' +
+        '<td style="color:rgba(255,255,255,.5);">' + (l.tel||'—') + '</td>' +
+        '<td><span class="badge-plan badge-plan-' + (l.plan||'lite') + '">' + (l.plan||'—') + '</span></td>' +
+        '<td style="font-size:12px;color:rgba(255,255,255,.5);">' + (l.cycle||'mensuel') + '</td>' +
+        '<td style="font-size:12px;color:rgba(255,255,255,.4);">' + new Date(l.date).toLocaleDateString('fr-FR') + '</td>' +
+        '<td><button class="sa-btn sa-btn-sm sa-btn-primary" onclick="SA._convertLead(' + i + ')"><i class="fa-solid fa-key"></i>Licencier</button></td>' +
+      '</tr>';
+    }).join('');
+  },
+
+  _convertLead: function(i) {
+    var leads = JSON.parse(localStorage.getItem('cm_leads') || '[]');
+    var l = leads[i];
+    if (!l) return;
+    document.getElementById('nl-email').value = l.email || '';
+    document.getElementById('nl-club').value  = l.org || '';
+    document.getElementById('nl-plan').value  = l.plan || 'standard';
+    this._switchTab('clients');
+    this._toast('Prospect transféré — remplissez et créez la licence.');
+  },
+
+  _clearLeads: function() {
+    if (!confirm('Supprimer tous les prospects ?')) return;
+    localStorage.removeItem('cm_leads');
+    this._renderLeads();
+    this._toast('Prospects supprimés.', 'warn');
+  },
+
+  // ── DÉPLOIEMENT ────────────────────────────────────────────────────
+  _publishVersion: async function() {
+    var version = document.getElementById('ver-num').value.trim();
+    var channel = document.getElementById('ver-channel').value;
+    var plan    = document.getElementById('ver-plan').value;
+    var url     = document.getElementById('ver-url').value.trim();
+    var notes   = document.getElementById('ver-notes').value.trim();
+    var res     = document.getElementById('ver-result');
+    if (!version) { res.innerHTML = '<span style="color:#ef4444;">Numéro de version requis.</span>'; return; }
+    try {
+      await this._api('/api/version', { method:'POST', body:JSON.stringify({ version, channel, min_plan:plan, download_url:url, release_notes:notes }) });
+      res.innerHTML = '<span style="color:#22c55e;font-weight:700;"><i class="fa-solid fa-check-circle me-1"></i>Version v' + version + ' publiée !</span>';
+      this._toast('Version publiée !'); this._loadVersions();
+    } catch(e) { res.innerHTML = '<span style="color:#ef4444;">Erreur : ' + e.message + '</span>'; }
+  },
+
+  _loadVersions: async function() {
+    var el = document.getElementById('versions-list');
+    try {
+      var d = await this._api('/api/version/all');
+      if (!d.versions || !d.versions.length) { el.innerHTML = '<div style="color:rgba(255,255,255,.3);">Aucune version publiée.</div>'; return; }
+      el.innerHTML = d.versions.map(function(v) {
+        return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);">' +
+          '<div>' +
+            '<strong style="font-size:14px;">v' + v.version + '</strong>' +
+            (v.is_current ? ' <span style="background:rgba(34,197,94,.2);color:#22c55e;font-size:10px;padding:2px 8px;border-radius:50px;font-weight:700;">Actuelle</span>' : '') +
+            '<div style="font-size:12px;color:rgba(255,255,255,.35);margin-top:2px;">' + v.channel + ' · min: ' + v.min_plan + ' · ' + new Date(v.published_at).toLocaleDateString('fr-FR') + '</div>' +
+            (v.release_notes ? '<div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:3px;">' + v.release_notes.substring(0,80) + '…</div>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } catch(e) { el.innerHTML = '<div style="color:#ef4444;">Erreur : ' + e.message + '</div>'; }
+  },
+
+  // ── MONITORING ─────────────────────────────────────────────────────
+  _loadMonitoring: async function() {
+    var cards = document.getElementById('monitor-cards');
+    var vLogs = document.getElementById('validation-logs');
+    var wLogs = document.getElementById('webhook-logs');
+
+    // Health check — fonctions Netlify + Netlify Blobs (plus de VPS/SQLite)
+    try {
+      var hd = await this._api('/api/admin/stats');
+      cards.innerHTML =
+        SA._monCard('ok','fa-server','Fonctions Netlify','En ligne') +
+        SA._monCard('ok','fa-database','Netlify Blobs','Opérationnel') +
+        SA._monCard('info','fa-key','Licences totales', String(hd.total_licenses || 0)) +
+        SA._monCard('info','fa-code-branch','Version CERBERUS', hd.version || '?');
+    } catch(e) {
+      cards.innerHTML = SA._monCard('err','fa-server','Fonctions Netlify','Inaccessible') + SA._monCard('err','fa-database','Netlify Blobs','?');
+    }
+
+    // Logs validation
+    try {
+      var vd = await this._api('/api/admin/logs?limit=50');
+      vLogs.innerHTML = vd.logs.map(function(l) {
+        var cls = l.result === 'ok' ? 'log-ok' : 'log-err';
+        var ts  = new Date(l.created_at).toLocaleString('fr-FR');
+        return '<div class="log-line ' + cls + '">' + ts + ' · ' + l.license_key.substring(0,18) + '… · ' + l.result + (l.reason?' ('+l.reason+')':'') + '</div>';
+      }).join('') || '<div style="color:rgba(255,255,255,.3);padding:12px;">Aucun log</div>';
+    } catch(e) { vLogs.innerHTML = '<div class="log-line log-err">Erreur : ' + e.message + '</div>'; }
+
+    // Logs webhooks
+    try {
+      var wd = await this._api('/api/admin/webhook-logs');
+      wLogs.innerHTML = wd.logs.map(function(l) {
+        var cls = l.processed ? 'log-ok' : (l.error ? 'log-err' : 'log-warn');
+        var ts  = new Date(l.created_at).toLocaleString('fr-FR');
+        return '<div class="log-line ' + cls + '">' + ts + ' · ' + l.event_type + (l.error?' · ⚠ '+l.error:'') + '</div>';
+      }).join('') || '<div style="color:rgba(255,255,255,.3);padding:12px;">Aucun webhook reçu</div>';
+    } catch(e) { wLogs.innerHTML = '<div class="log-line log-err">Erreur : ' + e.message + '</div>'; }
+  },
+
+  _monCard: function(state, icon, label, val) {
+    return '<div class="monitor-card">' +
+      '<div class="monitor-icon ' + state + '"><i class="fa-solid ' + icon + '"></i></div>' +
+      '<div><div class="monitor-label">' + label + '</div><div class="monitor-val">' + val + '</div></div>' +
+    '</div>';
+  },
+
+  // ── SÉQUENCES EMAIL ────────────────────────────────────────────────
+  _loadSequences: async function() {
+    var tbody = document.getElementById('seq-tbody');
+    var status = document.getElementById('seq-status-f').value;
+    try {
+      var d = await this._api('/api/admin/email-sequences?status=' + status);
+      var seqs = d.sequences;
+      if (!seqs.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:rgba(255,255,255,0.3);padding:24px;">Aucune séquence</td></tr>';
+        return;
+      }
+      var seqLabels = { onboarding: 'Onboarding', renewal_reminder: 'Renouvellement' };
+      var stepLabels = {
+        'onboarding_1': 'J+3 — Premiers pas',
+        'onboarding_2': 'J+7 — Fonctionnalités',
+        'renewal_reminder_0': 'J-14 — Rappel',
+        'renewal_reminder_1': 'J-3 — Dernière chance',
+      };
+      tbody.innerHTML = seqs.map(function(s) {
+        var stepKey = s.sequence + '_' + s.step;
+        var stepLabel = stepLabels[stepKey] || ('Étape ' + s.step);
+        var seqLabel  = seqLabels[s.sequence] || s.sequence;
+        var seqColor  = s.sequence === 'onboarding' ? '#38bdf8' : '#fb923c';
+        var scheduled = new Date(s.scheduled_at).toLocaleString('fr-FR');
+        var statusHtml;
+        if (s.sent_at) {
+          statusHtml = '<span style="color:#22c55e;"><i class="fa-solid fa-check me-1"></i>Envoyé ' + new Date(s.sent_at).toLocaleString('fr-FR') + '</span>';
+        } else if (s.error) {
+          statusHtml = '<span style="color:#ef4444;" title="' + s.error + '"><i class="fa-solid fa-triangle-exclamation me-1"></i>Erreur</span>';
+        } else {
+          statusHtml = '<span style="color:#a3a3a3;"><i class="fa-regular fa-clock me-1"></i>En attente</span>';
+        }
+        return '<tr>' +
+          '<td><span style="color:' + seqColor + ';font-weight:600;">' + seqLabel + '</span></td>' +
+          '<td style="font-size:12px;">' + stepLabel + '</td>' +
+          '<td style="font-size:12px;">' + (s.club_name || '—') + '<br><span style="color:rgba(255,255,255,.4);">' + s.email + '</span></td>' +
+          '<td style="font-size:12px;">' + scheduled + '</td>' +
+          '<td style="font-size:12px;">' + statusHtml + '</td>' +
+        '</tr>';
+      }).join('');
+    } catch(e) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:#ef4444;padding:16px;">' + e.message + '</td></tr>';
+    }
+  },
+
+  // ── PARAMÈTRES ─────────────────────────────────────────────────────
+  // Le mot de passe est désormais vérifié et modifié exclusivement côté
+  // serveur (netlify/functions/admin-api.js, route /api/admin/change-password),
+  // avec un hash PBKDF2 stocké dans Netlify Blobs — jamais dans ce navigateur.
+  _changePwd: async function() {
+    var cur = document.getElementById('cur-pwd').value;
+    var p1  = document.getElementById('new-pwd').value;
+    var p2  = document.getElementById('new-pwd2').value;
+    if (!cur) { alert('Veuillez saisir le mot de passe actuel.'); return; }
+    if (!p1 || p1.length < 8) { alert('Le nouveau mot de passe doit faire au moins 8 caractères.'); return; }
+    if (p1 !== p2) { alert('Les mots de passe ne correspondent pas.'); return; }
+    try {
+      var d = await this._api('/api/admin/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ currentPassword: cur, newPassword: p1 })
+      });
+      if (!d.ok) { alert(d.message || 'Échec du changement de mot de passe.'); return; }
+      document.getElementById('cur-pwd').value = '';
+      document.getElementById('new-pwd').value = '';
+      document.getElementById('new-pwd2').value = '';
+      this._toast('Mot de passe mis à jour !');
+    } catch (e) {
+      alert('Erreur : ' + e.message);
+    }
+  },
+
+  _exportLocal: function() {
+    var data = { leads: JSON.parse(localStorage.getItem('cm_leads') || '[]'), exportedAt: new Date().toISOString() };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cm-superadmin-export-' + new Date().toISOString().split('T')[0] + '.json';
+    a.click();
+  },
+
+  // ── UI ─────────────────────────────────────────────────────────────
+  _toast: function(msg, type) {
+    var el = document.getElementById('sa-toast');
+    el.textContent = msg;
+    el.style.background = type === 'warn' ? '#f59e0b' : '#22c55e';
+    el.style.color = '#0a1628';
+    el.classList.add('show');
+    setTimeout(function() { el.classList.remove('show'); }, 3000);
+  }
+};
+
+window.addEventListener('DOMContentLoaded', function() {
+  if (sessionStorage.getItem('sa_auth') === '1') {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('admin-screen').style.display = 'block';
+    SA._boot();
+  }
+});
+</script>
+</body>
+</html>

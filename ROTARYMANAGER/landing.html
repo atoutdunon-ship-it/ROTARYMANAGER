@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLUB MANAGER Pro — Logiciel de gestion pour associations</title>
+  <meta name="description" content="CLUB MANAGER Pro, la solution complète pour gérer votre association : membres, cotisations, comptabilité, projets, newsletters et bien plus. Essai gratuit, sans carte bancaire.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --blue: #0067C8;
+      --blue-dark: #17458F;
+      --accent: #0891b2;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; color: #1a1a2e; margin: 0; }
+    a { text-decoration: none; }
+
+    /* NAV */
+    .lp-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(23, 69, 143, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 14px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .lp-nav-brand { display: flex; align-items: center; gap: 10px; }
+    .lp-nav-brand .brand-text {
+      font-size: 17px; font-weight: 900; letter-spacing: 1.5px;
+      color: #fff; text-transform: uppercase;
+    }
+    .lp-nav-brand em {
+      font-family: 'Dancing Script', cursive; font-style: normal;
+      font-weight: 700; font-size: 20px; color: #38bdf8;
+      text-transform: none; letter-spacing: 0;
+    }
+    .lp-nav-links { display: flex; align-items: center; gap: 30px; }
+    .lp-nav-links a { color: rgba(255,255,255,0.85); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .lp-nav-links a:hover { color: #38bdf8; }
+    .btn-nav-cta {
+      background: #0891b2; color: #fff !important;
+      font-weight: 700; padding: 8px 20px;
+      border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .btn-nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(8,145,178,0.4); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a1628 0%, #17458F 50%, #0067C8 100%);
+      display: flex; align-items: center;
+      padding: 120px 40px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,103,200,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.4);
+      color: #38bdf8; padding: 6px 14px; border-radius: 50px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 62px);
+      font-weight: 900; color: #fff; line-height: 1.1;
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .hero h1 em {
+      font-family: 'Dancing Script', cursive; font-style: normal;
+      font-weight: 700; font-size: 0.8em; color: #38bdf8;
+      text-transform: none; letter-spacing: 0;
+    }
+    .hero-tagline {
+      font-size: clamp(17px, 2vw, 22px); color: rgba(255,255,255,0.9);
+      font-weight: 500; margin-bottom: 16px; line-height: 1.4;
+    }
+    .hero-sub {
+      font-size: 15px; color: rgba(255,255,255,0.65);
+      margin-bottom: 40px; max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: #0891b2; color: #fff;
+      font-weight: 800; font-size: 16px;
+      padding: 16px 36px; border-radius: 12px; border: none;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(8,145,178,0.5); }
+    .btn-hero-secondary {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.4); color: #fff;
+      font-weight: 600; font-size: 15px;
+      padding: 14px 30px; border-radius: 12px;
+      cursor: pointer; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-hero-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+    .hero-stats {
+      margin-top: 60px; display: flex; gap: 50px; flex-wrap: wrap;
+    }
+    .hero-stat-num { font-size: 32px; font-weight: 900; color: #38bdf8; line-height: 1; }
+    .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .hero-mockup {
+      position: relative; z-index: 1;
+    }
+    .mockup-window {
+      background: #1e2a3a;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .mockup-titlebar {
+      background: #141e2b; padding: 12px 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .mockup-body { padding: 0; display: flex; min-height: 320px; }
+    .mockup-sidebar {
+      width: 180px; background: #17458F;
+      padding: 16px 12px; flex-shrink: 0;
+    }
+    .mockup-sidebar-title {
+      font-size: 10px; font-weight: 800; color: #fff;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;
+    }
+    .mockup-sidebar-title em {
+      font-family: 'Dancing Script', cursive; font-style: normal;
+      font-weight: 700; font-size: 13px; color: #38bdf8;
+      text-transform: none; letter-spacing: 0;
+    }
+    .mockup-nav-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 6px;
+      font-size: 11px; color: rgba(255,255,255,0.7);
+      margin-bottom: 2px; cursor: pointer;
+    }
+    .mockup-nav-item.active { background: rgba(255,255,255,0.15); color: #fff; font-weight: 600; }
+    .mockup-nav-item i { width: 14px; font-size: 11px; }
+    .mockup-main { flex: 1; padding: 16px; background: #f0f4f8; }
+    .mockup-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mockup-stat-card {
+      background: #fff; border-radius: 8px; padding: 10px 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .mockup-stat-val { font-size: 20px; font-weight: 800; color: #17458F; }
+    .mockup-stat-lbl { font-size: 9px; color: #888; margin-top: 2px; }
+    .mockup-chart-placeholder {
+      background: #fff; border-radius: 8px; padding: 12px;
+      height: 80px; display: flex; align-items: flex-end; gap: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .mockup-bar {
+      flex: 1; border-radius: 3px 3px 0 0;
+      background: linear-gradient(to top, #17458F, #0067C8);
+      transition: height 0.3s;
+    }
+
+    /* SECTIONS COMMUNES */
+    section { padding: 90px 0; }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #e8f0fb; color: #0067C8;
+      padding: 5px 14px; border-radius: 50px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 900; color: #1a1a2e; line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { font-size: 17px; color: #555; max-width: 600px; margin: 0 auto 60px; }
+
+    /* FEATURES */
+    .features { background: #fff; }
+    .feature-card {
+      background: #f8faff;
+      border: 1px solid #e8eef8;
+      border-radius: 16px; padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      height: 100%;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,103,200,0.12); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, #17458F, #0067C8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: #fff; margin-bottom: 18px;
+    }
+    .feature-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #1a1a2e; }
+    .feature-card p { font-size: 14px; color: #666; line-height: 1.6; margin: 0; }
+    .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .feature-tag {
+      font-size: 11px; font-weight: 600; padding: 3px 10px;
+      border-radius: 50px; background: #e8f0fb; color: #0067C8;
+    }
+    .feature-tag.gold { background: #e0f2fe; color: #0369a1; }
+    .feature-tag.green { background: #dcfce7; color: #16a34a; }
+
+    /* HOW IT WORKS */
+    .hiw { background: linear-gradient(135deg, #f0f4ff, #fff); }
+    .step-card {
+      text-align: center; padding: 30px 20px;
+    }
+    .step-num {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, #17458F, #0067C8);
+      color: #fff; font-size: 22px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(0,103,200,0.3);
+    }
+    .step-card h5 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: #666; }
+
+    /* PRICING */
+    .pricing { background: #fff; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+    .plan-card {
+      border-radius: 20px; padding: 36px 30px;
+      border: 2px solid #e8eef8;
+      position: relative; transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .plan-card:hover { transform: translateY(-8px); }
+    .plan-card.popular {
+      border-color: #0067C8;
+      box-shadow: 0 20px 60px rgba(0,103,200,0.2);
+    }
+    .plan-card.full-plan {
+      background: linear-gradient(135deg, #17458F, #0a1628);
+      border-color: #38bdf8;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      color: #fff;
+    }
+    .plan-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: #0067C8; color: #fff;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 4px 16px; border-radius: 50px; letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .plan-badge.gold { background: #0891b2; color: #fff; }
+    .plan-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 10px; }
+    .plan-card.full-plan .plan-name { color: rgba(255,255,255,0.6); }
+    .plan-price { font-size: 48px; font-weight: 900; line-height: 1; color: #1a1a2e; }
+    .plan-card.full-plan .plan-price { color: #fff; }
+    .plan-price sup { font-size: 22px; vertical-align: super; margin-right: 4px; }
+    .plan-price span { font-size: 16px; font-weight: 400; color: #888; }
+    .plan-card.full-plan .plan-price span { color: rgba(255,255,255,0.5); }
+    .plan-desc { font-size: 14px; color: #666; margin-top: 8px; margin-bottom: 28px; min-height: 40px; }
+    .plan-card.full-plan .plan-desc { color: rgba(255,255,255,0.7); }
+    .plan-features { list-style: none; padding: 0; margin: 0 0 30px; }
+    .plan-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; padding: 7px 0;
+      border-bottom: 1px solid #f0f0f0; color: #444;
+    }
+    .plan-card.full-plan .plan-features li { border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); }
+    .plan-features li:last-child { border: none; }
+    .plan-features i.yes { color: #22c55e; flex-shrink: 0; margin-top: 2px; }
+    .plan-features i.no { color: #ccc; flex-shrink: 0; margin-top: 2px; }
+    .plan-features .locked { color: #ccc; font-style: italic; }
+    .btn-plan {
+      display: block; text-align: center; width: 100%;
+      padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; border: none;
+    }
+    .btn-plan-lite { background: #f0f4f8; color: #17458F; }
+    .btn-plan-lite:hover { background: #e0e8f8; }
+    .btn-plan-standard { background: #0067C8; color: #fff; }
+    .btn-plan-standard:hover { background: #0058b0; box-shadow: 0 6px 20px rgba(0,103,200,0.4); }
+    .btn-plan-full { background: #0891b2; color: #fff; }
+    .btn-plan-full:hover { background: #0369a1; box-shadow: 0 6px 20px rgba(8,145,178,0.5); }
+
+    /* SECURITY */
+    .security { background: linear-gradient(135deg, #0a1628, #17458F); color: #fff; }
+    .security .section-title { color: #fff; }
+    .security .section-sub { color: rgba(255,255,255,0.7); }
+    .sec-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 28px 24px; height: 100%;
+    }
+    .sec-card i { font-size: 28px; color: #38bdf8; margin-bottom: 14px; display: block; }
+    .sec-card h5 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .sec-card p { font-size: 13px; color: rgba(255,255,255,0.65); margin: 0; line-height: 1.6; }
+
+    /* FAQ */
+    .faq { background: #f8faff; }
+    .faq-item {
+      background: #fff; border-radius: 12px;
+      border: 1px solid #e8eef8;
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .faq-question {
+      padding: 18px 22px; font-size: 15px; font-weight: 600;
+      color: #1a1a2e; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.2s;
+    }
+    .faq-question:hover { background: #f0f4fb; }
+    .faq-answer { padding: 0 22px 18px; font-size: 14px; color: #555; line-height: 1.7; display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-arrow { transition: transform 0.2s; color: #0067C8; }
+
+    /* CTA FINAL */
+    .cta-final {
+      background: linear-gradient(135deg, #0891b2, #0369a1);
+      padding: 80px 40px; text-align: center;
+    }
+    .cta-final h2 {
+      font-size: clamp(26px, 3vw, 42px); font-weight: 900;
+      color: #fff; margin-bottom: 16px;
+    }
+    .cta-final p { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 36px; }
+    .btn-cta-white {
+      background: #fff; color: #0891b2;
+      font-weight: 800; font-size: 16px;
+      padding: 16px 40px; border-radius: 12px; border: none;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+    /* FOOTER */
+    footer {
+      background: #0a1628; color: rgba(255,255,255,0.6);
+      padding: 50px 40px 30px;
+    }
+    .footer-brand .brand-text {
+      font-size: 16px; font-weight: 900; letter-spacing: 1.5px;
+      color: #fff; text-transform: uppercase;
+    }
+    .footer-brand em {
+      font-family: 'Dancing Script', cursive; font-style: normal;
+      font-weight: 700; font-size: 19px; color: #38bdf8;
+      text-transform: none; letter-spacing: 0;
+    }
+    .footer-desc { font-size: 13px; margin-top: 10px; max-width: 280px; line-height: 1.6; }
+    .footer-col h6 { color: #fff; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); font-size: 13px; margin-bottom: 8px; transition: color 0.2s; }
+    .footer-col a:hover { color: #38bdf8; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom span { font-size: 12px; }
+
+    /* RESPONSIVE NAV */
+    @media (max-width: 768px) {
+      .lp-nav { padding: 12px 20px; }
+      .lp-nav-links { gap: 14px; }
+      .lp-nav-links .nav-hide-sm { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .hero-stats { gap: 30px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+    }
+
+    /* BILLING TOGGLE */
+    .billing-toggle {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #f0f4fb; border-radius: 50px; padding: 6px 8px;
+      margin-bottom: 40px;
+    }
+    .billing-toggle-btn {
+      padding: 8px 22px; border-radius: 50px; border: none;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s; background: transparent; color: #666;
+      font-family: 'Open Sans', sans-serif;
+    }
+    .billing-toggle-btn.active {
+      background: #17458F; color: #fff;
+      box-shadow: 0 4px 14px rgba(23,69,143,0.3);
+    }
+    .billing-save-badge {
+      background: #dcfce7; color: #16a34a;
+      font-size: 11px; font-weight: 700; padding: 3px 10px;
+      border-radius: 50px; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .price-monthly { display: block; }
+    .price-annual  { display: none; }
+    body.annual .price-monthly { display: none; }
+    body.annual .price-annual  { display: block; }
+    body.annual .billing-save-badge { opacity: 1; }
+    body:not(.annual) .billing-save-badge { opacity: 0; }
+
+    /* LOCK BADGE */
+    .plan-lock {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700; background: #fee; color: #cc3300;
+      padding: 2px 8px; border-radius: 50px; margin-left: 8px;
+    }
+
+    /* ANIMATED COUNTER */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeInUp 0.6s ease forwards; opacity: 0; }
+
+    /* ===== SECTION NEWSLETTERS PUBLIQUES ===== */
+    .nl-archive { background: #f5f8fc; }
+    .nl-archive .section-badge { background: rgba(0,103,200,0.1); color: #0067C8; border: 1px solid rgba(0,103,200,0.2); }
+
+    .nl-filter-bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 40px;
+    }
+    .nl-filter-btn {
+      padding: 8px 22px; border-radius: 9999px; border: 2px solid #e2e8f0;
+      background: #fff; color: #555; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: 'Open Sans', sans-serif;
+    }
+    .nl-filter-btn:hover { border-color: #0067C8; color: #0067C8; }
+    .nl-filter-btn.active { background: #0067C8; border-color: #0067C8; color: #fff; box-shadow: 0 4px 12px rgba(0,103,200,0.3); }
+
+    .nl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+
+    .nl-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border: 1px solid #e8edf4;
+      display: flex; flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .nl-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,103,200,0.15); }
+
+    .nl-card-header {
+      background: linear-gradient(135deg, #17458F 0%, #0067C8 100%);
+      padding: 22px 24px 16px;
+      position: relative; overflow: hidden;
+    }
+    .nl-card-header::after {
+      content: '\f1ea';
+      font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      position: absolute; right: -10px; bottom: -10px;
+      font-size: 70px; color: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .nl-card-date {
+      font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.65);
+      text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;
+    }
+    .nl-card-title {
+      font-size: 16px; font-weight: 800; color: #fff;
+      line-height: 1.3; margin: 0;
+    }
+    .nl-card-theme {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 10px; background: rgba(255,255,255,0.15);
+      padding: 3px 10px; border-radius: 9999px;
+      font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.9);
+    }
+
+    .nl-card-body { padding: 18px 24px; flex: 1; }
+    .nl-card-subject {
+      font-size: 13px; color: #555; line-height: 1.5;
+      margin-bottom: 14px;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .nl-card-meta {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 12px; color: #9aacbc;
+    }
+    .nl-card-meta span { display: flex; align-items: center; gap: 5px; }
+
+    .nl-card-footer {
+      padding: 14px 24px; border-top: 1px solid #f0f4f8;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nl-read-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #0067C8; color: #fff; border: none;
+      padding: 9px 20px; border-radius: 9999px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      font-family: 'Open Sans', sans-serif;
+      transition: background 0.2s;
+    }
+    .nl-read-btn:hover { background: #17458F; }
+    .nl-card-num {
+      font-size: 12px; color: #b0bac4; font-weight: 600;
+    }
+
+    .nl-empty {
+      text-align: center; padding: 60px 20px;
+      color: #9aacbc;
+    }
+    .nl-empty i { font-size: 48px; margin-bottom: 16px; display: block; opacity: 0.3; }
+    .nl-empty p { font-size: 16px; margin: 0; }
+
+    /* MODAL LECTURE NEWSLETTER */
+    .nl-reader-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(10, 25, 60, 0.7);
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+    /* .open gardé pour rétrocompatibilité, l'ouverture se fait via style.display */
+    .nl-reader-overlay.open { display: flex; }
+    .nl-reader-modal {
+      background: #fff; border-radius: 20px;
+      width: 760px; max-width: calc(100vw - 24px);
+      max-height: 90vh; display: flex; flex-direction: column;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.35);
+      animation: fadeInUp 0.25s ease;
+    }
+    .nl-reader-head {
+      background: linear-gradient(135deg, #17458F 0%, #0067C8 100%);
+      padding: 24px 28px; border-radius: 20px 20px 0 0;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    }
+    .nl-reader-head-info { flex: 1; }
+    .nl-reader-head-date { font-size: 11px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .nl-reader-head-title { font-size: 20px; font-weight: 800; color: #fff; margin: 0 0 4px; }
+    .nl-reader-head-subject { font-size: 13px; color: rgba(255,255,255,0.75); margin: 0; }
+    .nl-reader-close {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.15); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0; transition: background 0.2s;
+    }
+    .nl-reader-close:hover { background: rgba(255,255,255,0.3); }
+    .nl-reader-body {
+      flex: 1; overflow: hidden; padding: 0;
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    #nlReaderIframe {
+      flex: 1; width: 100%; border: none; display: block; min-height: 420px;
+    }
+
+    @media (max-width: 768px) {
+      .nl-grid { grid-template-columns: 1fr; }
+      .nl-reader-modal { border-radius: 14px 14px 0 0; max-height: 95vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="lp-nav">
+  <div class="lp-nav-brand">
+    <span class="brand-text">CLUB MANAGER <em>Pro</em></span>
+  </div>
+  <div class="lp-nav-links">
+    <a href="#features" class="nav-hide-sm">Fonctionnalités</a>
+    <a href="#pricing" class="nav-hide-sm">Tarifs</a>
+    <a href="#newsletters" class="nav-hide-sm">Newsletters</a>
+    <a href="#faq" class="nav-hide-sm">FAQ</a>
+    <a href="index.html">Se connecter</a>
+    <a href="index.html" class="btn-nav-cta">Essai gratuit</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container-xl">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-badge"><i class="fa-solid fa-award"></i> Solution N°1 pour les associations</div>
+        <h1>CLUB MANAGER <em>Pro</em></h1>
+        <div class="hero-tagline">Gérez votre association avec<br>efficacité et sérénité.</div>
+        <div class="hero-sub">Membres, cotisations, comptabilité, assemblées, projets, newsletters… Tout en un seul endroit, accessible partout, sans abonnement obligatoire.</div>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-rocket"></i> Démarrer gratuitement
+          </button>
+          <button class="btn-hero-secondary" onclick="document.getElementById('demo-video').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-play"></i> Voir la démo
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">12+</div>
+            <div class="hero-stat-label">Modules intégrés</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Données chez vous</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">PWA</div>
+            <div class="hero-stat-label">Fonctionne hors-ligne</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-mockup">
+          <div class="mockup-window">
+            <div class="mockup-titlebar">
+              <div class="mockup-dot" style="background:#ef4444"></div>
+              <div class="mockup-dot" style="background:#f59e0b"></div>
+              <div class="mockup-dot" style="background:#22c55e"></div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-sidebar">
+                <div class="mockup-sidebar-title">CLUB MANAGER <em>Pro</em></div>
+                <div class="mockup-nav-item active"><i class="fa fa-house"></i> Tableau de bord</div>
+                <div class="mockup-nav-item"><i class="fa fa-users"></i> Membres</div>
+                <div class="mockup-nav-item"><i class="fa fa-coins"></i> Cotisations</div>
+                <div class="mockup-nav-item"><i class="fa fa-calculator"></i> Comptabilité</div>
+                <div class="mockup-nav-item"><i class="fa fa-envelope"></i> Courriers</div>
+                <div class="mockup-nav-item"><i class="fa fa-newspaper"></i> Newsletter</div>
+                <div class="mockup-nav-item"><i class="fa fa-store"></i> Commercial</div>
+              </div>
+              <div class="mockup-main">
+                <div class="mockup-stat-grid">
+                  <div class="mockup-stat-card">
+                    <div class="mockup-stat-val">48</div>
+                    <div class="mockup-stat-lbl">Membres actifs</div>
+                  </div>
+                  <div class="mockup-stat-card">
+                    <div class="mockup-stat-val">92%</div>
+                    <div class="mockup-stat-lbl">Cotisations</div>
+                  </div>
+                  <div class="mockup-stat-card">
+                    <div class="mockup-stat-val">7</div>
+                    <div class="mockup-stat-lbl">Projets actifs</div>
+                  </div>
+                  <div class="mockup-stat-card">
+                    <div class="mockup-stat-val">12,450€</div>
+                    <div class="mockup-stat-lbl">Trésorerie</div>
+                  </div>
+                </div>
+                <div class="mockup-chart-placeholder">
+                  <div class="mockup-bar" style="height:40%"></div>
+                  <div class="mockup-bar" style="height:65%"></div>
+                  <div class="mockup-bar" style="height:55%"></div>
+                  <div class="mockup-bar" style="height:80%"></div>
+                  <div class="mockup-bar" style="height:70%"></div>
+                  <div class="mockup-bar" style="height:90%"></div>
+                  <div class="mockup-bar" style="height:75%"></div>
+                  <div class="mockup-bar" style="height:60%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container-xl">
+    <div class="text-center">
+      <span class="section-badge"><i class="fa-solid fa-sparkles"></i> Fonctionnalités</span>
+      <h2 class="section-title">Tout ce dont votre association a besoin</h2>
+      <p class="section-sub">Une plateforme complète conçue pour les associations caritatives, humanitaires et professionnelles.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+          <h4>Gestion des Membres</h4>
+          <p>Annuaire complet, fiches détaillées, suivi des présences, gestion des statuts, import/export Excel.</p>
+          <div class="feature-tags">
+            <span class="feature-tag">Lite</span>
+            <span class="feature-tag">Standard</span>
+            <span class="feature-tag">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-coins"></i></div>
+          <h4>Cotisations & Paiements</h4>
+          <p>Suivi des cotisations par membre, alertes de retard, historique des paiements, relances automatiques.</p>
+          <div class="feature-tags">
+            <span class="feature-tag">Standard</span>
+            <span class="feature-tag">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-calculator"></i></div>
+          <h4>Comptabilité Associative</h4>
+          <p>Plan comptable intégré, saisie des écritures, budget prévisionnel, rapports financiers, clôture d'exercice.</p>
+          <div class="feature-tags">
+            <span class="feature-tag gold">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-envelope"></i></div>
+          <h4>Courriers & Templates</h4>
+          <p>Bibliothèque de modèles de courriers, génération automatique, ordres du jour, procès-verbaux officiels.</p>
+          <div class="feature-tags">
+            <span class="feature-tag">Standard</span>
+            <span class="feature-tag">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-newspaper"></i></div>
+          <h4>Newsletter & Emailing</h4>
+          <p>Éditeur de newsletters intégré, modèles personnalisables, envoi ciblé, gestion des désabonnements.</p>
+          <div class="feature-tags">
+            <span class="feature-tag">Standard</span>
+            <span class="feature-tag">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <h4>Projets & Planning Gantt</h4>
+          <p>Gestion de projets associatifs, affectation de tâches, planning Gantt interactif, suivi d'avancement.</p>
+          <div class="feature-tags">
+            <span class="feature-tag">Standard</span>
+            <span class="feature-tag">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-store"></i></div>
+          <h4>Gestion Commerciale</h4>
+          <p>Devis, factures, dons avec reçus fiscaux CERFA, gestion des fournisseurs, conversion devis→facture.</p>
+          <div class="feature-tags">
+            <span class="feature-tag gold">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+          <h4>Automatisation N8N</h4>
+          <p>Connectez vos workflows d'automatisation, intégrez des services tiers, gagnez du temps sur les tâches répétitives.</p>
+          <div class="feature-tags">
+            <span class="feature-tag gold">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h4>Application PWA</h4>
+          <p>Installable sur mobile et desktop, fonctionne hors-ligne, mises à jour automatiques, données stockées localement.</p>
+          <div class="feature-tags">
+            <span class="feature-tag green">Inclus partout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw" id="demo-video">
+  <div class="container-xl">
+    <div class="text-center">
+      <span class="section-badge"><i class="fa-solid fa-list-ol"></i> Comment ça marche</span>
+      <h2 class="section-title">Opérationnel en 5 minutes</h2>
+      <p class="section-sub">Pas besoin de serveur ni de compétences techniques. CLUB MANAGER Pro s'installe comme une application sur votre appareil.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h5>Téléchargez</h5>
+          <p>Installez l'application via le Play Store ou directement depuis votre navigateur en un clic.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h5>Configurez</h5>
+          <p>L'assistant de configuration vous guide : nom du club, logo, paramètres financiers, compte admin.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h5>Activez</h5>
+          <p>Entrez votre clé de licence pour débloquer les fonctionnalités Standard ou Full selon votre plan.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h5>Gérez</h5>
+          <p>Importez vos membres existants et commencez à gérer votre association immédiatement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container-xl">
+    <div class="text-center">
+      <span class="section-badge"><i class="fa-solid fa-tag"></i> Tarifs</span>
+      <h2 class="section-title">Choisissez votre plan</h2>
+      <p class="section-sub">Commencez gratuitement, évoluez quand vous en avez besoin. Sans engagement, sans carte bancaire pour démarrer.</p>
+    </div>
+
+    <!-- Toggle mensuel / annuel -->
+    <div class="text-center">
+      <div class="billing-toggle">
+        <button class="billing-toggle-btn active" id="toggle-monthly" onclick="_setBilling('monthly')">Mensuel</button>
+        <button class="billing-toggle-btn" id="toggle-annual" onclick="_setBilling('annual')">Annuel</button>
+        <span class="billing-save-badge"><i class="fa-solid fa-gift me-1"></i>2 mois offerts</span>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- LITE -->
+      <div class="plan-card">
+        <div class="plan-name">Lite</div>
+        <div class="plan-price">0<sup>€</sup><span>/mois</span></div>
+        <div class="plan-desc">Idéal pour les petites associations qui débutent.</div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check yes"></i> Gestion des membres</li>
+          <li><i class="fa-solid fa-check yes"></i> Tableau de bord</li>
+          <li><i class="fa-solid fa-check yes"></i> Administration & profils</li>
+          <li><i class="fa-solid fa-check yes"></i> Application PWA</li>
+          <li><i class="fa-solid fa-check yes"></i> Sauvegarde locale</li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Cotisations</span> <span class="plan-lock"><i class="fa fa-lock"></i> Standard</span></li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Comptabilité</span> <span class="plan-lock"><i class="fa fa-lock"></i> Full</span></li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Newsletter</span> <span class="plan-lock"><i class="fa fa-lock"></i> Standard</span></li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Projets & Gantt</span> <span class="plan-lock"><i class="fa fa-lock"></i> Standard</span></li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Gestion Commerciale</span> <span class="plan-lock"><i class="fa fa-lock"></i> Full</span></li>
+        </ul>
+        <button class="btn-plan btn-plan-lite" onclick="window.location.href='index.html'">Démarrer gratuitement</button>
+      </div>
+
+      <!-- STANDARD -->
+      <div class="plan-card popular">
+        <div class="plan-badge">Le plus populaire</div>
+        <div class="plan-name">Standard</div>
+        <div class="price-monthly">
+          <div class="plan-price"><sup>€</sup>59<span>/mois</span></div>
+        </div>
+        <div class="price-annual">
+          <div class="plan-price"><sup>€</sup>49<span>/mois</span></div>
+          <div style="font-size:12px;color:#22c55e;font-weight:700;margin-top:2px;">590€/an — 2 mois offerts</div>
+        </div>
+        <div class="plan-desc">Pour les associations actives avec plusieurs responsables.</div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check yes"></i> Tout le plan Lite</li>
+          <li><i class="fa-solid fa-check yes"></i> Cotisations & relances</li>
+          <li><i class="fa-solid fa-check yes"></i> Courriers & PV & ODJ</li>
+          <li><i class="fa-solid fa-check yes"></i> Assemblées générales</li>
+          <li><i class="fa-solid fa-check yes"></i> Projets & Actions</li>
+          <li><i class="fa-solid fa-check yes"></i> Planning Gantt</li>
+          <li><i class="fa-solid fa-check yes"></i> Documents & archivage</li>
+          <li><i class="fa-solid fa-check yes"></i> Newsletter & Emailing</li>
+          <li><i class="fa-solid fa-check yes"></i> Abonnements</li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Comptabilité avancée</span> <span class="plan-lock"><i class="fa fa-lock"></i> Full</span></li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Gestion Commerciale</span> <span class="plan-lock"><i class="fa fa-lock"></i> Full</span></li>
+          <li><i class="fa-solid fa-xmark no"></i> <span class="locked">Automatisation N8N</span> <span class="plan-lock"><i class="fa fa-lock"></i> Full</span></li>
+        </ul>
+        <button class="btn-plan btn-plan-standard" id="btn-standard" onclick="_openCheckout('standard')">Obtenir Standard</button>
+      </div>
+
+      <!-- FULL -->
+      <div class="plan-card full-plan">
+        <div class="plan-badge gold">Tout inclus</div>
+        <div class="plan-name">Full</div>
+        <div class="price-monthly">
+          <div class="plan-price"><sup style="color:#38bdf8">€</sup><span style="font-size:48px;font-weight:900;color:#fff">89</span><span>/mois</span></div>
+        </div>
+        <div class="price-annual">
+          <div class="plan-price"><sup style="color:#38bdf8">€</sup><span style="font-size:48px;font-weight:900;color:#fff">74</span><span>/mois</span></div>
+          <div style="font-size:12px;color:#86efac;font-weight:700;margin-top:2px;">890€/an — 2 mois offerts</div>
+        </div>
+        <div class="plan-desc">La solution complète pour les grandes associations et clubs structurés.</div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check yes"></i> Tout le plan Standard</li>
+          <li><i class="fa-solid fa-check yes"></i> Comptabilité associative</li>
+          <li><i class="fa-solid fa-check yes"></i> Plan comptable intégré</li>
+          <li><i class="fa-solid fa-check yes"></i> Gestion Commerciale</li>
+          <li><i class="fa-solid fa-check yes"></i> Devis & Factures</li>
+          <li><i class="fa-solid fa-check yes"></i> Reçus fiscaux CERFA</li>
+          <li><i class="fa-solid fa-check yes"></i> Automatisation N8N</li>
+          <li><i class="fa-solid fa-check yes"></i> Support prioritaire</li>
+          <li><i class="fa-solid fa-check yes"></i> Mises à jour automatiques</li>
+          <li><i class="fa-solid fa-check yes"></i> Multi-utilisateurs illimités</li>
+        </ul>
+        <button class="btn-plan btn-plan-full" id="btn-full" onclick="_openCheckout('full')">Obtenir Full</button>
+      </div>
+
+    </div>
+
+    <!-- Note licence -->
+    <div class="text-center mt-5">
+      <div style="background:#f0f4fb;border-radius:12px;padding:20px 30px;display:inline-block;max-width:700px;">
+        <i class="fa-solid fa-info-circle" style="color:#0067C8;margin-right:8px;"></i>
+        <span style="font-size:14px;color:#555;">
+          L'activation des plans payants se fait par <strong>clé de licence</strong> remise après souscription.
+          La clé est entrée dans votre application lors de l'installation.
+          Vos données restent <strong>100% sur votre appareil</strong>.
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="security">
+  <div class="container-xl">
+    <div class="text-center">
+      <span class="section-badge" style="background:rgba(56,189,248,0.15);color:#0891b2;border:1px solid rgba(56,189,248,0.3)"><i class="fa-solid fa-shield-halved"></i> Sécurité & Données</span>
+      <h2 class="section-title">Vos données vous appartiennent</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.7)">CLUB MANAGER Pro stocke tout localement sur votre appareil. Aucune donnée sensible ne transite par nos serveurs.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="sec-card">
+          <i class="fa-solid fa-hard-drive"></i>
+          <h5>Stockage local</h5>
+          <p>Données chiffrées dans IndexedDB sur votre appareil. Aucun cloud obligatoire, aucun abonnement de stockage.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="sec-card">
+          <i class="fa-solid fa-folder-open"></i>
+          <h5>Sauvegarde sur dossier</h5>
+          <p>Vos données sont sauvegardées automatiquement dans un dossier de votre choix. Exportez, archivez librement.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="sec-card">
+          <i class="fa-solid fa-wifi"></i>
+          <h5>Hors-ligne</h5>
+          <p>L'application fonctionne sans connexion internet grâce au Service Worker. Connectivité optionnelle uniquement.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="sec-card">
+          <i class="fa-solid fa-key"></i>
+          <h5>Licences sécurisées</h5>
+          <p>Les clés de licence sont chiffrées et vérifiées localement. Chaque installation est identifiée de manière unique.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container-xl" style="max-width:750px">
+    <div class="text-center">
+      <span class="section-badge"><i class="fa-solid fa-circle-question"></i> Questions fréquentes</span>
+      <h2 class="section-title">On répond à vos questions</h2>
+    </div>
+
+    <div class="faq-item open" onclick="_toggleFaq(this)">
+      <div class="faq-question">Mes données sont-elles en sécurité ? <i class="fa-solid fa-chevron-down faq-arrow"></i></div>
+      <div class="faq-answer">Oui, absolument. CLUB MANAGER Pro est une application locale : toutes vos données (membres, finances, documents) sont stockées sur votre appareil dans la base de données du navigateur (IndexedDB) et dans un dossier de votre choix. Nous n'avons aucun accès à vos données.</div>
+    </div>
+    <div class="faq-item" onclick="_toggleFaq(this)">
+      <div class="faq-question">Comment fonctionne la clé de licence ? <i class="fa-solid fa-chevron-down faq-arrow"></i></div>
+      <div class="faq-answer">Après votre souscription, vous recevez une clé de licence unique que vous entrez dans l'application (section Administration → Licence). La clé active immédiatement les fonctionnalités de votre plan. En cas de réinstallation, la même clé peut être réutilisée sur votre organisation.</div>
+    </div>
+    <div class="faq-item" onclick="_toggleFaq(this)">
+      <div class="faq-question">L'application fonctionne-t-elle sur mobile ? <i class="fa-solid fa-chevron-down faq-arrow"></i></div>
+      <div class="faq-answer">Oui. CLUB MANAGER Pro est une Progressive Web App (PWA). Elle s'installe sur Android (Play Store ou ajout à l'écran d'accueil), iOS et desktop. Elle fonctionne également hors-ligne une fois installée.</div>
+    </div>
+    <div class="faq-item" onclick="_toggleFaq(this)">
+      <div class="faq-question">Puis-je importer mes données existantes ? <i class="fa-solid fa-chevron-down faq-arrow"></i></div>
+      <div class="faq-answer">Oui, vous pouvez importer votre liste de membres depuis un fichier Excel (.xlsx). Pour les autres données (comptabilité, projets…), une saisie initiale est nécessaire ou contactez-nous pour une migration assistée.</div>
+    </div>
+    <div class="faq-item" onclick="_toggleFaq(this)">
+      <div class="faq-question">Comment sont gérées les mises à jour ? <i class="fa-solid fa-chevron-down faq-arrow"></i></div>
+      <div class="faq-answer">Les mises à jour sont proposées automatiquement via une bannière dans l'application. Elles sont contrôlées par notre panneau d'administration central. Vous choisissez quand les appliquer — elles n'interrompent jamais votre travail.</div>
+    </div>
+    <div class="faq-item" onclick="_toggleFaq(this)">
+      <div class="faq-question">Puis-je utiliser l'application pour plusieurs clubs ? <i class="fa-solid fa-chevron-down faq-arrow"></i></div>
+      <div class="faq-answer">Chaque installation de CLUB MANAGER Pro est prévue pour un club/association. Pour gérer plusieurs clubs, une installation et une licence par club sont nécessaires. Contactez-nous pour des tarifs groupes.</div>
+    </div>
+    <div class="faq-item" onclick="_toggleFaq(this)">
+      <div class="faq-question">Y a-t-il un engagement minimum ? <i class="fa-solid fa-chevron-down faq-arrow"></i></div>
+      <div class="faq-answer">Non. Les plans Standard et Full sont sans engagement. Vous pouvez annuler ou changer de plan à tout moment. Le plan Lite reste gratuit indéfiniment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTERS PUBLIQUES -->
+<section class="nl-archive" id="newsletters">
+  <div class="container-xl">
+    <div class="text-center mb-2">
+      <div class="section-badge d-inline-flex align-items-center gap-2 mb-3">
+        <i class="fa-solid fa-newspaper"></i> Newsletters
+      </div>
+      <h2 class="section-title">Toutes nos newsletters</h2>
+      <p class="section-sub">Retrouvez l'intégralité des newsletters publiées par notre association. Cliquez sur une édition pour la lire.</p>
+    </div>
+
+    <!-- Filtre par thème -->
+    <div class="nl-filter-bar" id="nl-filters">
+      <button class="nl-filter-btn active" data-filter="all" onclick="NLArchive.filter('all', this)">
+        <i class="fa-solid fa-layer-group me-1"></i> Toutes
+      </button>
+    </div>
+
+    <!-- Grille des newsletters -->
+    <div class="nl-grid" id="nl-grid">
+      <div class="nl-empty">
+        <i class="fa-solid fa-newspaper"></i>
+        <p>Chargement des newsletters…</p>
+      </div>
+    </div>
+
+    <!-- Compteur total -->
+    <div class="text-center mt-4" id="nl-count-info" style="font-size:13px;color:#9aacbc;"></div>
+  </div>
+</section>
+
+<!-- MODAL LECTURE NEWSLETTER -->
+<div class="nl-reader-overlay" id="nlReaderOverlay" onclick="NLArchive.closeReader(event)">
+  <div class="nl-reader-modal" id="nlReaderModal">
+    <div class="nl-reader-head">
+      <div class="nl-reader-head-info">
+        <div class="nl-reader-head-date" id="nlReaderDate"></div>
+        <div class="nl-reader-head-title" id="nlReaderTitle"></div>
+        <div class="nl-reader-head-subject" id="nlReaderSubject"></div>
+      </div>
+      <button class="nl-reader-close" onclick="NLArchive.closeReader()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="nl-reader-body" id="nlReaderBody">
+      <iframe id="nlReaderIframe" title="Contenu de la newsletter"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Prêt à simplifier la gestion de votre association ?</h2>
+    <p>Rejoignez des centaines de clubs qui font confiance à CLUB MANAGER Pro.<br>Démarrez gratuitement, sans carte bancaire.</p>
+    <button class="btn-cta-white" onclick="window.location.href='index.html'">
+      <i class="fa-solid fa-rocket"></i> Démarrer maintenant — c'est gratuit
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <span class="brand-text">CLUB MANAGER <em>Pro</em></span>
+        </div>
+        <div class="footer-desc">La solution de gestion complète pour associations caritatives, humanitaires et professionnelles. Simple, sécurisée, souveraine.</div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.3);margin-bottom:8px;">Propulsé par</div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.25);border-radius:8px;padding:7px 14px;">
+            <i class="fa-solid fa-bolt" style="color:#38bdf8;font-size:13px;"></i>
+            <span style="font-size:13px;font-weight:800;letter-spacing:1.5px;color:#fff;">BEHAVIOR<span style="color:#38bdf8;">IQ</span></span>
+          </div>
+          <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">
+            <i class="fa-solid fa-envelope" style="margin-right:5px;"></i><a href="mailto:contact@behavioriq.fr" style="color:rgba(255,255,255,0.5);">contact@behavioriq.fr</a><br>
+            <i class="fa-solid fa-phone" style="margin-right:5px;"></i><a href="tel:+596696357557" style="color:rgba(255,255,255,0.5);">+596 696 357 557</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-4 col-lg-2 offset-lg-1">
+        <div class="footer-col">
+          <h6>Application</h6>
+          <a href="#features">Fonctionnalités</a>
+          <a href="#pricing">Tarifs</a>
+          <a href="index.html">Se connecter</a>
+          <a href="index.html">Démarrer gratuitement</a>
+        </div>
+      </div>
+      <div class="col-sm-4 col-lg-2">
+        <div class="footer-col">
+          <h6>Plans</h6>
+          <a href="#pricing">Lite — Gratuit</a>
+          <a href="#pricing">Standard — 59€/mois</a>
+          <a href="#pricing">Full — 89€/mois</a>
+        </div>
+      </div>
+      <div class="col-sm-4 col-lg-3">
+        <div class="footer-col">
+          <h6>Support & Légal</h6>
+          <a href="#faq">FAQ</a>
+          <a href="mailto:contact@behavioriq.fr">Contact</a>
+          <a href="legal.html#mentions">Mentions légales</a>
+          <a href="legal.html#cgu">CGU</a>
+          <a href="legal.html#cgv">CGV</a>
+          <a href="legal.html#rgpd">Politique de confidentialité</a>
+          <a href="legal.html#cnil">Charte CNIL & RGPD</a>
+          <a href="legal.html#cookies">Cookies</a>
+          <a href="superadmin.html" style="color:rgba(255,255,255,0.15);font-size:11px;margin-top:6px;">⚙ Admin</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="flex-direction:column;align-items:flex-start;gap:8px;">
+      <div style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:8px;">
+        <span>© 2026 Groupe BEHAVIORIQ — CLUB MANAGER Pro — Tous droits réservés</span>
+        <span>Fait avec <i class="fa-solid fa-heart" style="color:#38bdf8"></i> pour les associations</span>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.25);display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="legal.html#mentions" style="color:rgba(255,255,255,0.3);">Mentions légales</a>
+        <a href="legal.html#rgpd" style="color:rgba(255,255,255,0.3);">Confidentialité</a>
+        <a href="legal.html#cnil" style="color:rgba(255,255,255,0.3);">CNIL / RGPD</a>
+        <a href="legal.html#cookies" style="color:rgba(255,255,255,0.3);">Cookies</a>
+        <a href="legal.html#cgu" style="color:rgba(255,255,255,0.3);">CGU</a>
+        <a href="legal.html#cgv" style="color:rgba(255,255,255,0.3);">CGV</a>
+        <span onclick="_resetCookieConsent()" style="cursor:pointer;color:rgba(255,255,255,0.3);">Gérer mes cookies</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BANNIÈRE CONSENTEMENT COOKIES -->
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9998;background:#0a1628;border-top:2px solid rgba(56,189,248,0.4);padding:18px 30px;box-shadow:0 -8px 40px rgba(0,0,0,0.5);">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:280px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <i class="fa-solid fa-cookie-bite" style="color:#38bdf8;font-size:18px;"></i>
+        <strong style="color:#fff;font-size:15px;">Gestion des cookies</strong>
+      </div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.65);margin:0;line-height:1.6;">
+        CLUB MANAGER Pro utilise des cookies strictement nécessaires à son fonctionnement (session, licence, données locales). Nous n'utilisons <strong style="color:#fff;">aucun cookie de tracking ou publicitaire</strong>.
+        La page de présentation charge des ressources depuis des CDN tiers (Google Fonts, Bootstrap, Font Awesome).
+        <a href="legal.html#cookies" style="color:#38bdf8;font-weight:600;">En savoir plus →</a>
+      </p>
+    </div>
+    <div style="display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap;">
+      <button onclick="_refuseCookies()" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);padding:10px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;transition:all 0.2s;" onmouseover="this.style.borderColor='#fff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.3)'">
+        Refuser les optionnels
+      </button>
+      <button onclick="_acceptCookies()" style="background:#0891b2;border:none;color:#fff;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:all 0.2s;" onmouseover="this.style.background='#0369a1'" onmouseout="this.style.background='#0891b2'">
+        <i class="fa-solid fa-check me-1"></i> Accepter & Continuer
+      </button>
+    </div>
+  </div>
+  <!-- CNIL info -->
+  <div style="max-width:1200px;margin:10px auto 0;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <i class="fa-solid fa-landmark"></i>
+    Conformément à la loi Informatique et Libertés et au RGPD (UE) 2016/679 — Groupe BEHAVIORIQ — DPO : <a href="mailto:contact@behavioriq.fr" style="color:rgba(255,255,255,0.4);">contact@behavioriq.fr</a> — Tél : <a href="tel:+596696357557" style="color:rgba(255,255,255,0.4);">+596 696 357 557</a>
+    &nbsp;|&nbsp; <a href="legal.html#rgpd" style="color:rgba(255,255,255,0.4);">Politique de confidentialité</a>
+    &nbsp;|&nbsp; <a href="legal.html#cnil" style="color:rgba(255,255,255,0.4);">Charte CNIL</a>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div id="contactModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:20px;padding:40px;max-width:500px;width:90%;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.4);">
+    <button onclick="document.getElementById('contactModal').style.display='none'" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#666;">&times;</button>
+    <h3 id="contactModalTitle" style="font-size:22px;font-weight:900;color:#17458F;margin-bottom:6px;">Activer le plan Standard</h3>
+    <p style="color:#666;font-size:14px;margin-bottom:24px;">Complétez ce formulaire et nous vous enverrons votre clé de licence sous 24h.</p>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <input type="text" id="cf-org" placeholder="Nom de votre association *" style="padding:12px 16px;border:2px solid #e8eef8;border-radius:10px;font-size:14px;outline:none;font-family:inherit;">
+      <input type="email" id="cf-email" placeholder="Email de contact *" style="padding:12px 16px;border:2px solid #e8eef8;border-radius:10px;font-size:14px;outline:none;font-family:inherit;">
+      <input type="text" id="cf-tel" placeholder="Téléphone" style="padding:12px 16px;border:2px solid #e8eef8;border-radius:10px;font-size:14px;outline:none;font-family:inherit;">
+      <input type="hidden" id="cf-plan" value="standard">
+      <button onclick="_submitContact()" style="background:#17458F;color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;">
+        <i class="fa-solid fa-paper-plane me-2"></i> Envoyer ma demande
+      </button>
+    </div>
+    <p style="font-size:12px;color:#aaa;margin-top:16px;text-align:center;">En envoyant ce formulaire, vous acceptez d'être contacté par notre équipe commerciale.</p>
+  </div>
+</div>
+
+<!-- Paddle.js v2 -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ─── Configuration Paddle ──────────────────────────────────────────────────
+// Remplacer les valeurs ci-dessous avec vos vrais identifiants Paddle
+var PADDLE_CONFIG = {
+  token: 'REMPLACER_PAR_TOKEN_PADDLE_LIVE',   // client-side token (pas la clé API)
+  sandbox: true,                               // passer à false en production
+  prices: {
+    standard: {
+      monthly: 'pri_REMPLACER_STANDARD_MENSUEL',
+      annual:  'pri_REMPLACER_STANDARD_ANNUEL'
+    },
+    full: {
+      monthly: 'pri_REMPLACER_FULL_MENSUEL',
+      annual:  'pri_REMPLACER_FULL_ANNUEL'
+    }
+  },
+  successUrl: window.location.origin + '/checkout-success.html'
+};
+
+// Initialiser Paddle
+if (typeof Paddle !== 'undefined') {
+  Paddle.Initialize({
+    token: PADDLE_CONFIG.token,
+    environment: PADDLE_CONFIG.sandbox ? 'sandbox' : undefined,
+    eventCallback: function(event) {
+      if (event.name === 'checkout.completed') {
+        _onCheckoutComplete(event.data);
+      }
+    }
+  });
+}
+
+// ─── Toggle mensuel / annuel ───────────────────────────────────────────────
+var _billingCycle = 'monthly';
+
+function _setBilling(cycle) {
+  _billingCycle = cycle;
+  document.body.classList.toggle('annual', cycle === 'annual');
+  document.getElementById('toggle-monthly').classList.toggle('active', cycle === 'monthly');
+  document.getElementById('toggle-annual').classList.toggle('active', cycle === 'annual');
+  document.getElementById('btn-standard').textContent = cycle === 'annual' ? 'Obtenir Standard — 590€/an' : 'Obtenir Standard';
+  document.getElementById('btn-full').textContent     = cycle === 'annual' ? 'Obtenir Full — 890€/an'    : 'Obtenir Full';
+}
+
+// ─── Ouverture du checkout Paddle ─────────────────────────────────────────
+function _openCheckout(plan) {
+  var priceId = PADDLE_CONFIG.prices[plan] && PADDLE_CONFIG.prices[plan][_billingCycle];
+
+  if (!priceId || priceId.startsWith('pri_REMPLACER')) {
+    // Fallback tant que Paddle n'est pas configuré : formulaire de contact
+    _showContactFallback(plan);
+    return;
+  }
+
+  Paddle.Checkout.open({
+    items: [{ priceId: priceId, quantity: 1 }],
+    settings: {
+      displayMode: 'overlay',
+      locale: 'fr',
+      allowLogout: true,
+      successUrl: PADDLE_CONFIG.successUrl
+    }
+  });
+}
+
+function _onCheckoutComplete(data) {
+  // Paddle redirige vers successUrl automatiquement, mais on peut aussi
+  // afficher un message inline si la redirection ne se déclenche pas
+  var email = data && data.customer && data.customer.email;
+  _showSuccessBanner(email);
+}
+
+function _showSuccessBanner(email) {
+  var banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid #22c55e;border-radius:16px;padding:28px 36px;box-shadow:0 20px 60px rgba(0,0,0,0.2);z-index:10000;text-align:center;max-width:480px;width:90%;';
+  banner.innerHTML =
+    '<i class="fa-solid fa-circle-check" style="font-size:48px;color:#22c55e;margin-bottom:16px;display:block;"></i>' +
+    '<h4 style="font-weight:900;color:#17458F;margin-bottom:8px;">Paiement confirmé !</h4>' +
+    '<p style="color:#555;font-size:14px;margin-bottom:20px;">Votre clé de licence va être envoyée à<br><strong>' + (email || 'votre adresse email') + '</strong><br>dans quelques minutes.</p>' +
+    '<a href="checkout-success.html" style="display:inline-block;background:#17458F;color:#fff;padding:12px 28px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;">Voir les instructions d\'activation</a>' +
+    '<div style="margin-top:12px;"><button onclick="this.closest(\'div\').parentNode.remove()" style="background:none;border:none;color:#aaa;cursor:pointer;font-size:13px;">Fermer</button></div>';
+  document.body.appendChild(banner);
+}
+
+// ─── Fallback formulaire de contact (Paddle non configuré) ────────────────
+function _showContactFallback(plan) {
+  document.getElementById('cf-plan').value = plan;
+  var modal = document.getElementById('contactModal');
+  var title = document.getElementById('contactModalTitle');
+  var prices = { standard: '59€/mois', full: '89€/mois' };
+  title.textContent = 'Activer le plan ' + (plan === 'standard' ? 'Standard' : 'Full') + ' — ' + prices[plan];
+  title.style.color = plan === 'standard' ? '#0067C8' : '#17458F';
+  modal.style.display = 'flex';
+}
+
+function _submitContact() {
+  var org   = document.getElementById('cf-org').value.trim();
+  var email = document.getElementById('cf-email').value.trim();
+  var plan  = document.getElementById('cf-plan').value;
+  if (!org || !email) { alert('Merci de renseigner le nom de votre association et votre email.'); return; }
+  var leads = JSON.parse(localStorage.getItem('cm_leads') || '[]');
+  leads.push({ org, email, tel: document.getElementById('cf-tel').value, plan, cycle: _billingCycle, date: new Date().toISOString() });
+  localStorage.setItem('cm_leads', JSON.stringify(leads));
+  document.getElementById('contactModal').style.display = 'none';
+  _showSuccessBanner(email);
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// Close contact modal on backdrop click
+document.getElementById('contactModal').addEventListener('click', function(e) {
+  if (e.target === this) this.style.display = 'none';
+});
+
+// ──────────────────────────────────────────────────────────
+// COOKIE CONSENT
+// ──────────────────────────────────────────────────────────
+(function() {
+  var COOKIE_KEY = 'biq_cookie_consent';
+  var banner = document.getElementById('cookie-banner');
+
+  function _checkConsent() {
+    var consent = localStorage.getItem(COOKIE_KEY);
+    if (!consent) {
+      // Afficher après 1.5s pour ne pas bloquer le rendu
+      setTimeout(function() {
+        banner.style.display = 'block';
+      }, 1500);
+    }
+  }
+
+  window._acceptCookies = function() {
+    localStorage.setItem(COOKIE_KEY, JSON.stringify({ choice: 'accept', date: new Date().toISOString() }));
+    banner.style.transition = 'opacity 0.4s';
+    banner.style.opacity = '0';
+    setTimeout(function() { banner.style.display = 'none'; banner.style.opacity = '1'; }, 400);
+  };
+
+  window._refuseCookies = function() {
+    localStorage.setItem(COOKIE_KEY, JSON.stringify({ choice: 'refuse', date: new Date().toISOString() }));
+    banner.style.transition = 'opacity 0.4s';
+    banner.style.opacity = '0';
+    setTimeout(function() { banner.style.display = 'none'; banner.style.opacity = '1'; }, 400);
+  };
+
+  window._resetCookieConsent = function() {
+    localStorage.removeItem(COOKIE_KEY);
+    banner.style.display = 'block';
+    banner.style.opacity = '1';
+  };
+
+  _checkConsent();
+})();
+</script>
+
+<!-- ===== NEWSLETTER ARCHIVE ENGINE ===== -->
+<script>
+var NLArchive = (function() {
+  var NL_KEY = 'rc_newsletters';
+  var _all   = [];
+  var _currentFilter = 'all';
+  var _currentBlobUrl = null;
+
+  /* ---- utilitaires ---- */
+  function _load() {
+    try { _all = JSON.parse(localStorage.getItem(NL_KEY) || '[]'); } catch(e) { _all = []; }
+    _all = _all.filter(function(n) { return n.status === 'sent'; });
+    _all.sort(function(a, b) { return new Date(b.sentAt || b.createdAt) - new Date(a.sentAt || a.createdAt); });
+  }
+
+  function _fmtDate(d) {
+    if (!d) return '';
+    return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function _esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function _excerpt(html, max) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html || '';
+    var txt = (tmp.textContent || tmp.innerText || '').replace(/\s+/g,' ').trim();
+    return txt.length > max ? txt.slice(0, max) + '…' : txt;
+  }
+
+  /* ---- filtres ---- */
+  function _buildFilters() {
+    var themes = {};
+    _all.forEach(function(n) { if (n.theme) themes[n.theme] = true; });
+    var bar = document.getElementById('nl-filters');
+    if (!bar) return;
+    var btns = '<button class="nl-filter-btn' + (_currentFilter==='all'?' active':'') + '" data-filter="all" onclick="NLArchive.filter(\'all\',this)"><i class="fa-solid fa-layer-group" style="margin-right:5px;"></i>Toutes</button>';
+    Object.keys(themes).forEach(function(th) {
+      var active = _currentFilter === th ? ' active' : '';
+      btns += '<button class="nl-filter-btn'+active+'" data-filter="'+_esc(th)+'" onclick="NLArchive.filter(\''+_esc(th)+'\',this)"><i class="fa-solid fa-tag" style="margin-right:5px;"></i>'+_esc(th)+'</button>';
+    });
+    bar.innerHTML = btns;
+  }
+
+  /* ---- grille ---- */
+  function _render() {
+    var grid = document.getElementById('nl-grid');
+    var info = document.getElementById('nl-count-info');
+    if (!grid) return;
+
+    var list = _currentFilter === 'all'
+      ? _all
+      : _all.filter(function(n) { return n.theme === _currentFilter; });
+
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="nl-empty" style="grid-column:1/-1;"><i class="fa-solid fa-newspaper"></i><p>' +
+        (_all.length === 0
+          ? 'Aucune newsletter publiée pour le moment.<br><small>Revenez bientôt !</small>'
+          : 'Aucune newsletter dans cette catégorie.') +
+        '</p></div>';
+      if (info) info.textContent = '';
+      return;
+    }
+
+    var html = '';
+    list.forEach(function(nl, idx) {
+      var dateStr   = _fmtDate(nl.sentAt || nl.createdAt);
+      var excerpt   = nl.subject ? _esc(nl.subject) : _excerpt(nl.contentHtml, 120);
+      var themeHtml = nl.theme ? '<span class="nl-card-theme"><i class="fa-solid fa-tag"></i>'+_esc(nl.theme)+'</span>' : '';
+      var num       = list.length - idx;
+      /* Stocker l'id dans un data-attribute pour éviter les pb d'échappement inline */
+      html += '<div class="nl-card animate-in" style="animation-delay:'+(idx*0.07)+'s" data-nlid="'+_esc(nl.id)+'">'+
+        '<div class="nl-card-header">'+
+          '<div class="nl-card-date"><i class="fa-regular fa-calendar" style="margin-right:5px;"></i>'+dateStr+'</div>'+
+          '<div class="nl-card-title">'+_esc(nl.title)+'</div>'+
+          themeHtml+
+        '</div>'+
+        '<div class="nl-card-body">'+
+          '<div class="nl-card-subject">'+excerpt+'</div>'+
+          '<div class="nl-card-meta">'+
+            (nl.recipientCount ? '<span><i class="fa-solid fa-users"></i>'+nl.recipientCount+' destinataires</span>' : '')+
+          '</div>'+
+        '</div>'+
+        '<div class="nl-card-footer">'+
+          '<button class="nl-read-btn" type="button"><i class="fa-solid fa-book-open"></i>Lire cette édition</button>'+
+          '<span class="nl-card-num">#'+num+'</span>'+
+        '</div>'+
+      '</div>';
+    });
+    grid.innerHTML = html;
+
+    /* Délégation d'événements : un seul listener sur la grille */
+    grid.addEventListener('click', function(e) {
+      var card = e.target.closest('[data-nlid]');
+      if (card) { e.preventDefault(); NLArchive.open(card.getAttribute('data-nlid')); }
+    });
+
+    if (info) info.textContent = list.length + ' newsletter' + (list.length > 1 ? 's' : '') + ' publiée' + (list.length > 1 ? 's' : '');
+  }
+
+  /* ---- ouverture du lecteur via iframe + Blob URL ---- */
+  function _openOverlay() {
+    var overlay = document.getElementById('nlReaderOverlay');
+    overlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    /* Forcer reflow pour que la transition CSS s'applique si besoin */
+    overlay.getBoundingClientRect();
+  }
+
+  return {
+    init: function() {
+      _load();
+      _buildFilters();
+      _render();
+    },
+
+    filter: function(val, btn) {
+      _currentFilter = val;
+      document.querySelectorAll('.nl-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      _render();
+    },
+
+    open: function(id) {
+      var nl = _all.find(function(n) { return n.id === id; });
+      if (!nl) return;
+
+      /* Méta-données dans l'en-tête */
+      document.getElementById('nlReaderDate').textContent    = _fmtDate(nl.sentAt || nl.createdAt);
+      document.getElementById('nlReaderTitle').textContent   = nl.title || '';
+      document.getElementById('nlReaderSubject').textContent = nl.subject ? 'Objet : ' + nl.subject : '';
+
+      /* Construction du document complet à afficher dans l'iframe.
+         <base target="_blank"> force TOUS les liens à s'ouvrir dans un nouvel
+         onglet, ce qui empêche toute navigation dans la page parente. */
+      var content = nl.contentHtml ||
+        '<p style="font-family:sans-serif;color:#888;text-align:center;padding:60px 20px;">Contenu non disponible.</p>';
+
+      var doc = '<!DOCTYPE html><html><head>' +
+        '<meta charset="UTF-8">' +
+        '<base target="_blank">' +
+        '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<style>*{box-sizing:border-box;}body{margin:0;padding:16px;font-family:Open Sans,sans-serif;}img{max-width:100%;height:auto;}</style>' +
+        '</head><body>' + content + '</body></html>';
+
+      /* Révoquer l'ancien Blob URL pour libérer la mémoire */
+      if (_currentBlobUrl) { URL.revokeObjectURL(_currentBlobUrl); _currentBlobUrl = null; }
+
+      var blob = new Blob([doc], { type: 'text/html' });
+      _currentBlobUrl = URL.createObjectURL(blob);
+
+      var iframe = document.getElementById('nlReaderIframe');
+      iframe.src = _currentBlobUrl;
+
+      _openOverlay();
+    },
+
+    closeReader: function(e) {
+      /* Fermer uniquement si clic sur l'overlay lui-même (pas sur le modal),
+         ou si appelé sans argument (bouton ×) */
+      if (e && e.target !== document.getElementById('nlReaderOverlay')) return;
+      var overlay = document.getElementById('nlReaderOverlay');
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+      /* Vider l'iframe pour stopper tout chargement en cours */
+      var iframe = document.getElementById('nlReaderIframe');
+      iframe.src = 'about:blank';
+    }
+  };
+})();
+
+document.addEventListener('DOMContentLoaded', function() {
+  NLArchive.init();
+});
+</script>
+</body>
+</html>

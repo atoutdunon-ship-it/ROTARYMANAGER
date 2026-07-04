@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLUB MANAGER Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Feature gating — modules verrouillés par le plan */
+    .sidebar-item.sidebar-locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+      position: relative;
+    }
+    .sidebar-item.sidebar-locked::after {
+      content: '\f023';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 10px;
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #F7A800;
+      opacity: 0.8;
+    }
+    /* Badge plan dans sidebar footer */
+    #sidebar-plan-badge {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; margin: 0 0 6px;
+      border-radius: 8px; font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: background 0.2s;
+    }
+    #sidebar-plan-badge.plan-lite { background: rgba(108,117,125,0.2); color: #aaa; }
+    #sidebar-plan-badge.plan-standard { background: rgba(0,103,200,0.2); color: #7ab4ff; }
+    #sidebar-plan-badge.plan-full { background: rgba(247,168,0,0.2); color: #F7A800; }
+  </style>
+
+</head>
+<body>
+
+<div id="app-layout">
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">
+        <h2 id="sidebar-club-name" style="font-size:13px;font-weight:900;letter-spacing:1px;line-height:1.2;text-transform:uppercase;">CLUB MANAGER <em style="font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:15px;color:#F7A800;text-transform:none;letter-spacing:0;">Pro</em></h2>
+        <small id="sidebar-club-sub"></small>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-section-title">Principal</div>
+      <a class="sidebar-item active" data-module="dashboard" onclick="RC.App.navigate('dashboard')">
+        <i class="fa-solid fa-house"></i> <span>Tableau de bord</span>
+      </a>
+
+      <div class="nav-section-title">Membres</div>
+      <a class="sidebar-item" data-module="members" onclick="RC.App.navigate('members')">
+        <i class="fa-solid fa-users"></i> <span>Membres</span>
+      </a>
+      <a class="sidebar-item" data-module="cotisations" onclick="RC.App.navigate('cotisations')">
+        <i class="fa-solid fa-coins"></i> <span>Cotisations</span>
+        <span class="badge bg-warning text-dark" id="badge-cotis"></span>
+      </a>
+
+      <div class="nav-section-title">Administration</div>
+      <a class="sidebar-item" data-module="comptabilite" onclick="RC.App.navigate('comptabilite')">
+        <i class="fa-solid fa-calculator"></i> <span>Comptabilité</span>
+      </a>
+      <a class="sidebar-item" data-module="courriers" onclick="RC.App.navigate('courriers')">
+        <i class="fa-solid fa-envelope"></i> <span>Courriers</span>
+      </a>
+      <a class="sidebar-item" data-module="assemblees" onclick="RC.App.navigate('assemblees')">
+        <i class="fa-solid fa-people-group"></i> <span>Assemblées</span>
+      </a>
+
+      <div class="nav-section-title">Projets</div>
+      <a class="sidebar-item" data-module="projets" onclick="RC.App.navigate('projets')">
+        <i class="fa-solid fa-diagram-project"></i> <span>Projets & Actions</span>
+      </a>
+      <a class="sidebar-item" data-module="gantt" onclick="RC.App.navigate('gantt')">
+        <i class="fa-solid fa-bars-progress"></i> <span>Planning Gantt</span>
+      </a>
+
+      <div class="nav-section-title">Ressources</div>
+      <a class="sidebar-item" data-module="documents" onclick="RC.App.navigate('documents')">
+        <i class="fa-solid fa-folder-open"></i> <span>Documents</span>
+      </a>
+      <a class="sidebar-item" data-module="newsletter" onclick="RC.App.navigate('newsletter')">
+        <i class="fa-solid fa-newspaper"></i> <span>Newsletter</span>
+      </a>
+      <a class="sidebar-item" data-module="n8n" onclick="RC.App.navigate('n8n')">
+        <i class="fa-brands fa-node-js"></i> <span>Automatisation N8N</span>
+      </a>
+      <a class="sidebar-item" data-module="abonnements" onclick="RC.App.navigate('abonnements')">
+        <i class="fa-solid fa-credit-card"></i> <span>Abonnements</span>
+      </a>
+      <a class="sidebar-item" data-module="commercial" onclick="RC.App.navigate('commercial')">
+        <i class="fa-solid fa-store"></i> <span>Gestion Commerciale</span>
+      </a>
+      <a class="sidebar-item" data-module="admin" onclick="RC.App.navigate('admin')">
+        <i class="fa-solid fa-gear"></i> <span>Administration</span>
+      </a>
+      <a class="sidebar-item" data-module="atlas" onclick="RC.App.navigate('atlas')">
+        <i class="fa-solid fa-shield-halved"></i> <span>ATLAS — Licences</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <!-- Badge plan d'abonnement -->
+      <div id="sidebar-plan-badge" class="plan-lite" onclick="RC.License&&RC.License.showLicenseModal()">
+        <i class="fa-solid fa-award"></i>
+        <span id="sidebar-plan-label">Plan Lite</span>
+      </div>
+
+      <!-- Statut dossier de données -->
+      <div id="rm-folder-status" onclick="RC.DataStore.connectDataFolder()" style="cursor:pointer;padding:8px 14px;margin:0 0 6px;border-radius:8px;font-size:11px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <i class="fa-solid fa-folder-xmark" style="color:#F7A800;"></i>
+        <span style="color:#F7A800;">Données non connectées</span>
+      </div>
+
+      <div class="sidebar-user" onclick="RC.App.navigate('profile')">
+        <div class="user-avatar" id="sidebar-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-username">Administrateur</div>
+          <div class="user-role" id="sidebar-role">Rôle</div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:rgba(255,255,255,0.3);font-size:11px;"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div id="main-content">
+    <div id="topbar">
+      <div class="topbar-left">
+        <button class="btn-topbar d-md-none" onclick="RC.App.toggleSidebar()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-title" id="topbar-title">Tableau de bord</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+        <button class="btn-update" id="btn-update" title="Mise à jour disponible" onclick="RC.App.showUpdateModal()" style="display:none;">
+          <i class="fa-solid fa-arrow-rotate-right"></i>
+          <span>MISE À JOUR</span>
+          <span class="update-badge" id="update-badge"></span>
+        </button>
+        <button class="btn-topbar" title="Notifications" onclick="RC.App.showNotifications()">
+          <i class="fa-solid fa-bell"></i>
+        </button>
+        <button class="btn-topbar" title="Se déconnecter" onclick="RC.App.logout()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="page-content">
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-muted">Chargement...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+<!-- Confirm Modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmTitle">Confirmation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="confirmBody">Êtes-vous sûr ?</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger" id="confirmBtn">Confirmer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/license.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/datastore.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/members.js"></script>
+<script src="js/cotisations.js"></script>
+<script src="js/comptabilite.js"></script>
+<script src="js/courriers.js"></script>
+<script src="js/assemblees.js"></script>
+<script src="js/projets.js"></script>
+<script src="js/documents.js"></script>
+<script src="js/newsletter.js"></script>
+<script src="js/n8n.js"></script>
+<script src="js/abonnements.js"></script>
+<script src="js/commercial.js"></script>
+<script src="js/gantt.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async function() {
+    // Initialiser la licence (avant l'app pour que le gating soit actif)
+    if (RC.License) {
+      await RC.License.init();
+      // Mettre à jour le badge plan dans la sidebar
+      var plan = RC.License.getPlan();
+      var planInfo = RC.License.getCurrentPlanInfo();
+      var badge = document.getElementById('sidebar-plan-badge');
+      var badgeLabel = document.getElementById('sidebar-plan-label');
+      if (badge) {
+        badge.className = '';
+        badge.id = 'sidebar-plan-badge';
+        badge.classList.add('plan-' + plan);
+      }
+      if (badgeLabel) badgeLabel.textContent = 'Plan ' + planInfo.label;
+    }
+    // Initialiser le DataStore (IndexedDB + dossier de données) avant l'app
+    await RC.DataStore.init();
+    RC.App.init();
+    // Vérifier si c'est la première utilisation
+    RC.DataStore.checkFirstLaunch();
+  });
+</script>
+
+<!-- Service Worker + Bannière de mise à jour -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').then(function(reg) {
+    reg.addEventListener('updatefound', function() {
+      var newWorker = reg.installing;
+      newWorker.addEventListener('statechange', function() {
+        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+          _showUpdateBanner(newWorker);
+        }
+      });
+    });
+  });
+  navigator.serviceWorker.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'SW_UPDATED') {
+      console.log('[App] SW mis à jour vers', event.data.version);
+    }
+  });
+}
+
+function _showUpdateBanner(newWorker) {
+  if (document.getElementById('rm-update-banner')) return;
+  var banner = document.createElement('div');
+  banner.id  = 'rm-update-banner';
+  banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#17458F;color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:9999;box-shadow:0 -4px 20px rgba(0,0,0,0.3);';
+  banner.innerHTML =
+    '<span><i class="fa-solid fa-rotate me-2" style="color:#F7A800;"></i><strong>Mise à jour disponible</strong> — Une nouvelle version de CLUB MANAGER Pro est prête</span>' +
+    '<div style="display:flex;gap:8px;">' +
+    '<button onclick="document.getElementById(\'rm-update-banner\').remove()" style="background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 14px;border-radius:6px;cursor:pointer;">Plus tard</button>' +
+    '<button onclick="_applyUpdate()" style="background:#F7A800;border:none;color:#1a1a1a;font-weight:700;padding:6px 18px;border-radius:6px;cursor:pointer;"><i class="fa-solid fa-download me-1"></i>Installer</button>' +
+    '</div>';
+  document.body.appendChild(banner);
+
+  window._pendingWorker = newWorker;
+  navigator.serviceWorker.addEventListener('controllerchange', function() {
+    window.location.reload();
+  });
+}
+
+function _applyUpdate() {
+  if (window._pendingWorker) {
+    window._pendingWorker.postMessage({ type: 'SKIP_WAITING' });
+  }
+}
+</script>
+</body>
+</html>

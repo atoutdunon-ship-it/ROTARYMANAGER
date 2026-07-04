@@ -1,0 +1,12 @@
+{
+  "name": "club-manager-pro",
+  "version": "2.1.0",
+  "private": true,
+  "description": "CLUB MANAGER Pro — PWA + fonctions serverless CERBERUS (licences signées).",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

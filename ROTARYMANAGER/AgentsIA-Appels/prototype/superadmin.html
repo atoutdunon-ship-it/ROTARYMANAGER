@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Back-office — IA Gestion-Client</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">IA GESTION<span>-CLIENT</span></div>
+    <div class="tenant-tag">Back-office plateforme</div>
+    <nav class="nav-group">
+      <a href="#" class="nav-link active">Tenants</a>
+      <a href="#" class="nav-link">Consommation</a>
+      <a href="#" class="nav-link">Facturation</a>
+      <a href="#" class="nav-link">Scénarios &amp; packs métier</a>
+      <a href="#" class="nav-link">Supervision qualité</a>
+      <a href="#" class="nav-link">Paramètres plateforme</a>
+    </nav>
+    <div class="sidebar-footer">
+      Accès superadministrateur
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <div class="topbar">
+      <div>
+        <h1>Tenants</h1>
+        <div class="topbar-sub">Vue globale de la plateforme</div>
+      </div>
+      <div class="topbar-actions">
+        <a href="landing.html" class="btn btn-dark-outline">Quitter la démo</a>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Tenants actifs</div>
+          <div class="kpi-value">38</div>
+          <div class="kpi-delta up">+ 5 ce mois-ci</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Minutes consommées (30 j)</div>
+          <div class="kpi-value">162 400</div>
+          <div class="kpi-delta">Tous tenants confondus</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MRR estimé</div>
+          <div class="kpi-value">48 900 &euro;</div>
+          <div class="kpi-delta up">+ 9 % vs mois précédent</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Incidents ouverts</div>
+          <div class="kpi-value">1</div>
+          <div class="kpi-delta">Supervision qualité</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Liste des tenants</h2>
+          <span class="link">Ajouter un tenant</span>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Entreprise</th>
+                <th>Secteur</th>
+                <th>Plan</th>
+                <th>Minutes utilisées / quota</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cabinet Delarue</td>
+                <td>Santé</td>
+                <td>Pro</td>
+                <td>4 200 / 6 000</td>
+                <td><span class="badge badge-resolved">Actif</span></td>
+              </tr>
+              <tr>
+                <td>Agence Horizon Immobilier</td>
+                <td>Immobilier</td>
+                <td>Pro</td>
+                <td>5 100 / 6 000</td>
+                <td><span class="badge badge-resolved">Actif</span></td>
+              </tr>
+              <tr>
+                <td>Restaurant Le Comptoir</td>
+                <td>Restauration</td>
+                <td>Starter</td>
+                <td>980 / 1 500</td>
+                <td><span class="badge badge-resolved">Actif</span></td>
+              </tr>
+              <tr>
+                <td>Garage Meunier &amp; Fils</td>
+                <td>Artisanat</td>
+                <td>Starter</td>
+                <td>1 480 / 1 500</td>
+                <td><span class="badge badge-pending">Quota proche</span></td>
+              </tr>
+              <tr>
+                <td>Réseau CliniVet</td>
+                <td>Santé</td>
+                <td>Enterprise</td>
+                <td>22 300 / 30 000</td>
+                <td><span class="badge badge-resolved">Actif</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Créer un nouveau tenant</h2>
+          </div>
+          <div class="panel-body">
+            <div class="form-row">
+              <label>Nom de l&#8217;entreprise</label>
+              <input type="text" placeholder="Ex. Clinique Vétérinaire du Parc">
+            </div>
+            <div class="form-row">
+              <label>Secteur d&#8217;activité</label>
+              <select>
+                <option>Généraliste</option>
+                <option>Santé</option>
+                <option>Immobilier</option>
+                <option>Restauration</option>
+                <option>Artisanat</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Plan tarifaire</label>
+              <select>
+                <option>Starter</option>
+                <option>Pro</option>
+                <option>Enterprise</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <a href="#" class="btn btn-primary">Créer le tenant</a>
+              <a href="#" class="btn btn-dark-outline">Annuler</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Répartition par secteur</h2>
+          </div>
+          <div class="pill-row">
+            <span class="pill active">Santé — 11</span>
+            <span class="pill">Immobilier — 7</span>
+            <span class="pill">Restauration — 9</span>
+            <span class="pill">Artisanat — 6</span>
+            <span class="pill">Généraliste — 5</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

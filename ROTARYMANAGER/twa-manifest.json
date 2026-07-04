@@ -1,0 +1,38 @@
+{
+  "packageId": "fr.behavioriq.clubmanagerpro",
+  "host": "rotarymanager.netlify.app",
+  "name": "CLUB MANAGER Pro",
+  "launcherName": "Club Manager",
+  "display": "standalone",
+  "themeColor": "#17458F",
+  "navigationColor": "#17458F",
+  "backgroundColor": "#17458F",
+  "enableNotifications": true,
+  "startUrl": "/index.html",
+  "iconUrl": "https://rotarymanager.netlify.app/img/icons/icon-512.png",
+  "maskableIconUrl": "https://rotarymanager.netlify.app/img/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingMode": "mine",
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://rotarymanager.netlify.app/manifest.json",
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "appVersion": "2.1.0",
+  "appVersionCode": 210,
+  "shortcuts": [
+    {
+      "name": "Membres",
+      "shortName": "Membres",
+      "url": "/dashboard.html",
+      "chosenIconUrl": "https://rotarymanager.netlify.app/img/icons/icon-96.png"
+    },
+    {
+      "name": "Documents",
+      "shortName": "Documents",
+      "url": "/dashboard.html",
+      "chosenIconUrl": "https://rotarymanager.netlify.app/img/icons/icon-96.png"
+    }
+  ]
+}

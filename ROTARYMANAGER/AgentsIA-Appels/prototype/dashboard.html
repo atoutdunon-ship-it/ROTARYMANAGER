@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tableau de bord — IA Gestion-Client</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">IA GESTION<span>-CLIENT</span></div>
+    <div class="tenant-tag">Cabinet Delarue</div>
+    <nav class="nav-group">
+      <a href="#" class="nav-link active">Vue d&#8217;ensemble</a>
+      <a href="#" class="nav-link">Appels</a>
+      <a href="#" class="nav-link">Rendez-vous</a>
+      <a href="#" class="nav-link">Scénarios d&#8217;agent</a>
+      <a href="#" class="nav-link">Intégrations</a>
+      <a href="#" class="nav-link">Facturation</a>
+      <a href="#" class="nav-link">Paramètres</a>
+    </nav>
+    <div class="sidebar-footer">
+      Plan Pro — 4 200 / 6 000 min<br>utilisées ce mois-ci
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <div class="topbar">
+      <div>
+        <h1>Vue d&#8217;ensemble</h1>
+        <div class="topbar-sub">Jeudi 3 juillet 2026</div>
+      </div>
+      <div class="topbar-actions">
+        <a href="landing.html" class="btn btn-dark-outline">Quitter la démo</a>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Appels traités (30 j)</div>
+          <div class="kpi-value">1 284</div>
+          <div class="kpi-delta up">+ 12 % vs mois précédent</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Taux de résolution IA</div>
+          <div class="kpi-value">87 %</div>
+          <div class="kpi-delta">Sans transfert humain</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Durée moyenne d&#8217;appel</div>
+          <div class="kpi-value">2 min 12</div>
+          <div class="kpi-delta">Stable</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">RDV pris par l&#8217;IA</div>
+          <div class="kpi-value">312</div>
+          <div class="kpi-delta up">+ 18 % vs mois précédent</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Appels récents</h2>
+            <span class="link">Voir tous les appels</span>
+          </div>
+          <div class="panel-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date / heure</th>
+                  <th>Appelant</th>
+                  <th>Scénario</th>
+                  <th>Durée</th>
+                  <th>Issue</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>03/07 — 14:22</td>
+                  <td>+33 6 12 XX XX 42</td>
+                  <td>Prise de RDV</td>
+                  <td>1 min 48</td>
+                  <td><span class="badge badge-resolved">Résolu — IA</span></td>
+                </tr>
+                <tr>
+                  <td>03/07 — 11:05</td>
+                  <td>+33 6 47 XX XX 18</td>
+                  <td>Support client</td>
+                  <td>3 min 22</td>
+                  <td><span class="badge badge-transferred">Transféré</span></td>
+                </tr>
+                <tr>
+                  <td>02/07 — 17:41</td>
+                  <td>+33 1 44 XX XX 09</td>
+                  <td>Accueil / FAQ</td>
+                  <td>0 min 54</td>
+                  <td><span class="badge badge-resolved">Résolu — IA</span></td>
+                </tr>
+                <tr>
+                  <td>02/07 — 09:30</td>
+                  <td>+33 6 78 XX XX 55</td>
+                  <td>Disponibilité</td>
+                  <td>1 min 10</td>
+                  <td><span class="badge badge-resolved">Résolu — IA</span></td>
+                </tr>
+                <tr>
+                  <td>01/07 — 16:12</td>
+                  <td>+33 6 22 XX XX 87</td>
+                  <td>Prise de RDV</td>
+                  <td>2 min 05</td>
+                  <td><span class="badge badge-pending">En cours de suivi</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Prochains rendez-vous</h2>
+              <span class="link">Agenda complet</span>
+            </div>
+            <div class="agenda-list">
+              <div class="agenda-item">
+                <div class="agenda-time">Jeu. 10:30</div>
+                <div class="agenda-info">
+                  <div class="agenda-client">M. Bernard</div>
+                  <div class="agenda-meta">Pris par l&#8217;IA — 01/07</div>
+                </div>
+              </div>
+              <div class="agenda-item">
+                <div class="agenda-time">Jeu. 15:00</div>
+                <div class="agenda-info">
+                  <div class="agenda-client">Mme Lefèvre</div>
+                  <div class="agenda-meta">Pris par l&#8217;IA — 03/07</div>
+                </div>
+              </div>
+              <div class="agenda-item">
+                <div class="agenda-time">Ven. 09:15</div>
+                <div class="agenda-info">
+                  <div class="agenda-client">M. Costa</div>
+                  <div class="agenda-meta">Pris par l&#8217;IA — 02/07</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Transcription — appel du 03/07</h2>
+            </div>
+            <div class="call-transcript">
+              <div class="line ia"><div class="who">Agent IA</div><div class="txt">Bonjour, comment puis-je vous aider ?</div></div>
+              <div class="line client"><div class="who">Appelant</div><div class="txt">Je voudrais un rendez-vous la semaine prochaine.</div></div>
+              <div class="line ia"><div class="who">Agent IA</div><div class="txt">Jeudi 10 juillet à 15h00 est disponible, cela vous convient-il ?</div></div>
+              <div class="line client"><div class="who">Appelant</div><div class="txt">Oui, parfait.</div></div>
+              <div class="line ia"><div class="who">Agent IA</div><div class="txt">Rendez-vous confirmé. Bonne journée.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
